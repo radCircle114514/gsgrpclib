@@ -27,6 +27,38 @@ service AliyunRPC {
   // Generic Aliyun OpenAPI RPC-style call (CommonRequest).
   // Expects ao.Map: domain, version, apiAction, method, regionId, params(map).
   rpc DoCommonRequest(RequestAO) returns (ResponseVO) {}
+
+  // ===== OSS bucket management =====
+  // List buckets under the account (optional prefix/marker pagination).
+  rpc ListBuckets(ListBucketsRequest) returns (ListBucketsResponse) {}
+  // Create a bucket with optional ACL and storage class.
+  rpc CreateBucket(CreateBucketRequest) returns (BucketInfoResponse) {}
+  // Set the canned ACL of an existing bucket.
+  rpc SetBucketACL(SetBucketACLRequest) returns (BucketInfoResponse) {}
+
+  // ===== OSS objects =====
+  // Upload bytes as an object and return its permanent and signed URLs.
+  rpc UploadObject(UploadObjectRequest) returns (UploadObjectResponse) {}
+  // Resolve the permanent and time-limited signed URL of an object.
+  rpc GetObjectURL(GetObjectURLRequest) returns (ObjectURLResponse) {}
+  // Download an object's bytes.
+  rpc DownloadObject(DownloadObjectRequest) returns (DownloadObjectResponse) {}
+  // List objects in a bucket (v2 pagination via continuation token).
+  rpc ListObjects(ListObjectsRequest) returns (ListObjectsResponse) {}
+  // Delete a single object.
+  rpc DeleteObject(DeleteObjectRequest) returns (DeleteObjectResponse) {}
+  // Check whether an object exists.
+  rpc DoesObjectExist(DoesObjectExistRequest) returns (DoesObjectExistResponse) {}
+
+  // ===== CAS (Digital Certificate Management Service, 2020-04-07) =====
+  // List certificate orders/certs under the account (paged, filtered).
+  rpc ListCertificateOrders(ListCertificateOrdersRequest) returns (ListCertificateOrdersResponse) {}
+  // Get the detail of a single uploaded/issued certificate (private keys omitted).
+  rpc GetCertificateDetail(GetCertificateDetailRequest) returns (GetCertificateDetailResponse) {}
+  // Describe the validation/issue state of a certificate order.
+  rpc DescribeCertificateState(DescribeCertificateStateRequest) returns (DescribeCertificateStateResponse) {}
+  // Deploy a certificate to a cloud resource (SLB/CDN/WAF/ALB ...); driven by CommonRequest.
+  rpc DeployCertificateInstance(DeployCertificateInstanceRequest) returns (DeployCertificateInstanceResponse) {}
 }
 
 message RequestAO {
@@ -43,4 +75,306 @@ message ResponseVO {
   repeated google.protobuf.Any dataList = 4;
   google.protobuf.Any map = 5;
   repeated google.protobuf.Any mapList = 6;
+}
+
+// ===== OSS shared =====
+
+// BucketTarget carries the optional per-request endpoint/region overrides.
+// When left empty the service falls back to its configured [oss] defaults.
+message BucketTarget {
+  string endpoint = 1;
+  string region_id = 2;
+  string bucket = 3;
+}
+
+message BucketInfo {
+  string name = 1;
+  string location = 2;
+  string creation_date = 3;
+  string storage_class = 4;
+}
+
+message ObjectInfo {
+  string key = 1;
+  int64 size = 2;
+  string etag = 3;
+  string last_modified = 4;
+  string storage_class = 5;
+  string type = 6;
+}
+
+// ===== OSS bucket messages =====
+
+message ListBucketsRequest {
+  string endpoint = 1;
+  string region_id = 2;
+  string prefix = 3;
+  string marker = 4;
+  int32 max_keys = 5;
+}
+
+message ListBucketsResponse {
+  repeated BucketInfo buckets = 1;
+  string prefix = 2;
+  string marker = 3;
+  string next_marker = 4;
+  bool is_truncated = 5;
+}
+
+message CreateBucketRequest {
+  string endpoint = 1;
+  string region_id = 2;
+  string bucket = 3;
+  // private | public-read | public-read-write (defaults to private).
+  string acl = 4;
+  // Standard | IA | Archive | ... (optional).
+  string storage_class = 5;
+}
+
+message SetBucketACLRequest {
+  string endpoint = 1;
+  string region_id = 2;
+  string bucket = 3;
+  string acl = 4;
+}
+
+message BucketInfoResponse {
+  string bucket = 1;
+  string acl = 2;
+  string location = 3;
+}
+
+// ===== OSS object messages =====
+
+message UploadObjectRequest {
+  string endpoint = 1;
+  string region_id = 2;
+  string bucket = 3;
+  string object_key = 4;
+  bytes content = 5;
+  string content_type = 6;
+  map<string, string> metadata = 7;
+  // Signed URL lifetime in seconds; 0 uses the service default.
+  int64 signed_url_expiry_sec = 8;
+}
+
+message UploadObjectResponse {
+  string bucket = 1;
+  string object_key = 2;
+  string etag = 3;
+  string permanent_url = 4;
+  string signed_url = 5;
+  int64 signed_url_expires_at = 6;
+  int64 size = 7;
+}
+
+message GetObjectURLRequest {
+  string endpoint = 1;
+  string region_id = 2;
+  string bucket = 3;
+  string object_key = 4;
+  int64 expiry_sec = 5;
+}
+
+message ObjectURLResponse {
+  string bucket = 1;
+  string object_key = 2;
+  string permanent_url = 3;
+  string signed_url = 4;
+  int64 expires_at = 5;
+}
+
+message DownloadObjectRequest {
+  string endpoint = 1;
+  string region_id = 2;
+  string bucket = 3;
+  string object_key = 4;
+}
+
+message DownloadObjectResponse {
+  string bucket = 1;
+  string object_key = 2;
+  bytes content = 3;
+  string content_type = 4;
+  int64 content_length = 5;
+  string etag = 6;
+}
+
+message ListObjectsRequest {
+  string endpoint = 1;
+  string region_id = 2;
+  string bucket = 3;
+  string prefix = 4;
+  string continuation_token = 5;
+  int32 max_keys = 6;
+  string delimiter = 7;
+  string start_after = 8;
+}
+
+message ListObjectsResponse {
+  repeated ObjectInfo objects = 1;
+  repeated string common_prefixes = 2;
+  string prefix = 3;
+  bool is_truncated = 4;
+  string next_continuation_token = 5;
+  int32 max_keys = 6;
+}
+
+message DeleteObjectRequest {
+  string endpoint = 1;
+  string region_id = 2;
+  string bucket = 3;
+  string object_key = 4;
+}
+
+message DeleteObjectResponse {
+  string bucket = 1;
+  string object_key = 2;
+  bool deleted = 3;
+}
+
+message DoesObjectExistRequest {
+  string endpoint = 1;
+  string region_id = 2;
+  string bucket = 3;
+  string object_key = 4;
+}
+
+message DoesObjectExistResponse {
+  string bucket = 1;
+  string object_key = 2;
+  bool exists = 3;
+}
+
+// ===== CAS (SSL certificate) messages =====
+
+// CertificateOrderInfo mirrors one item of CAS ListUserCertificateOrder.
+message CertificateOrderInfo {
+  int64 aliyun_order_id = 1;
+  int64 order_id = 2;
+  int64 certificate_id = 3;
+  string name = 4;
+  string common_name = 5;
+  string domain = 6;
+  string sans = 7;
+  int64 domain_count = 8;
+  int64 wild_domain_count = 9;
+  string domain_type = 10;
+  string cert_type = 11;
+  string product_code = 12;
+  string product_name = 13;
+  string root_brand = 14;
+  string algorithm = 15;
+  string issuer = 16;
+  string serial_no = 17;
+  string fingerprint = 18;
+  string sha2 = 19;
+  string status = 20;
+  string trustee_status = 21;
+  string source_type = 22;
+  string instance_id = 23;
+  string org_name = 24;
+  string province = 25;
+  string city = 26;
+  string country = 27;
+  int64 cert_start_time = 28;
+  int64 cert_end_time = 29;
+  int64 buy_date = 30;
+  string start_date = 31;
+  string end_date = 32;
+  bool expired = 33;
+  bool upload = 34;
+  string partner_order_id = 35;
+  string resource_group_id = 36;
+}
+
+message ListCertificateOrdersRequest {
+  string keyword = 1;
+  // PAID | FREE | UPLOAD (CAS OrderType).
+  string order_type = 2;
+  // Certificate application/issue status filter.
+  string status = 3;
+  string resource_group_id = 4;
+  int32 current_page = 5;
+  int32 show_size = 6;
+}
+
+message ListCertificateOrdersResponse {
+  repeated CertificateOrderInfo orders = 1;
+  int64 total_count = 2;
+  int32 current_page = 3;
+  int32 show_size = 4;
+}
+
+message GetCertificateDetailRequest {
+  int64 cert_id = 1;
+  // When true the cloud returns a filtered (sensitive-field-stripped) payload.
+  bool cert_filter = 2;
+}
+
+// GetCertificateDetailResponse deliberately omits Key/SignPrivateKey/
+// EncryptPrivateKey; only public certificate material and metadata are returned.
+message GetCertificateDetailResponse {
+  int64 id = 1;
+  string name = 2;
+  string common = 3;
+  string issuer = 4;
+  string fingerprint = 5;
+  string org_name = 6;
+  string province = 7;
+  string city = 8;
+  string country = 9;
+  string sans = 10;
+  string algorithm = 11;
+  string start_date = 12;
+  string end_date = 13;
+  bool expired = 14;
+  bool buy_in_aliyun = 15;
+  int64 order_id = 16;
+  string resource_group_id = 17;
+  // Public certificate PEM (server/encryption cert). Private keys are not returned.
+  string cert = 18;
+  string sign_cert = 19;
+  string encrypt_cert = 20;
+  string request_id = 21;
+}
+
+message DescribeCertificateStateRequest {
+  int64 order_id = 1;
+}
+
+message DescribeCertificateStateResponse {
+  string type = 1;
+  string domain = 2;
+  string record_type = 3;
+  string record_domain = 4;
+  string record_value = 5;
+  string validate_type = 6;
+  string uri = 7;
+  string content = 8;
+  string certificate = 9;
+  string request_id = 10;
+}
+
+// DeployCertificateInstanceRequest is intentionally generic because the
+// DeployCertificateInstance action is invoked through CommonRequest (absent
+// from the classic SDK). Target carries the cloud resource to deploy to.
+message DeployCertificateInstanceRequest {
+  int64 cert_id = 1;
+  // Target cloud service, e.g. SLB | CDN | WAF | ALB | DCDN | APCA.
+  string service = 2;
+  // Cloud resource instance id to deploy the certificate to.
+  string instance_id = 3;
+  // Optional certificate name override used on the target resource.
+  string name = 4;
+  // Target-specific status/flag when required by the chosen service.
+  string status = 5;
+  // Additional action-specific passthrough parameters.
+  map<string, string> extra_params = 6;
+}
+
+message DeployCertificateInstanceResponse {
+  string request_id = 1;
+  // Full raw CommonRequest result for forward compatibility.
+  map<string, string> result = 2;
 }

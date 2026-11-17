@@ -300,7 +300,7 @@ const file_proto_track_track_rpc_proto_rawDesc = "" +
 	"\amapList\x18\x06 \x03(\v2\x14.google.protobuf.AnyR\amapList\"H\n" +
 	"\bKeyValue\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12*\n" +
-	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value2\xec\a\n" +
+	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value2\xff\b\n" +
 	"\bTrackRPC\x125\n" +
 	"\x0eQueryFieldList\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x129\n" +
 	"\x12FindWcwStationList\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x129\n" +
@@ -309,11 +309,13 @@ const file_proto_track_track_rpc_proto_rawDesc = "" +
 	"\x17FindWcwHistoryTrackList\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x125\n" +
 	"\x0eFinishWcwTrack\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x123\n" +
 	"\fSyncWcwTrack\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12M\n" +
-	"&FindWcwContentNoListBySerialNumberList\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12;\n" +
+	"&FindWcwContentNoListBySerialNumberList\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12E\n" +
+	"\x1eFindWcwTrackListBySerialNumber\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12;\n" +
 	"\x14QueryDataInTimeScope\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x125\n" +
 	"\x0eSubscribeTujun\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12:\n" +
 	"\x13FinishTujunLocation\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12<\n" +
-	"\x15FindTujunLocationList\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x128\n" +
+	"\x15FindTujunLocationList\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12J\n" +
+	"#FindTujunLocationListBySerialNumber\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x128\n" +
 	"\x11SyncTujunLocation\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12C\n" +
 	"\x1cFindTujunUnsubscribedDevices\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12A\n" +
 	"\x1aFindTujunSubscribedDevices\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12H\n" +
@@ -357,32 +359,36 @@ var file_proto_track_track_rpc_proto_depIdxs = []int32{
 	1,  // 14: trpc.TrackRPC.FinishWcwTrack:input_type -> trpc.RequestAO
 	1,  // 15: trpc.TrackRPC.SyncWcwTrack:input_type -> trpc.RequestAO
 	1,  // 16: trpc.TrackRPC.FindWcwContentNoListBySerialNumberList:input_type -> trpc.RequestAO
-	1,  // 17: trpc.TrackRPC.QueryDataInTimeScope:input_type -> trpc.RequestAO
-	1,  // 18: trpc.TrackRPC.SubscribeTujun:input_type -> trpc.RequestAO
-	1,  // 19: trpc.TrackRPC.FinishTujunLocation:input_type -> trpc.RequestAO
-	1,  // 20: trpc.TrackRPC.FindTujunLocationList:input_type -> trpc.RequestAO
-	1,  // 21: trpc.TrackRPC.SyncTujunLocation:input_type -> trpc.RequestAO
-	1,  // 22: trpc.TrackRPC.FindTujunUnsubscribedDevices:input_type -> trpc.RequestAO
-	1,  // 23: trpc.TrackRPC.FindTujunSubscribedDevices:input_type -> trpc.RequestAO
-	1,  // 24: trpc.TrackRPC.FindTujunHistorySubscribedDevices:input_type -> trpc.RequestAO
-	2,  // 25: trpc.TrackRPC.QueryFieldList:output_type -> trpc.ResponseVO
-	2,  // 26: trpc.TrackRPC.FindWcwStationList:output_type -> trpc.ResponseVO
-	2,  // 27: trpc.TrackRPC.SendWcwSyncRequest:output_type -> trpc.ResponseVO
-	2,  // 28: trpc.TrackRPC.FindWcwOngoingTrackList:output_type -> trpc.ResponseVO
-	2,  // 29: trpc.TrackRPC.FindWcwHistoryTrackList:output_type -> trpc.ResponseVO
-	2,  // 30: trpc.TrackRPC.FinishWcwTrack:output_type -> trpc.ResponseVO
-	2,  // 31: trpc.TrackRPC.SyncWcwTrack:output_type -> trpc.ResponseVO
-	2,  // 32: trpc.TrackRPC.FindWcwContentNoListBySerialNumberList:output_type -> trpc.ResponseVO
-	2,  // 33: trpc.TrackRPC.QueryDataInTimeScope:output_type -> trpc.ResponseVO
-	2,  // 34: trpc.TrackRPC.SubscribeTujun:output_type -> trpc.ResponseVO
-	2,  // 35: trpc.TrackRPC.FinishTujunLocation:output_type -> trpc.ResponseVO
-	2,  // 36: trpc.TrackRPC.FindTujunLocationList:output_type -> trpc.ResponseVO
-	2,  // 37: trpc.TrackRPC.SyncTujunLocation:output_type -> trpc.ResponseVO
-	2,  // 38: trpc.TrackRPC.FindTujunUnsubscribedDevices:output_type -> trpc.ResponseVO
-	2,  // 39: trpc.TrackRPC.FindTujunSubscribedDevices:output_type -> trpc.ResponseVO
-	2,  // 40: trpc.TrackRPC.FindTujunHistorySubscribedDevices:output_type -> trpc.ResponseVO
-	25, // [25:41] is the sub-list for method output_type
-	9,  // [9:25] is the sub-list for method input_type
+	1,  // 17: trpc.TrackRPC.FindWcwTrackListBySerialNumber:input_type -> trpc.RequestAO
+	1,  // 18: trpc.TrackRPC.QueryDataInTimeScope:input_type -> trpc.RequestAO
+	1,  // 19: trpc.TrackRPC.SubscribeTujun:input_type -> trpc.RequestAO
+	1,  // 20: trpc.TrackRPC.FinishTujunLocation:input_type -> trpc.RequestAO
+	1,  // 21: trpc.TrackRPC.FindTujunLocationList:input_type -> trpc.RequestAO
+	1,  // 22: trpc.TrackRPC.FindTujunLocationListBySerialNumber:input_type -> trpc.RequestAO
+	1,  // 23: trpc.TrackRPC.SyncTujunLocation:input_type -> trpc.RequestAO
+	1,  // 24: trpc.TrackRPC.FindTujunUnsubscribedDevices:input_type -> trpc.RequestAO
+	1,  // 25: trpc.TrackRPC.FindTujunSubscribedDevices:input_type -> trpc.RequestAO
+	1,  // 26: trpc.TrackRPC.FindTujunHistorySubscribedDevices:input_type -> trpc.RequestAO
+	2,  // 27: trpc.TrackRPC.QueryFieldList:output_type -> trpc.ResponseVO
+	2,  // 28: trpc.TrackRPC.FindWcwStationList:output_type -> trpc.ResponseVO
+	2,  // 29: trpc.TrackRPC.SendWcwSyncRequest:output_type -> trpc.ResponseVO
+	2,  // 30: trpc.TrackRPC.FindWcwOngoingTrackList:output_type -> trpc.ResponseVO
+	2,  // 31: trpc.TrackRPC.FindWcwHistoryTrackList:output_type -> trpc.ResponseVO
+	2,  // 32: trpc.TrackRPC.FinishWcwTrack:output_type -> trpc.ResponseVO
+	2,  // 33: trpc.TrackRPC.SyncWcwTrack:output_type -> trpc.ResponseVO
+	2,  // 34: trpc.TrackRPC.FindWcwContentNoListBySerialNumberList:output_type -> trpc.ResponseVO
+	2,  // 35: trpc.TrackRPC.FindWcwTrackListBySerialNumber:output_type -> trpc.ResponseVO
+	2,  // 36: trpc.TrackRPC.QueryDataInTimeScope:output_type -> trpc.ResponseVO
+	2,  // 37: trpc.TrackRPC.SubscribeTujun:output_type -> trpc.ResponseVO
+	2,  // 38: trpc.TrackRPC.FinishTujunLocation:output_type -> trpc.ResponseVO
+	2,  // 39: trpc.TrackRPC.FindTujunLocationList:output_type -> trpc.ResponseVO
+	2,  // 40: trpc.TrackRPC.FindTujunLocationListBySerialNumber:output_type -> trpc.ResponseVO
+	2,  // 41: trpc.TrackRPC.SyncTujunLocation:output_type -> trpc.ResponseVO
+	2,  // 42: trpc.TrackRPC.FindTujunUnsubscribedDevices:output_type -> trpc.ResponseVO
+	2,  // 43: trpc.TrackRPC.FindTujunSubscribedDevices:output_type -> trpc.ResponseVO
+	2,  // 44: trpc.TrackRPC.FindTujunHistorySubscribedDevices:output_type -> trpc.ResponseVO
+	27, // [27:45] is the sub-list for method output_type
+	9,  // [9:27] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name
 	9,  // [9:9] is the sub-list for extension extendee
 	0,  // [0:9] is the sub-list for field type_name

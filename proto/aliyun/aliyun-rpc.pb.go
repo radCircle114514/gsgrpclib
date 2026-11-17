@@ -188,6 +188,2559 @@ func (x *ResponseVO) GetMapList() []*anypb.Any {
 	return nil
 }
 
+// BucketTarget carries the optional per-request endpoint/region overrides.
+// When left empty the service falls back to its configured [oss] defaults.
+type BucketTarget struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Endpoint      string                 `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	RegionId      string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	Bucket        string                 `protobuf:"bytes,3,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BucketTarget) Reset() {
+	*x = BucketTarget{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BucketTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BucketTarget) ProtoMessage() {}
+
+func (x *BucketTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BucketTarget.ProtoReflect.Descriptor instead.
+func (*BucketTarget) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *BucketTarget) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *BucketTarget) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *BucketTarget) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+type BucketInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Location      string                 `protobuf:"bytes,2,opt,name=location,proto3" json:"location,omitempty"`
+	CreationDate  string                 `protobuf:"bytes,3,opt,name=creation_date,json=creationDate,proto3" json:"creation_date,omitempty"`
+	StorageClass  string                 `protobuf:"bytes,4,opt,name=storage_class,json=storageClass,proto3" json:"storage_class,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BucketInfo) Reset() {
+	*x = BucketInfo{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BucketInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BucketInfo) ProtoMessage() {}
+
+func (x *BucketInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BucketInfo.ProtoReflect.Descriptor instead.
+func (*BucketInfo) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *BucketInfo) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *BucketInfo) GetLocation() string {
+	if x != nil {
+		return x.Location
+	}
+	return ""
+}
+
+func (x *BucketInfo) GetCreationDate() string {
+	if x != nil {
+		return x.CreationDate
+	}
+	return ""
+}
+
+func (x *BucketInfo) GetStorageClass() string {
+	if x != nil {
+		return x.StorageClass
+	}
+	return ""
+}
+
+type ObjectInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Size          int64                  `protobuf:"varint,2,opt,name=size,proto3" json:"size,omitempty"`
+	Etag          string                 `protobuf:"bytes,3,opt,name=etag,proto3" json:"etag,omitempty"`
+	LastModified  string                 `protobuf:"bytes,4,opt,name=last_modified,json=lastModified,proto3" json:"last_modified,omitempty"`
+	StorageClass  string                 `protobuf:"bytes,5,opt,name=storage_class,json=storageClass,proto3" json:"storage_class,omitempty"`
+	Type          string                 `protobuf:"bytes,6,opt,name=type,proto3" json:"type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ObjectInfo) Reset() {
+	*x = ObjectInfo{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ObjectInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ObjectInfo) ProtoMessage() {}
+
+func (x *ObjectInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ObjectInfo.ProtoReflect.Descriptor instead.
+func (*ObjectInfo) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ObjectInfo) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *ObjectInfo) GetSize() int64 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
+func (x *ObjectInfo) GetEtag() string {
+	if x != nil {
+		return x.Etag
+	}
+	return ""
+}
+
+func (x *ObjectInfo) GetLastModified() string {
+	if x != nil {
+		return x.LastModified
+	}
+	return ""
+}
+
+func (x *ObjectInfo) GetStorageClass() string {
+	if x != nil {
+		return x.StorageClass
+	}
+	return ""
+}
+
+func (x *ObjectInfo) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+type ListBucketsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Endpoint      string                 `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	RegionId      string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	Prefix        string                 `protobuf:"bytes,3,opt,name=prefix,proto3" json:"prefix,omitempty"`
+	Marker        string                 `protobuf:"bytes,4,opt,name=marker,proto3" json:"marker,omitempty"`
+	MaxKeys       int32                  `protobuf:"varint,5,opt,name=max_keys,json=maxKeys,proto3" json:"max_keys,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBucketsRequest) Reset() {
+	*x = ListBucketsRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBucketsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBucketsRequest) ProtoMessage() {}
+
+func (x *ListBucketsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBucketsRequest.ProtoReflect.Descriptor instead.
+func (*ListBucketsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ListBucketsRequest) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *ListBucketsRequest) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *ListBucketsRequest) GetPrefix() string {
+	if x != nil {
+		return x.Prefix
+	}
+	return ""
+}
+
+func (x *ListBucketsRequest) GetMarker() string {
+	if x != nil {
+		return x.Marker
+	}
+	return ""
+}
+
+func (x *ListBucketsRequest) GetMaxKeys() int32 {
+	if x != nil {
+		return x.MaxKeys
+	}
+	return 0
+}
+
+type ListBucketsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Buckets       []*BucketInfo          `protobuf:"bytes,1,rep,name=buckets,proto3" json:"buckets,omitempty"`
+	Prefix        string                 `protobuf:"bytes,2,opt,name=prefix,proto3" json:"prefix,omitempty"`
+	Marker        string                 `protobuf:"bytes,3,opt,name=marker,proto3" json:"marker,omitempty"`
+	NextMarker    string                 `protobuf:"bytes,4,opt,name=next_marker,json=nextMarker,proto3" json:"next_marker,omitempty"`
+	IsTruncated   bool                   `protobuf:"varint,5,opt,name=is_truncated,json=isTruncated,proto3" json:"is_truncated,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBucketsResponse) Reset() {
+	*x = ListBucketsResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBucketsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBucketsResponse) ProtoMessage() {}
+
+func (x *ListBucketsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBucketsResponse.ProtoReflect.Descriptor instead.
+func (*ListBucketsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ListBucketsResponse) GetBuckets() []*BucketInfo {
+	if x != nil {
+		return x.Buckets
+	}
+	return nil
+}
+
+func (x *ListBucketsResponse) GetPrefix() string {
+	if x != nil {
+		return x.Prefix
+	}
+	return ""
+}
+
+func (x *ListBucketsResponse) GetMarker() string {
+	if x != nil {
+		return x.Marker
+	}
+	return ""
+}
+
+func (x *ListBucketsResponse) GetNextMarker() string {
+	if x != nil {
+		return x.NextMarker
+	}
+	return ""
+}
+
+func (x *ListBucketsResponse) GetIsTruncated() bool {
+	if x != nil {
+		return x.IsTruncated
+	}
+	return false
+}
+
+type CreateBucketRequest struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Endpoint string                 `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	RegionId string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	Bucket   string                 `protobuf:"bytes,3,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	// private | public-read | public-read-write (defaults to private).
+	Acl string `protobuf:"bytes,4,opt,name=acl,proto3" json:"acl,omitempty"`
+	// Standard | IA | Archive | ... (optional).
+	StorageClass  string `protobuf:"bytes,5,opt,name=storage_class,json=storageClass,proto3" json:"storage_class,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateBucketRequest) Reset() {
+	*x = CreateBucketRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateBucketRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateBucketRequest) ProtoMessage() {}
+
+func (x *CreateBucketRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateBucketRequest.ProtoReflect.Descriptor instead.
+func (*CreateBucketRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *CreateBucketRequest) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *CreateBucketRequest) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *CreateBucketRequest) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *CreateBucketRequest) GetAcl() string {
+	if x != nil {
+		return x.Acl
+	}
+	return ""
+}
+
+func (x *CreateBucketRequest) GetStorageClass() string {
+	if x != nil {
+		return x.StorageClass
+	}
+	return ""
+}
+
+type SetBucketACLRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Endpoint      string                 `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	RegionId      string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	Bucket        string                 `protobuf:"bytes,3,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	Acl           string                 `protobuf:"bytes,4,opt,name=acl,proto3" json:"acl,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetBucketACLRequest) Reset() {
+	*x = SetBucketACLRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetBucketACLRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetBucketACLRequest) ProtoMessage() {}
+
+func (x *SetBucketACLRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetBucketACLRequest.ProtoReflect.Descriptor instead.
+func (*SetBucketACLRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *SetBucketACLRequest) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *SetBucketACLRequest) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *SetBucketACLRequest) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *SetBucketACLRequest) GetAcl() string {
+	if x != nil {
+		return x.Acl
+	}
+	return ""
+}
+
+type BucketInfoResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Bucket        string                 `protobuf:"bytes,1,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	Acl           string                 `protobuf:"bytes,2,opt,name=acl,proto3" json:"acl,omitempty"`
+	Location      string                 `protobuf:"bytes,3,opt,name=location,proto3" json:"location,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BucketInfoResponse) Reset() {
+	*x = BucketInfoResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BucketInfoResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BucketInfoResponse) ProtoMessage() {}
+
+func (x *BucketInfoResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BucketInfoResponse.ProtoReflect.Descriptor instead.
+func (*BucketInfoResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *BucketInfoResponse) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *BucketInfoResponse) GetAcl() string {
+	if x != nil {
+		return x.Acl
+	}
+	return ""
+}
+
+func (x *BucketInfoResponse) GetLocation() string {
+	if x != nil {
+		return x.Location
+	}
+	return ""
+}
+
+type UploadObjectRequest struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Endpoint    string                 `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	RegionId    string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	Bucket      string                 `protobuf:"bytes,3,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	ObjectKey   string                 `protobuf:"bytes,4,opt,name=object_key,json=objectKey,proto3" json:"object_key,omitempty"`
+	Content     []byte                 `protobuf:"bytes,5,opt,name=content,proto3" json:"content,omitempty"`
+	ContentType string                 `protobuf:"bytes,6,opt,name=content_type,json=contentType,proto3" json:"content_type,omitempty"`
+	Metadata    map[string]string      `protobuf:"bytes,7,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// Signed URL lifetime in seconds; 0 uses the service default.
+	SignedUrlExpirySec int64 `protobuf:"varint,8,opt,name=signed_url_expiry_sec,json=signedUrlExpirySec,proto3" json:"signed_url_expiry_sec,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *UploadObjectRequest) Reset() {
+	*x = UploadObjectRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadObjectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadObjectRequest) ProtoMessage() {}
+
+func (x *UploadObjectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadObjectRequest.ProtoReflect.Descriptor instead.
+func (*UploadObjectRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *UploadObjectRequest) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *UploadObjectRequest) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *UploadObjectRequest) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *UploadObjectRequest) GetObjectKey() string {
+	if x != nil {
+		return x.ObjectKey
+	}
+	return ""
+}
+
+func (x *UploadObjectRequest) GetContent() []byte {
+	if x != nil {
+		return x.Content
+	}
+	return nil
+}
+
+func (x *UploadObjectRequest) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+func (x *UploadObjectRequest) GetMetadata() map[string]string {
+	if x != nil {
+		return x.Metadata
+	}
+	return nil
+}
+
+func (x *UploadObjectRequest) GetSignedUrlExpirySec() int64 {
+	if x != nil {
+		return x.SignedUrlExpirySec
+	}
+	return 0
+}
+
+type UploadObjectResponse struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Bucket             string                 `protobuf:"bytes,1,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	ObjectKey          string                 `protobuf:"bytes,2,opt,name=object_key,json=objectKey,proto3" json:"object_key,omitempty"`
+	Etag               string                 `protobuf:"bytes,3,opt,name=etag,proto3" json:"etag,omitempty"`
+	PermanentUrl       string                 `protobuf:"bytes,4,opt,name=permanent_url,json=permanentUrl,proto3" json:"permanent_url,omitempty"`
+	SignedUrl          string                 `protobuf:"bytes,5,opt,name=signed_url,json=signedUrl,proto3" json:"signed_url,omitempty"`
+	SignedUrlExpiresAt int64                  `protobuf:"varint,6,opt,name=signed_url_expires_at,json=signedUrlExpiresAt,proto3" json:"signed_url_expires_at,omitempty"`
+	Size               int64                  `protobuf:"varint,7,opt,name=size,proto3" json:"size,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *UploadObjectResponse) Reset() {
+	*x = UploadObjectResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadObjectResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadObjectResponse) ProtoMessage() {}
+
+func (x *UploadObjectResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadObjectResponse.ProtoReflect.Descriptor instead.
+func (*UploadObjectResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *UploadObjectResponse) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *UploadObjectResponse) GetObjectKey() string {
+	if x != nil {
+		return x.ObjectKey
+	}
+	return ""
+}
+
+func (x *UploadObjectResponse) GetEtag() string {
+	if x != nil {
+		return x.Etag
+	}
+	return ""
+}
+
+func (x *UploadObjectResponse) GetPermanentUrl() string {
+	if x != nil {
+		return x.PermanentUrl
+	}
+	return ""
+}
+
+func (x *UploadObjectResponse) GetSignedUrl() string {
+	if x != nil {
+		return x.SignedUrl
+	}
+	return ""
+}
+
+func (x *UploadObjectResponse) GetSignedUrlExpiresAt() int64 {
+	if x != nil {
+		return x.SignedUrlExpiresAt
+	}
+	return 0
+}
+
+func (x *UploadObjectResponse) GetSize() int64 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
+type GetObjectURLRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Endpoint      string                 `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	RegionId      string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	Bucket        string                 `protobuf:"bytes,3,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	ObjectKey     string                 `protobuf:"bytes,4,opt,name=object_key,json=objectKey,proto3" json:"object_key,omitempty"`
+	ExpirySec     int64                  `protobuf:"varint,5,opt,name=expiry_sec,json=expirySec,proto3" json:"expiry_sec,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetObjectURLRequest) Reset() {
+	*x = GetObjectURLRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetObjectURLRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetObjectURLRequest) ProtoMessage() {}
+
+func (x *GetObjectURLRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetObjectURLRequest.ProtoReflect.Descriptor instead.
+func (*GetObjectURLRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *GetObjectURLRequest) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *GetObjectURLRequest) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *GetObjectURLRequest) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *GetObjectURLRequest) GetObjectKey() string {
+	if x != nil {
+		return x.ObjectKey
+	}
+	return ""
+}
+
+func (x *GetObjectURLRequest) GetExpirySec() int64 {
+	if x != nil {
+		return x.ExpirySec
+	}
+	return 0
+}
+
+type ObjectURLResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Bucket        string                 `protobuf:"bytes,1,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	ObjectKey     string                 `protobuf:"bytes,2,opt,name=object_key,json=objectKey,proto3" json:"object_key,omitempty"`
+	PermanentUrl  string                 `protobuf:"bytes,3,opt,name=permanent_url,json=permanentUrl,proto3" json:"permanent_url,omitempty"`
+	SignedUrl     string                 `protobuf:"bytes,4,opt,name=signed_url,json=signedUrl,proto3" json:"signed_url,omitempty"`
+	ExpiresAt     int64                  `protobuf:"varint,5,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ObjectURLResponse) Reset() {
+	*x = ObjectURLResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ObjectURLResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ObjectURLResponse) ProtoMessage() {}
+
+func (x *ObjectURLResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ObjectURLResponse.ProtoReflect.Descriptor instead.
+func (*ObjectURLResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ObjectURLResponse) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *ObjectURLResponse) GetObjectKey() string {
+	if x != nil {
+		return x.ObjectKey
+	}
+	return ""
+}
+
+func (x *ObjectURLResponse) GetPermanentUrl() string {
+	if x != nil {
+		return x.PermanentUrl
+	}
+	return ""
+}
+
+func (x *ObjectURLResponse) GetSignedUrl() string {
+	if x != nil {
+		return x.SignedUrl
+	}
+	return ""
+}
+
+func (x *ObjectURLResponse) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+type DownloadObjectRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Endpoint      string                 `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	RegionId      string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	Bucket        string                 `protobuf:"bytes,3,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	ObjectKey     string                 `protobuf:"bytes,4,opt,name=object_key,json=objectKey,proto3" json:"object_key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadObjectRequest) Reset() {
+	*x = DownloadObjectRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadObjectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadObjectRequest) ProtoMessage() {}
+
+func (x *DownloadObjectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadObjectRequest.ProtoReflect.Descriptor instead.
+func (*DownloadObjectRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *DownloadObjectRequest) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *DownloadObjectRequest) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *DownloadObjectRequest) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *DownloadObjectRequest) GetObjectKey() string {
+	if x != nil {
+		return x.ObjectKey
+	}
+	return ""
+}
+
+type DownloadObjectResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Bucket        string                 `protobuf:"bytes,1,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	ObjectKey     string                 `protobuf:"bytes,2,opt,name=object_key,json=objectKey,proto3" json:"object_key,omitempty"`
+	Content       []byte                 `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
+	ContentType   string                 `protobuf:"bytes,4,opt,name=content_type,json=contentType,proto3" json:"content_type,omitempty"`
+	ContentLength int64                  `protobuf:"varint,5,opt,name=content_length,json=contentLength,proto3" json:"content_length,omitempty"`
+	Etag          string                 `protobuf:"bytes,6,opt,name=etag,proto3" json:"etag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadObjectResponse) Reset() {
+	*x = DownloadObjectResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadObjectResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadObjectResponse) ProtoMessage() {}
+
+func (x *DownloadObjectResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadObjectResponse.ProtoReflect.Descriptor instead.
+func (*DownloadObjectResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *DownloadObjectResponse) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *DownloadObjectResponse) GetObjectKey() string {
+	if x != nil {
+		return x.ObjectKey
+	}
+	return ""
+}
+
+func (x *DownloadObjectResponse) GetContent() []byte {
+	if x != nil {
+		return x.Content
+	}
+	return nil
+}
+
+func (x *DownloadObjectResponse) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+func (x *DownloadObjectResponse) GetContentLength() int64 {
+	if x != nil {
+		return x.ContentLength
+	}
+	return 0
+}
+
+func (x *DownloadObjectResponse) GetEtag() string {
+	if x != nil {
+		return x.Etag
+	}
+	return ""
+}
+
+type ListObjectsRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Endpoint          string                 `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	RegionId          string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	Bucket            string                 `protobuf:"bytes,3,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	Prefix            string                 `protobuf:"bytes,4,opt,name=prefix,proto3" json:"prefix,omitempty"`
+	ContinuationToken string                 `protobuf:"bytes,5,opt,name=continuation_token,json=continuationToken,proto3" json:"continuation_token,omitempty"`
+	MaxKeys           int32                  `protobuf:"varint,6,opt,name=max_keys,json=maxKeys,proto3" json:"max_keys,omitempty"`
+	Delimiter         string                 `protobuf:"bytes,7,opt,name=delimiter,proto3" json:"delimiter,omitempty"`
+	StartAfter        string                 `protobuf:"bytes,8,opt,name=start_after,json=startAfter,proto3" json:"start_after,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ListObjectsRequest) Reset() {
+	*x = ListObjectsRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListObjectsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListObjectsRequest) ProtoMessage() {}
+
+func (x *ListObjectsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListObjectsRequest.ProtoReflect.Descriptor instead.
+func (*ListObjectsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListObjectsRequest) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *ListObjectsRequest) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *ListObjectsRequest) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *ListObjectsRequest) GetPrefix() string {
+	if x != nil {
+		return x.Prefix
+	}
+	return ""
+}
+
+func (x *ListObjectsRequest) GetContinuationToken() string {
+	if x != nil {
+		return x.ContinuationToken
+	}
+	return ""
+}
+
+func (x *ListObjectsRequest) GetMaxKeys() int32 {
+	if x != nil {
+		return x.MaxKeys
+	}
+	return 0
+}
+
+func (x *ListObjectsRequest) GetDelimiter() string {
+	if x != nil {
+		return x.Delimiter
+	}
+	return ""
+}
+
+func (x *ListObjectsRequest) GetStartAfter() string {
+	if x != nil {
+		return x.StartAfter
+	}
+	return ""
+}
+
+type ListObjectsResponse struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Objects               []*ObjectInfo          `protobuf:"bytes,1,rep,name=objects,proto3" json:"objects,omitempty"`
+	CommonPrefixes        []string               `protobuf:"bytes,2,rep,name=common_prefixes,json=commonPrefixes,proto3" json:"common_prefixes,omitempty"`
+	Prefix                string                 `protobuf:"bytes,3,opt,name=prefix,proto3" json:"prefix,omitempty"`
+	IsTruncated           bool                   `protobuf:"varint,4,opt,name=is_truncated,json=isTruncated,proto3" json:"is_truncated,omitempty"`
+	NextContinuationToken string                 `protobuf:"bytes,5,opt,name=next_continuation_token,json=nextContinuationToken,proto3" json:"next_continuation_token,omitempty"`
+	MaxKeys               int32                  `protobuf:"varint,6,opt,name=max_keys,json=maxKeys,proto3" json:"max_keys,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *ListObjectsResponse) Reset() {
+	*x = ListObjectsResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListObjectsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListObjectsResponse) ProtoMessage() {}
+
+func (x *ListObjectsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListObjectsResponse.ProtoReflect.Descriptor instead.
+func (*ListObjectsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ListObjectsResponse) GetObjects() []*ObjectInfo {
+	if x != nil {
+		return x.Objects
+	}
+	return nil
+}
+
+func (x *ListObjectsResponse) GetCommonPrefixes() []string {
+	if x != nil {
+		return x.CommonPrefixes
+	}
+	return nil
+}
+
+func (x *ListObjectsResponse) GetPrefix() string {
+	if x != nil {
+		return x.Prefix
+	}
+	return ""
+}
+
+func (x *ListObjectsResponse) GetIsTruncated() bool {
+	if x != nil {
+		return x.IsTruncated
+	}
+	return false
+}
+
+func (x *ListObjectsResponse) GetNextContinuationToken() string {
+	if x != nil {
+		return x.NextContinuationToken
+	}
+	return ""
+}
+
+func (x *ListObjectsResponse) GetMaxKeys() int32 {
+	if x != nil {
+		return x.MaxKeys
+	}
+	return 0
+}
+
+type DeleteObjectRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Endpoint      string                 `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	RegionId      string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	Bucket        string                 `protobuf:"bytes,3,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	ObjectKey     string                 `protobuf:"bytes,4,opt,name=object_key,json=objectKey,proto3" json:"object_key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteObjectRequest) Reset() {
+	*x = DeleteObjectRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteObjectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteObjectRequest) ProtoMessage() {}
+
+func (x *DeleteObjectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteObjectRequest.ProtoReflect.Descriptor instead.
+func (*DeleteObjectRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *DeleteObjectRequest) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *DeleteObjectRequest) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *DeleteObjectRequest) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *DeleteObjectRequest) GetObjectKey() string {
+	if x != nil {
+		return x.ObjectKey
+	}
+	return ""
+}
+
+type DeleteObjectResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Bucket        string                 `protobuf:"bytes,1,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	ObjectKey     string                 `protobuf:"bytes,2,opt,name=object_key,json=objectKey,proto3" json:"object_key,omitempty"`
+	Deleted       bool                   `protobuf:"varint,3,opt,name=deleted,proto3" json:"deleted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteObjectResponse) Reset() {
+	*x = DeleteObjectResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteObjectResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteObjectResponse) ProtoMessage() {}
+
+func (x *DeleteObjectResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteObjectResponse.ProtoReflect.Descriptor instead.
+func (*DeleteObjectResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *DeleteObjectResponse) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *DeleteObjectResponse) GetObjectKey() string {
+	if x != nil {
+		return x.ObjectKey
+	}
+	return ""
+}
+
+func (x *DeleteObjectResponse) GetDeleted() bool {
+	if x != nil {
+		return x.Deleted
+	}
+	return false
+}
+
+type DoesObjectExistRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Endpoint      string                 `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	RegionId      string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	Bucket        string                 `protobuf:"bytes,3,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	ObjectKey     string                 `protobuf:"bytes,4,opt,name=object_key,json=objectKey,proto3" json:"object_key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DoesObjectExistRequest) Reset() {
+	*x = DoesObjectExistRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DoesObjectExistRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DoesObjectExistRequest) ProtoMessage() {}
+
+func (x *DoesObjectExistRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DoesObjectExistRequest.ProtoReflect.Descriptor instead.
+func (*DoesObjectExistRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *DoesObjectExistRequest) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *DoesObjectExistRequest) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *DoesObjectExistRequest) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *DoesObjectExistRequest) GetObjectKey() string {
+	if x != nil {
+		return x.ObjectKey
+	}
+	return ""
+}
+
+type DoesObjectExistResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Bucket        string                 `protobuf:"bytes,1,opt,name=bucket,proto3" json:"bucket,omitempty"`
+	ObjectKey     string                 `protobuf:"bytes,2,opt,name=object_key,json=objectKey,proto3" json:"object_key,omitempty"`
+	Exists        bool                   `protobuf:"varint,3,opt,name=exists,proto3" json:"exists,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DoesObjectExistResponse) Reset() {
+	*x = DoesObjectExistResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DoesObjectExistResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DoesObjectExistResponse) ProtoMessage() {}
+
+func (x *DoesObjectExistResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DoesObjectExistResponse.ProtoReflect.Descriptor instead.
+func (*DoesObjectExistResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *DoesObjectExistResponse) GetBucket() string {
+	if x != nil {
+		return x.Bucket
+	}
+	return ""
+}
+
+func (x *DoesObjectExistResponse) GetObjectKey() string {
+	if x != nil {
+		return x.ObjectKey
+	}
+	return ""
+}
+
+func (x *DoesObjectExistResponse) GetExists() bool {
+	if x != nil {
+		return x.Exists
+	}
+	return false
+}
+
+// CertificateOrderInfo mirrors one item of CAS ListUserCertificateOrder.
+type CertificateOrderInfo struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	AliyunOrderId   int64                  `protobuf:"varint,1,opt,name=aliyun_order_id,json=aliyunOrderId,proto3" json:"aliyun_order_id,omitempty"`
+	OrderId         int64                  `protobuf:"varint,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	CertificateId   int64                  `protobuf:"varint,3,opt,name=certificate_id,json=certificateId,proto3" json:"certificate_id,omitempty"`
+	Name            string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	CommonName      string                 `protobuf:"bytes,5,opt,name=common_name,json=commonName,proto3" json:"common_name,omitempty"`
+	Domain          string                 `protobuf:"bytes,6,opt,name=domain,proto3" json:"domain,omitempty"`
+	Sans            string                 `protobuf:"bytes,7,opt,name=sans,proto3" json:"sans,omitempty"`
+	DomainCount     int64                  `protobuf:"varint,8,opt,name=domain_count,json=domainCount,proto3" json:"domain_count,omitempty"`
+	WildDomainCount int64                  `protobuf:"varint,9,opt,name=wild_domain_count,json=wildDomainCount,proto3" json:"wild_domain_count,omitempty"`
+	DomainType      string                 `protobuf:"bytes,10,opt,name=domain_type,json=domainType,proto3" json:"domain_type,omitempty"`
+	CertType        string                 `protobuf:"bytes,11,opt,name=cert_type,json=certType,proto3" json:"cert_type,omitempty"`
+	ProductCode     string                 `protobuf:"bytes,12,opt,name=product_code,json=productCode,proto3" json:"product_code,omitempty"`
+	ProductName     string                 `protobuf:"bytes,13,opt,name=product_name,json=productName,proto3" json:"product_name,omitempty"`
+	RootBrand       string                 `protobuf:"bytes,14,opt,name=root_brand,json=rootBrand,proto3" json:"root_brand,omitempty"`
+	Algorithm       string                 `protobuf:"bytes,15,opt,name=algorithm,proto3" json:"algorithm,omitempty"`
+	Issuer          string                 `protobuf:"bytes,16,opt,name=issuer,proto3" json:"issuer,omitempty"`
+	SerialNo        string                 `protobuf:"bytes,17,opt,name=serial_no,json=serialNo,proto3" json:"serial_no,omitempty"`
+	Fingerprint     string                 `protobuf:"bytes,18,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
+	Sha2            string                 `protobuf:"bytes,19,opt,name=sha2,proto3" json:"sha2,omitempty"`
+	Status          string                 `protobuf:"bytes,20,opt,name=status,proto3" json:"status,omitempty"`
+	TrusteeStatus   string                 `protobuf:"bytes,21,opt,name=trustee_status,json=trusteeStatus,proto3" json:"trustee_status,omitempty"`
+	SourceType      string                 `protobuf:"bytes,22,opt,name=source_type,json=sourceType,proto3" json:"source_type,omitempty"`
+	InstanceId      string                 `protobuf:"bytes,23,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
+	OrgName         string                 `protobuf:"bytes,24,opt,name=org_name,json=orgName,proto3" json:"org_name,omitempty"`
+	Province        string                 `protobuf:"bytes,25,opt,name=province,proto3" json:"province,omitempty"`
+	City            string                 `protobuf:"bytes,26,opt,name=city,proto3" json:"city,omitempty"`
+	Country         string                 `protobuf:"bytes,27,opt,name=country,proto3" json:"country,omitempty"`
+	CertStartTime   int64                  `protobuf:"varint,28,opt,name=cert_start_time,json=certStartTime,proto3" json:"cert_start_time,omitempty"`
+	CertEndTime     int64                  `protobuf:"varint,29,opt,name=cert_end_time,json=certEndTime,proto3" json:"cert_end_time,omitempty"`
+	BuyDate         int64                  `protobuf:"varint,30,opt,name=buy_date,json=buyDate,proto3" json:"buy_date,omitempty"`
+	StartDate       string                 `protobuf:"bytes,31,opt,name=start_date,json=startDate,proto3" json:"start_date,omitempty"`
+	EndDate         string                 `protobuf:"bytes,32,opt,name=end_date,json=endDate,proto3" json:"end_date,omitempty"`
+	Expired         bool                   `protobuf:"varint,33,opt,name=expired,proto3" json:"expired,omitempty"`
+	Upload          bool                   `protobuf:"varint,34,opt,name=upload,proto3" json:"upload,omitempty"`
+	PartnerOrderId  string                 `protobuf:"bytes,35,opt,name=partner_order_id,json=partnerOrderId,proto3" json:"partner_order_id,omitempty"`
+	ResourceGroupId string                 `protobuf:"bytes,36,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *CertificateOrderInfo) Reset() {
+	*x = CertificateOrderInfo{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CertificateOrderInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CertificateOrderInfo) ProtoMessage() {}
+
+func (x *CertificateOrderInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CertificateOrderInfo.ProtoReflect.Descriptor instead.
+func (*CertificateOrderInfo) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *CertificateOrderInfo) GetAliyunOrderId() int64 {
+	if x != nil {
+		return x.AliyunOrderId
+	}
+	return 0
+}
+
+func (x *CertificateOrderInfo) GetOrderId() int64 {
+	if x != nil {
+		return x.OrderId
+	}
+	return 0
+}
+
+func (x *CertificateOrderInfo) GetCertificateId() int64 {
+	if x != nil {
+		return x.CertificateId
+	}
+	return 0
+}
+
+func (x *CertificateOrderInfo) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetCommonName() string {
+	if x != nil {
+		return x.CommonName
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetDomain() string {
+	if x != nil {
+		return x.Domain
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetSans() string {
+	if x != nil {
+		return x.Sans
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetDomainCount() int64 {
+	if x != nil {
+		return x.DomainCount
+	}
+	return 0
+}
+
+func (x *CertificateOrderInfo) GetWildDomainCount() int64 {
+	if x != nil {
+		return x.WildDomainCount
+	}
+	return 0
+}
+
+func (x *CertificateOrderInfo) GetDomainType() string {
+	if x != nil {
+		return x.DomainType
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetCertType() string {
+	if x != nil {
+		return x.CertType
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetProductCode() string {
+	if x != nil {
+		return x.ProductCode
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetProductName() string {
+	if x != nil {
+		return x.ProductName
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetRootBrand() string {
+	if x != nil {
+		return x.RootBrand
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetAlgorithm() string {
+	if x != nil {
+		return x.Algorithm
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetIssuer() string {
+	if x != nil {
+		return x.Issuer
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetSerialNo() string {
+	if x != nil {
+		return x.SerialNo
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetFingerprint() string {
+	if x != nil {
+		return x.Fingerprint
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetSha2() string {
+	if x != nil {
+		return x.Sha2
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetTrusteeStatus() string {
+	if x != nil {
+		return x.TrusteeStatus
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetSourceType() string {
+	if x != nil {
+		return x.SourceType
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetInstanceId() string {
+	if x != nil {
+		return x.InstanceId
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetOrgName() string {
+	if x != nil {
+		return x.OrgName
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetProvince() string {
+	if x != nil {
+		return x.Province
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetCity() string {
+	if x != nil {
+		return x.City
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetCountry() string {
+	if x != nil {
+		return x.Country
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetCertStartTime() int64 {
+	if x != nil {
+		return x.CertStartTime
+	}
+	return 0
+}
+
+func (x *CertificateOrderInfo) GetCertEndTime() int64 {
+	if x != nil {
+		return x.CertEndTime
+	}
+	return 0
+}
+
+func (x *CertificateOrderInfo) GetBuyDate() int64 {
+	if x != nil {
+		return x.BuyDate
+	}
+	return 0
+}
+
+func (x *CertificateOrderInfo) GetStartDate() string {
+	if x != nil {
+		return x.StartDate
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetEndDate() string {
+	if x != nil {
+		return x.EndDate
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetExpired() bool {
+	if x != nil {
+		return x.Expired
+	}
+	return false
+}
+
+func (x *CertificateOrderInfo) GetUpload() bool {
+	if x != nil {
+		return x.Upload
+	}
+	return false
+}
+
+func (x *CertificateOrderInfo) GetPartnerOrderId() string {
+	if x != nil {
+		return x.PartnerOrderId
+	}
+	return ""
+}
+
+func (x *CertificateOrderInfo) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
+	}
+	return ""
+}
+
+type ListCertificateOrdersRequest struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Keyword string                 `protobuf:"bytes,1,opt,name=keyword,proto3" json:"keyword,omitempty"`
+	// PAID | FREE | UPLOAD (CAS OrderType).
+	OrderType string `protobuf:"bytes,2,opt,name=order_type,json=orderType,proto3" json:"order_type,omitempty"`
+	// Certificate application/issue status filter.
+	Status          string `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	ResourceGroupId string `protobuf:"bytes,4,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	CurrentPage     int32  `protobuf:"varint,5,opt,name=current_page,json=currentPage,proto3" json:"current_page,omitempty"`
+	ShowSize        int32  `protobuf:"varint,6,opt,name=show_size,json=showSize,proto3" json:"show_size,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListCertificateOrdersRequest) Reset() {
+	*x = ListCertificateOrdersRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCertificateOrdersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCertificateOrdersRequest) ProtoMessage() {}
+
+func (x *ListCertificateOrdersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCertificateOrdersRequest.ProtoReflect.Descriptor instead.
+func (*ListCertificateOrdersRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *ListCertificateOrdersRequest) GetKeyword() string {
+	if x != nil {
+		return x.Keyword
+	}
+	return ""
+}
+
+func (x *ListCertificateOrdersRequest) GetOrderType() string {
+	if x != nil {
+		return x.OrderType
+	}
+	return ""
+}
+
+func (x *ListCertificateOrdersRequest) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ListCertificateOrdersRequest) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
+	}
+	return ""
+}
+
+func (x *ListCertificateOrdersRequest) GetCurrentPage() int32 {
+	if x != nil {
+		return x.CurrentPage
+	}
+	return 0
+}
+
+func (x *ListCertificateOrdersRequest) GetShowSize() int32 {
+	if x != nil {
+		return x.ShowSize
+	}
+	return 0
+}
+
+type ListCertificateOrdersResponse struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Orders        []*CertificateOrderInfo `protobuf:"bytes,1,rep,name=orders,proto3" json:"orders,omitempty"`
+	TotalCount    int64                   `protobuf:"varint,2,opt,name=total_count,json=totalCount,proto3" json:"total_count,omitempty"`
+	CurrentPage   int32                   `protobuf:"varint,3,opt,name=current_page,json=currentPage,proto3" json:"current_page,omitempty"`
+	ShowSize      int32                   `protobuf:"varint,4,opt,name=show_size,json=showSize,proto3" json:"show_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCertificateOrdersResponse) Reset() {
+	*x = ListCertificateOrdersResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCertificateOrdersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCertificateOrdersResponse) ProtoMessage() {}
+
+func (x *ListCertificateOrdersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCertificateOrdersResponse.ProtoReflect.Descriptor instead.
+func (*ListCertificateOrdersResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ListCertificateOrdersResponse) GetOrders() []*CertificateOrderInfo {
+	if x != nil {
+		return x.Orders
+	}
+	return nil
+}
+
+func (x *ListCertificateOrdersResponse) GetTotalCount() int64 {
+	if x != nil {
+		return x.TotalCount
+	}
+	return 0
+}
+
+func (x *ListCertificateOrdersResponse) GetCurrentPage() int32 {
+	if x != nil {
+		return x.CurrentPage
+	}
+	return 0
+}
+
+func (x *ListCertificateOrdersResponse) GetShowSize() int32 {
+	if x != nil {
+		return x.ShowSize
+	}
+	return 0
+}
+
+type GetCertificateDetailRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	CertId int64                  `protobuf:"varint,1,opt,name=cert_id,json=certId,proto3" json:"cert_id,omitempty"`
+	// When true the cloud returns a filtered (sensitive-field-stripped) payload.
+	CertFilter    bool `protobuf:"varint,2,opt,name=cert_filter,json=certFilter,proto3" json:"cert_filter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCertificateDetailRequest) Reset() {
+	*x = GetCertificateDetailRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCertificateDetailRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCertificateDetailRequest) ProtoMessage() {}
+
+func (x *GetCertificateDetailRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCertificateDetailRequest.ProtoReflect.Descriptor instead.
+func (*GetCertificateDetailRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *GetCertificateDetailRequest) GetCertId() int64 {
+	if x != nil {
+		return x.CertId
+	}
+	return 0
+}
+
+func (x *GetCertificateDetailRequest) GetCertFilter() bool {
+	if x != nil {
+		return x.CertFilter
+	}
+	return false
+}
+
+// GetCertificateDetailResponse deliberately omits Key/SignPrivateKey/
+// EncryptPrivateKey; only public certificate material and metadata are returned.
+type GetCertificateDetailResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name            string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Common          string                 `protobuf:"bytes,3,opt,name=common,proto3" json:"common,omitempty"`
+	Issuer          string                 `protobuf:"bytes,4,opt,name=issuer,proto3" json:"issuer,omitempty"`
+	Fingerprint     string                 `protobuf:"bytes,5,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
+	OrgName         string                 `protobuf:"bytes,6,opt,name=org_name,json=orgName,proto3" json:"org_name,omitempty"`
+	Province        string                 `protobuf:"bytes,7,opt,name=province,proto3" json:"province,omitempty"`
+	City            string                 `protobuf:"bytes,8,opt,name=city,proto3" json:"city,omitempty"`
+	Country         string                 `protobuf:"bytes,9,opt,name=country,proto3" json:"country,omitempty"`
+	Sans            string                 `protobuf:"bytes,10,opt,name=sans,proto3" json:"sans,omitempty"`
+	Algorithm       string                 `protobuf:"bytes,11,opt,name=algorithm,proto3" json:"algorithm,omitempty"`
+	StartDate       string                 `protobuf:"bytes,12,opt,name=start_date,json=startDate,proto3" json:"start_date,omitempty"`
+	EndDate         string                 `protobuf:"bytes,13,opt,name=end_date,json=endDate,proto3" json:"end_date,omitempty"`
+	Expired         bool                   `protobuf:"varint,14,opt,name=expired,proto3" json:"expired,omitempty"`
+	BuyInAliyun     bool                   `protobuf:"varint,15,opt,name=buy_in_aliyun,json=buyInAliyun,proto3" json:"buy_in_aliyun,omitempty"`
+	OrderId         int64                  `protobuf:"varint,16,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	ResourceGroupId string                 `protobuf:"bytes,17,opt,name=resource_group_id,json=resourceGroupId,proto3" json:"resource_group_id,omitempty"`
+	// Public certificate PEM (server/encryption cert). Private keys are not returned.
+	Cert          string `protobuf:"bytes,18,opt,name=cert,proto3" json:"cert,omitempty"`
+	SignCert      string `protobuf:"bytes,19,opt,name=sign_cert,json=signCert,proto3" json:"sign_cert,omitempty"`
+	EncryptCert   string `protobuf:"bytes,20,opt,name=encrypt_cert,json=encryptCert,proto3" json:"encrypt_cert,omitempty"`
+	RequestId     string `protobuf:"bytes,21,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCertificateDetailResponse) Reset() {
+	*x = GetCertificateDetailResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCertificateDetailResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCertificateDetailResponse) ProtoMessage() {}
+
+func (x *GetCertificateDetailResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCertificateDetailResponse.ProtoReflect.Descriptor instead.
+func (*GetCertificateDetailResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *GetCertificateDetailResponse) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *GetCertificateDetailResponse) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetCommon() string {
+	if x != nil {
+		return x.Common
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetIssuer() string {
+	if x != nil {
+		return x.Issuer
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetFingerprint() string {
+	if x != nil {
+		return x.Fingerprint
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetOrgName() string {
+	if x != nil {
+		return x.OrgName
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetProvince() string {
+	if x != nil {
+		return x.Province
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetCity() string {
+	if x != nil {
+		return x.City
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetCountry() string {
+	if x != nil {
+		return x.Country
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetSans() string {
+	if x != nil {
+		return x.Sans
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetAlgorithm() string {
+	if x != nil {
+		return x.Algorithm
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetStartDate() string {
+	if x != nil {
+		return x.StartDate
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetEndDate() string {
+	if x != nil {
+		return x.EndDate
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetExpired() bool {
+	if x != nil {
+		return x.Expired
+	}
+	return false
+}
+
+func (x *GetCertificateDetailResponse) GetBuyInAliyun() bool {
+	if x != nil {
+		return x.BuyInAliyun
+	}
+	return false
+}
+
+func (x *GetCertificateDetailResponse) GetOrderId() int64 {
+	if x != nil {
+		return x.OrderId
+	}
+	return 0
+}
+
+func (x *GetCertificateDetailResponse) GetResourceGroupId() string {
+	if x != nil {
+		return x.ResourceGroupId
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetCert() string {
+	if x != nil {
+		return x.Cert
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetSignCert() string {
+	if x != nil {
+		return x.SignCert
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetEncryptCert() string {
+	if x != nil {
+		return x.EncryptCert
+	}
+	return ""
+}
+
+func (x *GetCertificateDetailResponse) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+type DescribeCertificateStateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OrderId       int64                  `protobuf:"varint,1,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DescribeCertificateStateRequest) Reset() {
+	*x = DescribeCertificateStateRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DescribeCertificateStateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DescribeCertificateStateRequest) ProtoMessage() {}
+
+func (x *DescribeCertificateStateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DescribeCertificateStateRequest.ProtoReflect.Descriptor instead.
+func (*DescribeCertificateStateRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *DescribeCertificateStateRequest) GetOrderId() int64 {
+	if x != nil {
+		return x.OrderId
+	}
+	return 0
+}
+
+type DescribeCertificateStateResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Domain        string                 `protobuf:"bytes,2,opt,name=domain,proto3" json:"domain,omitempty"`
+	RecordType    string                 `protobuf:"bytes,3,opt,name=record_type,json=recordType,proto3" json:"record_type,omitempty"`
+	RecordDomain  string                 `protobuf:"bytes,4,opt,name=record_domain,json=recordDomain,proto3" json:"record_domain,omitempty"`
+	RecordValue   string                 `protobuf:"bytes,5,opt,name=record_value,json=recordValue,proto3" json:"record_value,omitempty"`
+	ValidateType  string                 `protobuf:"bytes,6,opt,name=validate_type,json=validateType,proto3" json:"validate_type,omitempty"`
+	Uri           string                 `protobuf:"bytes,7,opt,name=uri,proto3" json:"uri,omitempty"`
+	Content       string                 `protobuf:"bytes,8,opt,name=content,proto3" json:"content,omitempty"`
+	Certificate   string                 `protobuf:"bytes,9,opt,name=certificate,proto3" json:"certificate,omitempty"`
+	RequestId     string                 `protobuf:"bytes,10,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DescribeCertificateStateResponse) Reset() {
+	*x = DescribeCertificateStateResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DescribeCertificateStateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DescribeCertificateStateResponse) ProtoMessage() {}
+
+func (x *DescribeCertificateStateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DescribeCertificateStateResponse.ProtoReflect.Descriptor instead.
+func (*DescribeCertificateStateResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *DescribeCertificateStateResponse) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *DescribeCertificateStateResponse) GetDomain() string {
+	if x != nil {
+		return x.Domain
+	}
+	return ""
+}
+
+func (x *DescribeCertificateStateResponse) GetRecordType() string {
+	if x != nil {
+		return x.RecordType
+	}
+	return ""
+}
+
+func (x *DescribeCertificateStateResponse) GetRecordDomain() string {
+	if x != nil {
+		return x.RecordDomain
+	}
+	return ""
+}
+
+func (x *DescribeCertificateStateResponse) GetRecordValue() string {
+	if x != nil {
+		return x.RecordValue
+	}
+	return ""
+}
+
+func (x *DescribeCertificateStateResponse) GetValidateType() string {
+	if x != nil {
+		return x.ValidateType
+	}
+	return ""
+}
+
+func (x *DescribeCertificateStateResponse) GetUri() string {
+	if x != nil {
+		return x.Uri
+	}
+	return ""
+}
+
+func (x *DescribeCertificateStateResponse) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *DescribeCertificateStateResponse) GetCertificate() string {
+	if x != nil {
+		return x.Certificate
+	}
+	return ""
+}
+
+func (x *DescribeCertificateStateResponse) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+// DeployCertificateInstanceRequest is intentionally generic because the
+// DeployCertificateInstance action is invoked through CommonRequest (absent
+// from the classic SDK). Target carries the cloud resource to deploy to.
+type DeployCertificateInstanceRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	CertId int64                  `protobuf:"varint,1,opt,name=cert_id,json=certId,proto3" json:"cert_id,omitempty"`
+	// Target cloud service, e.g. SLB | CDN | WAF | ALB | DCDN | APCA.
+	Service string `protobuf:"bytes,2,opt,name=service,proto3" json:"service,omitempty"`
+	// Cloud resource instance id to deploy the certificate to.
+	InstanceId string `protobuf:"bytes,3,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
+	// Optional certificate name override used on the target resource.
+	Name string `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	// Target-specific status/flag when required by the chosen service.
+	Status string `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
+	// Additional action-specific passthrough parameters.
+	ExtraParams   map[string]string `protobuf:"bytes,6,rep,name=extra_params,json=extraParams,proto3" json:"extra_params,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeployCertificateInstanceRequest) Reset() {
+	*x = DeployCertificateInstanceRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeployCertificateInstanceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeployCertificateInstanceRequest) ProtoMessage() {}
+
+func (x *DeployCertificateInstanceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeployCertificateInstanceRequest.ProtoReflect.Descriptor instead.
+func (*DeployCertificateInstanceRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *DeployCertificateInstanceRequest) GetCertId() int64 {
+	if x != nil {
+		return x.CertId
+	}
+	return 0
+}
+
+func (x *DeployCertificateInstanceRequest) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *DeployCertificateInstanceRequest) GetInstanceId() string {
+	if x != nil {
+		return x.InstanceId
+	}
+	return ""
+}
+
+func (x *DeployCertificateInstanceRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DeployCertificateInstanceRequest) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *DeployCertificateInstanceRequest) GetExtraParams() map[string]string {
+	if x != nil {
+		return x.ExtraParams
+	}
+	return nil
+}
+
+type DeployCertificateInstanceResponse struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	RequestId string                 `protobuf:"bytes,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	// Full raw CommonRequest result for forward compatibility.
+	Result        map[string]string `protobuf:"bytes,2,rep,name=result,proto3" json:"result,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeployCertificateInstanceResponse) Reset() {
+	*x = DeployCertificateInstanceResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeployCertificateInstanceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeployCertificateInstanceResponse) ProtoMessage() {}
+
+func (x *DeployCertificateInstanceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeployCertificateInstanceResponse.ProtoReflect.Descriptor instead.
+func (*DeployCertificateInstanceResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *DeployCertificateInstanceResponse) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *DeployCertificateInstanceResponse) GetResult() map[string]string {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
 var File_proto_aliyun_aliyun_rpc_proto protoreflect.FileDescriptor
 
 const file_proto_aliyun_aliyun_rpc_proto_rawDesc = "" +
@@ -205,10 +2758,283 @@ const file_proto_aliyun_aliyun_rpc_proto_rawDesc = "" +
 	"\x04data\x18\x03 \x01(\v2\x14.google.protobuf.AnyR\x04data\x120\n" +
 	"\bdataList\x18\x04 \x03(\v2\x14.google.protobuf.AnyR\bdataList\x12&\n" +
 	"\x03map\x18\x05 \x01(\v2\x14.google.protobuf.AnyR\x03map\x12.\n" +
-	"\amapList\x18\x06 \x03(\v2\x14.google.protobuf.AnyR\amapList2s\n" +
+	"\amapList\x18\x06 \x03(\v2\x14.google.protobuf.AnyR\amapList\"_\n" +
+	"\fBucketTarget\x12\x1a\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12\x1b\n" +
+	"\tregion_id\x18\x02 \x01(\tR\bregionId\x12\x16\n" +
+	"\x06bucket\x18\x03 \x01(\tR\x06bucket\"\x86\x01\n" +
+	"\n" +
+	"BucketInfo\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1a\n" +
+	"\blocation\x18\x02 \x01(\tR\blocation\x12#\n" +
+	"\rcreation_date\x18\x03 \x01(\tR\fcreationDate\x12#\n" +
+	"\rstorage_class\x18\x04 \x01(\tR\fstorageClass\"\xa4\x01\n" +
+	"\n" +
+	"ObjectInfo\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x12\n" +
+	"\x04size\x18\x02 \x01(\x03R\x04size\x12\x12\n" +
+	"\x04etag\x18\x03 \x01(\tR\x04etag\x12#\n" +
+	"\rlast_modified\x18\x04 \x01(\tR\flastModified\x12#\n" +
+	"\rstorage_class\x18\x05 \x01(\tR\fstorageClass\x12\x12\n" +
+	"\x04type\x18\x06 \x01(\tR\x04type\"\x98\x01\n" +
+	"\x12ListBucketsRequest\x12\x1a\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12\x1b\n" +
+	"\tregion_id\x18\x02 \x01(\tR\bregionId\x12\x16\n" +
+	"\x06prefix\x18\x03 \x01(\tR\x06prefix\x12\x16\n" +
+	"\x06marker\x18\x04 \x01(\tR\x06marker\x12\x19\n" +
+	"\bmax_keys\x18\x05 \x01(\x05R\amaxKeys\"\xb5\x01\n" +
+	"\x13ListBucketsResponse\x12*\n" +
+	"\abuckets\x18\x01 \x03(\v2\x10.arpc.BucketInfoR\abuckets\x12\x16\n" +
+	"\x06prefix\x18\x02 \x01(\tR\x06prefix\x12\x16\n" +
+	"\x06marker\x18\x03 \x01(\tR\x06marker\x12\x1f\n" +
+	"\vnext_marker\x18\x04 \x01(\tR\n" +
+	"nextMarker\x12!\n" +
+	"\fis_truncated\x18\x05 \x01(\bR\visTruncated\"\x9d\x01\n" +
+	"\x13CreateBucketRequest\x12\x1a\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12\x1b\n" +
+	"\tregion_id\x18\x02 \x01(\tR\bregionId\x12\x16\n" +
+	"\x06bucket\x18\x03 \x01(\tR\x06bucket\x12\x10\n" +
+	"\x03acl\x18\x04 \x01(\tR\x03acl\x12#\n" +
+	"\rstorage_class\x18\x05 \x01(\tR\fstorageClass\"x\n" +
+	"\x13SetBucketACLRequest\x12\x1a\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12\x1b\n" +
+	"\tregion_id\x18\x02 \x01(\tR\bregionId\x12\x16\n" +
+	"\x06bucket\x18\x03 \x01(\tR\x06bucket\x12\x10\n" +
+	"\x03acl\x18\x04 \x01(\tR\x03acl\"Z\n" +
+	"\x12BucketInfoResponse\x12\x16\n" +
+	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x10\n" +
+	"\x03acl\x18\x02 \x01(\tR\x03acl\x12\x1a\n" +
+	"\blocation\x18\x03 \x01(\tR\blocation\"\xf7\x02\n" +
+	"\x13UploadObjectRequest\x12\x1a\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12\x1b\n" +
+	"\tregion_id\x18\x02 \x01(\tR\bregionId\x12\x16\n" +
+	"\x06bucket\x18\x03 \x01(\tR\x06bucket\x12\x1d\n" +
+	"\n" +
+	"object_key\x18\x04 \x01(\tR\tobjectKey\x12\x18\n" +
+	"\acontent\x18\x05 \x01(\fR\acontent\x12!\n" +
+	"\fcontent_type\x18\x06 \x01(\tR\vcontentType\x12C\n" +
+	"\bmetadata\x18\a \x03(\v2'.arpc.UploadObjectRequest.MetadataEntryR\bmetadata\x121\n" +
+	"\x15signed_url_expiry_sec\x18\b \x01(\x03R\x12signedUrlExpirySec\x1a;\n" +
+	"\rMetadataEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xec\x01\n" +
+	"\x14UploadObjectResponse\x12\x16\n" +
+	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x1d\n" +
+	"\n" +
+	"object_key\x18\x02 \x01(\tR\tobjectKey\x12\x12\n" +
+	"\x04etag\x18\x03 \x01(\tR\x04etag\x12#\n" +
+	"\rpermanent_url\x18\x04 \x01(\tR\fpermanentUrl\x12\x1d\n" +
+	"\n" +
+	"signed_url\x18\x05 \x01(\tR\tsignedUrl\x121\n" +
+	"\x15signed_url_expires_at\x18\x06 \x01(\x03R\x12signedUrlExpiresAt\x12\x12\n" +
+	"\x04size\x18\a \x01(\x03R\x04size\"\xa4\x01\n" +
+	"\x13GetObjectURLRequest\x12\x1a\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12\x1b\n" +
+	"\tregion_id\x18\x02 \x01(\tR\bregionId\x12\x16\n" +
+	"\x06bucket\x18\x03 \x01(\tR\x06bucket\x12\x1d\n" +
+	"\n" +
+	"object_key\x18\x04 \x01(\tR\tobjectKey\x12\x1d\n" +
+	"\n" +
+	"expiry_sec\x18\x05 \x01(\x03R\texpirySec\"\xad\x01\n" +
+	"\x11ObjectURLResponse\x12\x16\n" +
+	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x1d\n" +
+	"\n" +
+	"object_key\x18\x02 \x01(\tR\tobjectKey\x12#\n" +
+	"\rpermanent_url\x18\x03 \x01(\tR\fpermanentUrl\x12\x1d\n" +
+	"\n" +
+	"signed_url\x18\x04 \x01(\tR\tsignedUrl\x12\x1d\n" +
+	"\n" +
+	"expires_at\x18\x05 \x01(\x03R\texpiresAt\"\x87\x01\n" +
+	"\x15DownloadObjectRequest\x12\x1a\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12\x1b\n" +
+	"\tregion_id\x18\x02 \x01(\tR\bregionId\x12\x16\n" +
+	"\x06bucket\x18\x03 \x01(\tR\x06bucket\x12\x1d\n" +
+	"\n" +
+	"object_key\x18\x04 \x01(\tR\tobjectKey\"\xc7\x01\n" +
+	"\x16DownloadObjectResponse\x12\x16\n" +
+	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x1d\n" +
+	"\n" +
+	"object_key\x18\x02 \x01(\tR\tobjectKey\x12\x18\n" +
+	"\acontent\x18\x03 \x01(\fR\acontent\x12!\n" +
+	"\fcontent_type\x18\x04 \x01(\tR\vcontentType\x12%\n" +
+	"\x0econtent_length\x18\x05 \x01(\x03R\rcontentLength\x12\x12\n" +
+	"\x04etag\x18\x06 \x01(\tR\x04etag\"\x86\x02\n" +
+	"\x12ListObjectsRequest\x12\x1a\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12\x1b\n" +
+	"\tregion_id\x18\x02 \x01(\tR\bregionId\x12\x16\n" +
+	"\x06bucket\x18\x03 \x01(\tR\x06bucket\x12\x16\n" +
+	"\x06prefix\x18\x04 \x01(\tR\x06prefix\x12-\n" +
+	"\x12continuation_token\x18\x05 \x01(\tR\x11continuationToken\x12\x19\n" +
+	"\bmax_keys\x18\x06 \x01(\x05R\amaxKeys\x12\x1c\n" +
+	"\tdelimiter\x18\a \x01(\tR\tdelimiter\x12\x1f\n" +
+	"\vstart_after\x18\b \x01(\tR\n" +
+	"startAfter\"\xf8\x01\n" +
+	"\x13ListObjectsResponse\x12*\n" +
+	"\aobjects\x18\x01 \x03(\v2\x10.arpc.ObjectInfoR\aobjects\x12'\n" +
+	"\x0fcommon_prefixes\x18\x02 \x03(\tR\x0ecommonPrefixes\x12\x16\n" +
+	"\x06prefix\x18\x03 \x01(\tR\x06prefix\x12!\n" +
+	"\fis_truncated\x18\x04 \x01(\bR\visTruncated\x126\n" +
+	"\x17next_continuation_token\x18\x05 \x01(\tR\x15nextContinuationToken\x12\x19\n" +
+	"\bmax_keys\x18\x06 \x01(\x05R\amaxKeys\"\x85\x01\n" +
+	"\x13DeleteObjectRequest\x12\x1a\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12\x1b\n" +
+	"\tregion_id\x18\x02 \x01(\tR\bregionId\x12\x16\n" +
+	"\x06bucket\x18\x03 \x01(\tR\x06bucket\x12\x1d\n" +
+	"\n" +
+	"object_key\x18\x04 \x01(\tR\tobjectKey\"g\n" +
+	"\x14DeleteObjectResponse\x12\x16\n" +
+	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x1d\n" +
+	"\n" +
+	"object_key\x18\x02 \x01(\tR\tobjectKey\x12\x18\n" +
+	"\adeleted\x18\x03 \x01(\bR\adeleted\"\x88\x01\n" +
+	"\x16DoesObjectExistRequest\x12\x1a\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12\x1b\n" +
+	"\tregion_id\x18\x02 \x01(\tR\bregionId\x12\x16\n" +
+	"\x06bucket\x18\x03 \x01(\tR\x06bucket\x12\x1d\n" +
+	"\n" +
+	"object_key\x18\x04 \x01(\tR\tobjectKey\"h\n" +
+	"\x17DoesObjectExistResponse\x12\x16\n" +
+	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x1d\n" +
+	"\n" +
+	"object_key\x18\x02 \x01(\tR\tobjectKey\x12\x16\n" +
+	"\x06exists\x18\x03 \x01(\bR\x06exists\"\xeb\b\n" +
+	"\x14CertificateOrderInfo\x12&\n" +
+	"\x0faliyun_order_id\x18\x01 \x01(\x03R\raliyunOrderId\x12\x19\n" +
+	"\border_id\x18\x02 \x01(\x03R\aorderId\x12%\n" +
+	"\x0ecertificate_id\x18\x03 \x01(\x03R\rcertificateId\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12\x1f\n" +
+	"\vcommon_name\x18\x05 \x01(\tR\n" +
+	"commonName\x12\x16\n" +
+	"\x06domain\x18\x06 \x01(\tR\x06domain\x12\x12\n" +
+	"\x04sans\x18\a \x01(\tR\x04sans\x12!\n" +
+	"\fdomain_count\x18\b \x01(\x03R\vdomainCount\x12*\n" +
+	"\x11wild_domain_count\x18\t \x01(\x03R\x0fwildDomainCount\x12\x1f\n" +
+	"\vdomain_type\x18\n" +
+	" \x01(\tR\n" +
+	"domainType\x12\x1b\n" +
+	"\tcert_type\x18\v \x01(\tR\bcertType\x12!\n" +
+	"\fproduct_code\x18\f \x01(\tR\vproductCode\x12!\n" +
+	"\fproduct_name\x18\r \x01(\tR\vproductName\x12\x1d\n" +
+	"\n" +
+	"root_brand\x18\x0e \x01(\tR\trootBrand\x12\x1c\n" +
+	"\talgorithm\x18\x0f \x01(\tR\talgorithm\x12\x16\n" +
+	"\x06issuer\x18\x10 \x01(\tR\x06issuer\x12\x1b\n" +
+	"\tserial_no\x18\x11 \x01(\tR\bserialNo\x12 \n" +
+	"\vfingerprint\x18\x12 \x01(\tR\vfingerprint\x12\x12\n" +
+	"\x04sha2\x18\x13 \x01(\tR\x04sha2\x12\x16\n" +
+	"\x06status\x18\x14 \x01(\tR\x06status\x12%\n" +
+	"\x0etrustee_status\x18\x15 \x01(\tR\rtrusteeStatus\x12\x1f\n" +
+	"\vsource_type\x18\x16 \x01(\tR\n" +
+	"sourceType\x12\x1f\n" +
+	"\vinstance_id\x18\x17 \x01(\tR\n" +
+	"instanceId\x12\x19\n" +
+	"\borg_name\x18\x18 \x01(\tR\aorgName\x12\x1a\n" +
+	"\bprovince\x18\x19 \x01(\tR\bprovince\x12\x12\n" +
+	"\x04city\x18\x1a \x01(\tR\x04city\x12\x18\n" +
+	"\acountry\x18\x1b \x01(\tR\acountry\x12&\n" +
+	"\x0fcert_start_time\x18\x1c \x01(\x03R\rcertStartTime\x12\"\n" +
+	"\rcert_end_time\x18\x1d \x01(\x03R\vcertEndTime\x12\x19\n" +
+	"\bbuy_date\x18\x1e \x01(\x03R\abuyDate\x12\x1d\n" +
+	"\n" +
+	"start_date\x18\x1f \x01(\tR\tstartDate\x12\x19\n" +
+	"\bend_date\x18  \x01(\tR\aendDate\x12\x18\n" +
+	"\aexpired\x18! \x01(\bR\aexpired\x12\x16\n" +
+	"\x06upload\x18\" \x01(\bR\x06upload\x12(\n" +
+	"\x10partner_order_id\x18# \x01(\tR\x0epartnerOrderId\x12*\n" +
+	"\x11resource_group_id\x18$ \x01(\tR\x0fresourceGroupId\"\xdb\x01\n" +
+	"\x1cListCertificateOrdersRequest\x12\x18\n" +
+	"\akeyword\x18\x01 \x01(\tR\akeyword\x12\x1d\n" +
+	"\n" +
+	"order_type\x18\x02 \x01(\tR\torderType\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12*\n" +
+	"\x11resource_group_id\x18\x04 \x01(\tR\x0fresourceGroupId\x12!\n" +
+	"\fcurrent_page\x18\x05 \x01(\x05R\vcurrentPage\x12\x1b\n" +
+	"\tshow_size\x18\x06 \x01(\x05R\bshowSize\"\xb4\x01\n" +
+	"\x1dListCertificateOrdersResponse\x122\n" +
+	"\x06orders\x18\x01 \x03(\v2\x1a.arpc.CertificateOrderInfoR\x06orders\x12\x1f\n" +
+	"\vtotal_count\x18\x02 \x01(\x03R\n" +
+	"totalCount\x12!\n" +
+	"\fcurrent_page\x18\x03 \x01(\x05R\vcurrentPage\x12\x1b\n" +
+	"\tshow_size\x18\x04 \x01(\x05R\bshowSize\"W\n" +
+	"\x1bGetCertificateDetailRequest\x12\x17\n" +
+	"\acert_id\x18\x01 \x01(\x03R\x06certId\x12\x1f\n" +
+	"\vcert_filter\x18\x02 \x01(\bR\n" +
+	"certFilter\"\xdd\x04\n" +
+	"\x1cGetCertificateDetailResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
+	"\x06common\x18\x03 \x01(\tR\x06common\x12\x16\n" +
+	"\x06issuer\x18\x04 \x01(\tR\x06issuer\x12 \n" +
+	"\vfingerprint\x18\x05 \x01(\tR\vfingerprint\x12\x19\n" +
+	"\borg_name\x18\x06 \x01(\tR\aorgName\x12\x1a\n" +
+	"\bprovince\x18\a \x01(\tR\bprovince\x12\x12\n" +
+	"\x04city\x18\b \x01(\tR\x04city\x12\x18\n" +
+	"\acountry\x18\t \x01(\tR\acountry\x12\x12\n" +
+	"\x04sans\x18\n" +
+	" \x01(\tR\x04sans\x12\x1c\n" +
+	"\talgorithm\x18\v \x01(\tR\talgorithm\x12\x1d\n" +
+	"\n" +
+	"start_date\x18\f \x01(\tR\tstartDate\x12\x19\n" +
+	"\bend_date\x18\r \x01(\tR\aendDate\x12\x18\n" +
+	"\aexpired\x18\x0e \x01(\bR\aexpired\x12\"\n" +
+	"\rbuy_in_aliyun\x18\x0f \x01(\bR\vbuyInAliyun\x12\x19\n" +
+	"\border_id\x18\x10 \x01(\x03R\aorderId\x12*\n" +
+	"\x11resource_group_id\x18\x11 \x01(\tR\x0fresourceGroupId\x12\x12\n" +
+	"\x04cert\x18\x12 \x01(\tR\x04cert\x12\x1b\n" +
+	"\tsign_cert\x18\x13 \x01(\tR\bsignCert\x12!\n" +
+	"\fencrypt_cert\x18\x14 \x01(\tR\vencryptCert\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x15 \x01(\tR\trequestId\"<\n" +
+	"\x1fDescribeCertificateStateRequest\x12\x19\n" +
+	"\border_id\x18\x01 \x01(\x03R\aorderId\"\xc9\x02\n" +
+	" DescribeCertificateStateResponse\x12\x12\n" +
+	"\x04type\x18\x01 \x01(\tR\x04type\x12\x16\n" +
+	"\x06domain\x18\x02 \x01(\tR\x06domain\x12\x1f\n" +
+	"\vrecord_type\x18\x03 \x01(\tR\n" +
+	"recordType\x12#\n" +
+	"\rrecord_domain\x18\x04 \x01(\tR\frecordDomain\x12!\n" +
+	"\frecord_value\x18\x05 \x01(\tR\vrecordValue\x12#\n" +
+	"\rvalidate_type\x18\x06 \x01(\tR\fvalidateType\x12\x10\n" +
+	"\x03uri\x18\a \x01(\tR\x03uri\x12\x18\n" +
+	"\acontent\x18\b \x01(\tR\acontent\x12 \n" +
+	"\vcertificate\x18\t \x01(\tR\vcertificate\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\n" +
+	" \x01(\tR\trequestId\"\xbe\x02\n" +
+	" DeployCertificateInstanceRequest\x12\x17\n" +
+	"\acert_id\x18\x01 \x01(\x03R\x06certId\x12\x18\n" +
+	"\aservice\x18\x02 \x01(\tR\aservice\x12\x1f\n" +
+	"\vinstance_id\x18\x03 \x01(\tR\n" +
+	"instanceId\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12\x16\n" +
+	"\x06status\x18\x05 \x01(\tR\x06status\x12Z\n" +
+	"\fextra_params\x18\x06 \x03(\v27.arpc.DeployCertificateInstanceRequest.ExtraParamsEntryR\vextraParams\x1a>\n" +
+	"\x10ExtraParamsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xca\x01\n" +
+	"!DeployCertificateInstanceResponse\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x01 \x01(\tR\trequestId\x12K\n" +
+	"\x06result\x18\x02 \x03(\v23.arpc.DeployCertificateInstanceResponse.ResultEntryR\x06result\x1a9\n" +
+	"\vResultEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xa8\t\n" +
 	"\tAliyunRPC\x12.\n" +
 	"\aSendSms\x12\x0f.arpc.RequestAO\x1a\x10.arpc.ResponseVO\"\x00\x126\n" +
-	"\x0fDoCommonRequest\x12\x0f.arpc.RequestAO\x1a\x10.arpc.ResponseVO\"\x00B\x1fZ\x1dgithub.com/iznilul/aliyun_rpcb\x06proto3"
+	"\x0fDoCommonRequest\x12\x0f.arpc.RequestAO\x1a\x10.arpc.ResponseVO\"\x00\x12D\n" +
+	"\vListBuckets\x12\x18.arpc.ListBucketsRequest\x1a\x19.arpc.ListBucketsResponse\"\x00\x12E\n" +
+	"\fCreateBucket\x12\x19.arpc.CreateBucketRequest\x1a\x18.arpc.BucketInfoResponse\"\x00\x12E\n" +
+	"\fSetBucketACL\x12\x19.arpc.SetBucketACLRequest\x1a\x18.arpc.BucketInfoResponse\"\x00\x12G\n" +
+	"\fUploadObject\x12\x19.arpc.UploadObjectRequest\x1a\x1a.arpc.UploadObjectResponse\"\x00\x12D\n" +
+	"\fGetObjectURL\x12\x19.arpc.GetObjectURLRequest\x1a\x17.arpc.ObjectURLResponse\"\x00\x12M\n" +
+	"\x0eDownloadObject\x12\x1b.arpc.DownloadObjectRequest\x1a\x1c.arpc.DownloadObjectResponse\"\x00\x12D\n" +
+	"\vListObjects\x12\x18.arpc.ListObjectsRequest\x1a\x19.arpc.ListObjectsResponse\"\x00\x12G\n" +
+	"\fDeleteObject\x12\x19.arpc.DeleteObjectRequest\x1a\x1a.arpc.DeleteObjectResponse\"\x00\x12P\n" +
+	"\x0fDoesObjectExist\x12\x1c.arpc.DoesObjectExistRequest\x1a\x1d.arpc.DoesObjectExistResponse\"\x00\x12b\n" +
+	"\x15ListCertificateOrders\x12\".arpc.ListCertificateOrdersRequest\x1a#.arpc.ListCertificateOrdersResponse\"\x00\x12_\n" +
+	"\x14GetCertificateDetail\x12!.arpc.GetCertificateDetailRequest\x1a\".arpc.GetCertificateDetailResponse\"\x00\x12k\n" +
+	"\x18DescribeCertificateState\x12%.arpc.DescribeCertificateStateRequest\x1a&.arpc.DescribeCertificateStateResponse\"\x00\x12n\n" +
+	"\x19DeployCertificateInstance\x12&.arpc.DeployCertificateInstanceRequest\x1a'.arpc.DeployCertificateInstanceResponse\"\x00B\x1fZ\x1dgithub.com/iznilul/aliyun_rpcb\x06proto3"
 
 var (
 	file_proto_aliyun_aliyun_rpc_proto_rawDescOnce sync.Once
@@ -222,30 +3048,94 @@ func file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP() []byte {
 	return file_proto_aliyun_aliyun_rpc_proto_rawDescData
 }
 
-var file_proto_aliyun_aliyun_rpc_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_proto_aliyun_aliyun_rpc_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_proto_aliyun_aliyun_rpc_proto_goTypes = []any{
-	(*RequestAO)(nil),  // 0: arpc.RequestAO
-	(*ResponseVO)(nil), // 1: arpc.ResponseVO
-	(*anypb.Any)(nil),  // 2: google.protobuf.Any
+	(*RequestAO)(nil),                         // 0: arpc.RequestAO
+	(*ResponseVO)(nil),                        // 1: arpc.ResponseVO
+	(*BucketTarget)(nil),                      // 2: arpc.BucketTarget
+	(*BucketInfo)(nil),                        // 3: arpc.BucketInfo
+	(*ObjectInfo)(nil),                        // 4: arpc.ObjectInfo
+	(*ListBucketsRequest)(nil),                // 5: arpc.ListBucketsRequest
+	(*ListBucketsResponse)(nil),               // 6: arpc.ListBucketsResponse
+	(*CreateBucketRequest)(nil),               // 7: arpc.CreateBucketRequest
+	(*SetBucketACLRequest)(nil),               // 8: arpc.SetBucketACLRequest
+	(*BucketInfoResponse)(nil),                // 9: arpc.BucketInfoResponse
+	(*UploadObjectRequest)(nil),               // 10: arpc.UploadObjectRequest
+	(*UploadObjectResponse)(nil),              // 11: arpc.UploadObjectResponse
+	(*GetObjectURLRequest)(nil),               // 12: arpc.GetObjectURLRequest
+	(*ObjectURLResponse)(nil),                 // 13: arpc.ObjectURLResponse
+	(*DownloadObjectRequest)(nil),             // 14: arpc.DownloadObjectRequest
+	(*DownloadObjectResponse)(nil),            // 15: arpc.DownloadObjectResponse
+	(*ListObjectsRequest)(nil),                // 16: arpc.ListObjectsRequest
+	(*ListObjectsResponse)(nil),               // 17: arpc.ListObjectsResponse
+	(*DeleteObjectRequest)(nil),               // 18: arpc.DeleteObjectRequest
+	(*DeleteObjectResponse)(nil),              // 19: arpc.DeleteObjectResponse
+	(*DoesObjectExistRequest)(nil),            // 20: arpc.DoesObjectExistRequest
+	(*DoesObjectExistResponse)(nil),           // 21: arpc.DoesObjectExistResponse
+	(*CertificateOrderInfo)(nil),              // 22: arpc.CertificateOrderInfo
+	(*ListCertificateOrdersRequest)(nil),      // 23: arpc.ListCertificateOrdersRequest
+	(*ListCertificateOrdersResponse)(nil),     // 24: arpc.ListCertificateOrdersResponse
+	(*GetCertificateDetailRequest)(nil),       // 25: arpc.GetCertificateDetailRequest
+	(*GetCertificateDetailResponse)(nil),      // 26: arpc.GetCertificateDetailResponse
+	(*DescribeCertificateStateRequest)(nil),   // 27: arpc.DescribeCertificateStateRequest
+	(*DescribeCertificateStateResponse)(nil),  // 28: arpc.DescribeCertificateStateResponse
+	(*DeployCertificateInstanceRequest)(nil),  // 29: arpc.DeployCertificateInstanceRequest
+	(*DeployCertificateInstanceResponse)(nil), // 30: arpc.DeployCertificateInstanceResponse
+	nil,               // 31: arpc.UploadObjectRequest.MetadataEntry
+	nil,               // 32: arpc.DeployCertificateInstanceRequest.ExtraParamsEntry
+	nil,               // 33: arpc.DeployCertificateInstanceResponse.ResultEntry
+	(*anypb.Any)(nil), // 34: google.protobuf.Any
 }
 var file_proto_aliyun_aliyun_rpc_proto_depIdxs = []int32{
-	2,  // 0: arpc.RequestAO.data:type_name -> google.protobuf.Any
-	2,  // 1: arpc.RequestAO.dataList:type_name -> google.protobuf.Any
-	2,  // 2: arpc.RequestAO.map:type_name -> google.protobuf.Any
-	2,  // 3: arpc.RequestAO.mapList:type_name -> google.protobuf.Any
-	2,  // 4: arpc.ResponseVO.data:type_name -> google.protobuf.Any
-	2,  // 5: arpc.ResponseVO.dataList:type_name -> google.protobuf.Any
-	2,  // 6: arpc.ResponseVO.map:type_name -> google.protobuf.Any
-	2,  // 7: arpc.ResponseVO.mapList:type_name -> google.protobuf.Any
-	0,  // 8: arpc.AliyunRPC.SendSms:input_type -> arpc.RequestAO
-	0,  // 9: arpc.AliyunRPC.DoCommonRequest:input_type -> arpc.RequestAO
-	1,  // 10: arpc.AliyunRPC.SendSms:output_type -> arpc.ResponseVO
-	1,  // 11: arpc.AliyunRPC.DoCommonRequest:output_type -> arpc.ResponseVO
-	10, // [10:12] is the sub-list for method output_type
-	8,  // [8:10] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	34, // 0: arpc.RequestAO.data:type_name -> google.protobuf.Any
+	34, // 1: arpc.RequestAO.dataList:type_name -> google.protobuf.Any
+	34, // 2: arpc.RequestAO.map:type_name -> google.protobuf.Any
+	34, // 3: arpc.RequestAO.mapList:type_name -> google.protobuf.Any
+	34, // 4: arpc.ResponseVO.data:type_name -> google.protobuf.Any
+	34, // 5: arpc.ResponseVO.dataList:type_name -> google.protobuf.Any
+	34, // 6: arpc.ResponseVO.map:type_name -> google.protobuf.Any
+	34, // 7: arpc.ResponseVO.mapList:type_name -> google.protobuf.Any
+	3,  // 8: arpc.ListBucketsResponse.buckets:type_name -> arpc.BucketInfo
+	31, // 9: arpc.UploadObjectRequest.metadata:type_name -> arpc.UploadObjectRequest.MetadataEntry
+	4,  // 10: arpc.ListObjectsResponse.objects:type_name -> arpc.ObjectInfo
+	22, // 11: arpc.ListCertificateOrdersResponse.orders:type_name -> arpc.CertificateOrderInfo
+	32, // 12: arpc.DeployCertificateInstanceRequest.extra_params:type_name -> arpc.DeployCertificateInstanceRequest.ExtraParamsEntry
+	33, // 13: arpc.DeployCertificateInstanceResponse.result:type_name -> arpc.DeployCertificateInstanceResponse.ResultEntry
+	0,  // 14: arpc.AliyunRPC.SendSms:input_type -> arpc.RequestAO
+	0,  // 15: arpc.AliyunRPC.DoCommonRequest:input_type -> arpc.RequestAO
+	5,  // 16: arpc.AliyunRPC.ListBuckets:input_type -> arpc.ListBucketsRequest
+	7,  // 17: arpc.AliyunRPC.CreateBucket:input_type -> arpc.CreateBucketRequest
+	8,  // 18: arpc.AliyunRPC.SetBucketACL:input_type -> arpc.SetBucketACLRequest
+	10, // 19: arpc.AliyunRPC.UploadObject:input_type -> arpc.UploadObjectRequest
+	12, // 20: arpc.AliyunRPC.GetObjectURL:input_type -> arpc.GetObjectURLRequest
+	14, // 21: arpc.AliyunRPC.DownloadObject:input_type -> arpc.DownloadObjectRequest
+	16, // 22: arpc.AliyunRPC.ListObjects:input_type -> arpc.ListObjectsRequest
+	18, // 23: arpc.AliyunRPC.DeleteObject:input_type -> arpc.DeleteObjectRequest
+	20, // 24: arpc.AliyunRPC.DoesObjectExist:input_type -> arpc.DoesObjectExistRequest
+	23, // 25: arpc.AliyunRPC.ListCertificateOrders:input_type -> arpc.ListCertificateOrdersRequest
+	25, // 26: arpc.AliyunRPC.GetCertificateDetail:input_type -> arpc.GetCertificateDetailRequest
+	27, // 27: arpc.AliyunRPC.DescribeCertificateState:input_type -> arpc.DescribeCertificateStateRequest
+	29, // 28: arpc.AliyunRPC.DeployCertificateInstance:input_type -> arpc.DeployCertificateInstanceRequest
+	1,  // 29: arpc.AliyunRPC.SendSms:output_type -> arpc.ResponseVO
+	1,  // 30: arpc.AliyunRPC.DoCommonRequest:output_type -> arpc.ResponseVO
+	6,  // 31: arpc.AliyunRPC.ListBuckets:output_type -> arpc.ListBucketsResponse
+	9,  // 32: arpc.AliyunRPC.CreateBucket:output_type -> arpc.BucketInfoResponse
+	9,  // 33: arpc.AliyunRPC.SetBucketACL:output_type -> arpc.BucketInfoResponse
+	11, // 34: arpc.AliyunRPC.UploadObject:output_type -> arpc.UploadObjectResponse
+	13, // 35: arpc.AliyunRPC.GetObjectURL:output_type -> arpc.ObjectURLResponse
+	15, // 36: arpc.AliyunRPC.DownloadObject:output_type -> arpc.DownloadObjectResponse
+	17, // 37: arpc.AliyunRPC.ListObjects:output_type -> arpc.ListObjectsResponse
+	19, // 38: arpc.AliyunRPC.DeleteObject:output_type -> arpc.DeleteObjectResponse
+	21, // 39: arpc.AliyunRPC.DoesObjectExist:output_type -> arpc.DoesObjectExistResponse
+	24, // 40: arpc.AliyunRPC.ListCertificateOrders:output_type -> arpc.ListCertificateOrdersResponse
+	26, // 41: arpc.AliyunRPC.GetCertificateDetail:output_type -> arpc.GetCertificateDetailResponse
+	28, // 42: arpc.AliyunRPC.DescribeCertificateState:output_type -> arpc.DescribeCertificateStateResponse
+	30, // 43: arpc.AliyunRPC.DeployCertificateInstance:output_type -> arpc.DeployCertificateInstanceResponse
+	29, // [29:44] is the sub-list for method output_type
+	14, // [14:29] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_proto_aliyun_aliyun_rpc_proto_init() }
@@ -259,7 +3149,7 @@ func file_proto_aliyun_aliyun_rpc_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_aliyun_aliyun_rpc_proto_rawDesc), len(file_proto_aliyun_aliyun_rpc_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   34,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -26,6 +26,24 @@ func InvokeRpcTrackFindWcwHistoryTrackList(ao *track_rpc.RequestAO, ctx context.
 	return mapList, nil
 }
 
+// InvokeRpcTrackFindWcwTrackListBySerialNumber returns all WCW tracks for every
+// content number under one business order serial number, grouped by content
+// number. The query map carries serialNumber and mode (ongoing|history).
+func InvokeRpcTrackFindWcwTrackListBySerialNumber(query map[string]interface{}, ctx context.Context) ([]map[string]interface{}, error) {
+	toAny, err := utils.ParseMapToAny(query)
+	if err != nil {
+		return nil, err
+	}
+	ao := &track_rpc.RequestAO{
+		Map: toAny,
+	}
+	vo, err := client.InvokeTrackRPCMethod(ctx, "FindWcwTrackListBySerialNumber", ao)
+	if err != nil {
+		return nil, err
+	}
+	return utils.ParseAnyToMapList(vo.MapList), nil
+}
+
 func InvokeRpcTrackFinishWcwTrack(contentNo string, ctx context.Context) error {
 	data, _ := utils.ParseDataToAny(contentNo)
 	ao := &track_rpc.RequestAO{

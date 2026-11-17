@@ -9,10 +9,12 @@ import (
 )
 
 // InvokeRpcTrackSubscribeTujun subscribes one or more Tujun (途君 GPS) devices
-// via the tracking service over gRPC.
-func InvokeRpcTrackSubscribeTujun(snList []string, serialNumber, userID string, ctx context.Context) error {
+// via the tracking service over gRPC. plateList pairs positionally with snList
+// (one GPS device per truck) and may be nil for backward compatibility.
+func InvokeRpcTrackSubscribeTujun(snList, plateList []string, serialNumber, userID string, ctx context.Context) error {
 	map1 := map[string]interface{}{
 		"snList":       snList,
+		"plateList":    plateList,
 		"serialNumber": serialNumber,
 		"userID":       userID,
 	}

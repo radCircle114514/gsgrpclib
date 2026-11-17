@@ -43,10 +43,12 @@ const (
 	TrackRPC_FinishWcwTrack_FullMethodName                         = "/trpc.TrackRPC/FinishWcwTrack"
 	TrackRPC_SyncWcwTrack_FullMethodName                           = "/trpc.TrackRPC/SyncWcwTrack"
 	TrackRPC_FindWcwContentNoListBySerialNumberList_FullMethodName = "/trpc.TrackRPC/FindWcwContentNoListBySerialNumberList"
+	TrackRPC_FindWcwTrackListBySerialNumber_FullMethodName         = "/trpc.TrackRPC/FindWcwTrackListBySerialNumber"
 	TrackRPC_QueryDataInTimeScope_FullMethodName                   = "/trpc.TrackRPC/QueryDataInTimeScope"
 	TrackRPC_SubscribeTujun_FullMethodName                         = "/trpc.TrackRPC/SubscribeTujun"
 	TrackRPC_FinishTujunLocation_FullMethodName                    = "/trpc.TrackRPC/FinishTujunLocation"
 	TrackRPC_FindTujunLocationList_FullMethodName                  = "/trpc.TrackRPC/FindTujunLocationList"
+	TrackRPC_FindTujunLocationListBySerialNumber_FullMethodName    = "/trpc.TrackRPC/FindTujunLocationListBySerialNumber"
 	TrackRPC_SyncTujunLocation_FullMethodName                      = "/trpc.TrackRPC/SyncTujunLocation"
 	TrackRPC_FindTujunUnsubscribedDevices_FullMethodName           = "/trpc.TrackRPC/FindTujunUnsubscribedDevices"
 	TrackRPC_FindTujunSubscribedDevices_FullMethodName             = "/trpc.TrackRPC/FindTujunSubscribedDevices"
@@ -70,6 +72,10 @@ type TrackRPCClient interface {
 	SyncWcwTrack(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// WCW content query
 	FindWcwContentNoListBySerialNumberList(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// FindWcwTrackListBySerialNumber returns all WCW tracks for every content
+	// number (truck/container) under one business order serial number, grouped by
+	// content number. mode selects live (ongoing) or archived (history) tables.
+	FindWcwTrackListBySerialNumber(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Time Scope Query (shared generic data-query surface)
 	QueryDataInTimeScope(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Tujun (途君 GPS) device subscription
@@ -81,6 +87,10 @@ type TrackRPCClient interface {
 	// FindTujunLocationList returns stored location points for one sn (mode:
 	// ongoing -> live table, history -> history table).
 	FindTujunLocationList(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// FindTujunLocationListBySerialNumber returns stored location points for
+	// every device sn under one business order serial number, grouped by sn.
+	// mode selects live (ongoing) or archived (history) tables.
+	FindTujunLocationListBySerialNumber(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// SyncTujunLocation manually triggers a single-device location pull.
 	SyncTujunLocation(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// FindTujunUnsubscribedDevices returns active devices that have no live
@@ -182,6 +192,16 @@ func (c *trackRPCClient) FindWcwContentNoListBySerialNumberList(ctx context.Cont
 	return out, nil
 }
 
+func (c *trackRPCClient) FindWcwTrackListBySerialNumber(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, TrackRPC_FindWcwTrackListBySerialNumber_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *trackRPCClient) QueryDataInTimeScope(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
@@ -216,6 +236,16 @@ func (c *trackRPCClient) FindTujunLocationList(ctx context.Context, in *RequestA
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
 	err := c.cc.Invoke(ctx, TrackRPC_FindTujunLocationList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *trackRPCClient) FindTujunLocationListBySerialNumber(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, TrackRPC_FindTujunLocationListBySerialNumber_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -279,6 +309,10 @@ type TrackRPCServer interface {
 	SyncWcwTrack(context.Context, *RequestAO) (*ResponseVO, error)
 	// WCW content query
 	FindWcwContentNoListBySerialNumberList(context.Context, *RequestAO) (*ResponseVO, error)
+	// FindWcwTrackListBySerialNumber returns all WCW tracks for every content
+	// number (truck/container) under one business order serial number, grouped by
+	// content number. mode selects live (ongoing) or archived (history) tables.
+	FindWcwTrackListBySerialNumber(context.Context, *RequestAO) (*ResponseVO, error)
 	// Time Scope Query (shared generic data-query surface)
 	QueryDataInTimeScope(context.Context, *RequestAO) (*ResponseVO, error)
 	// Tujun (途君 GPS) device subscription
@@ -290,6 +324,10 @@ type TrackRPCServer interface {
 	// FindTujunLocationList returns stored location points for one sn (mode:
 	// ongoing -> live table, history -> history table).
 	FindTujunLocationList(context.Context, *RequestAO) (*ResponseVO, error)
+	// FindTujunLocationListBySerialNumber returns stored location points for
+	// every device sn under one business order serial number, grouped by sn.
+	// mode selects live (ongoing) or archived (history) tables.
+	FindTujunLocationListBySerialNumber(context.Context, *RequestAO) (*ResponseVO, error)
 	// SyncTujunLocation manually triggers a single-device location pull.
 	SyncTujunLocation(context.Context, *RequestAO) (*ResponseVO, error)
 	// FindTujunUnsubscribedDevices returns active devices that have no live
@@ -335,6 +373,9 @@ func (UnimplementedTrackRPCServer) SyncWcwTrack(context.Context, *RequestAO) (*R
 func (UnimplementedTrackRPCServer) FindWcwContentNoListBySerialNumberList(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method FindWcwContentNoListBySerialNumberList not implemented")
 }
+func (UnimplementedTrackRPCServer) FindWcwTrackListBySerialNumber(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindWcwTrackListBySerialNumber not implemented")
+}
 func (UnimplementedTrackRPCServer) QueryDataInTimeScope(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryDataInTimeScope not implemented")
 }
@@ -346,6 +387,9 @@ func (UnimplementedTrackRPCServer) FinishTujunLocation(context.Context, *Request
 }
 func (UnimplementedTrackRPCServer) FindTujunLocationList(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method FindTujunLocationList not implemented")
+}
+func (UnimplementedTrackRPCServer) FindTujunLocationListBySerialNumber(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindTujunLocationListBySerialNumber not implemented")
 }
 func (UnimplementedTrackRPCServer) SyncTujunLocation(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method SyncTujunLocation not implemented")
@@ -524,6 +568,24 @@ func _TrackRPC_FindWcwContentNoListBySerialNumberList_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TrackRPC_FindWcwTrackListBySerialNumber_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TrackRPCServer).FindWcwTrackListBySerialNumber(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TrackRPC_FindWcwTrackListBySerialNumber_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TrackRPCServer).FindWcwTrackListBySerialNumber(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _TrackRPC_QueryDataInTimeScope_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
@@ -592,6 +654,24 @@ func _TrackRPC_FindTujunLocationList_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(TrackRPCServer).FindTujunLocationList(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TrackRPC_FindTujunLocationListBySerialNumber_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TrackRPCServer).FindTujunLocationListBySerialNumber(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TrackRPC_FindTujunLocationListBySerialNumber_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TrackRPCServer).FindTujunLocationListBySerialNumber(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -708,6 +788,10 @@ var TrackRPC_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _TrackRPC_FindWcwContentNoListBySerialNumberList_Handler,
 		},
 		{
+			MethodName: "FindWcwTrackListBySerialNumber",
+			Handler:    _TrackRPC_FindWcwTrackListBySerialNumber_Handler,
+		},
+		{
 			MethodName: "QueryDataInTimeScope",
 			Handler:    _TrackRPC_QueryDataInTimeScope_Handler,
 		},
@@ -722,6 +806,10 @@ var TrackRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "FindTujunLocationList",
 			Handler:    _TrackRPC_FindTujunLocationList_Handler,
+		},
+		{
+			MethodName: "FindTujunLocationListBySerialNumber",
+			Handler:    _TrackRPC_FindTujunLocationListBySerialNumber_Handler,
 		},
 		{
 			MethodName: "SyncTujunLocation",

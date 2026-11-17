@@ -24,6 +24,7 @@ type ServerConfig struct {
 	RpcWorkBuddyHost   string
 	RpcWorkToolHost    string
 	RpcAliyunHost      string
+	RpcScreenshotHost  string
 	Tls                bool
 	CertFile           string
 	KeyFile            string

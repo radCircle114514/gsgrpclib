@@ -51,3 +51,22 @@ func InvokeRpcTrackFindTujunLocationList(query map[string]interface{}, ctx conte
 	}
 	return utils.ParseAnyToMapList(vo.MapList), nil
 }
+
+// InvokeRpcTrackFindTujunLocationListBySerialNumber returns stored location
+// points for every device sn under one business order serial number, grouped by
+// sn. The query map carries serialNumber, mode (ongoing|history), optional
+// startTime/endTime and limit.
+func InvokeRpcTrackFindTujunLocationListBySerialNumber(query map[string]interface{}, ctx context.Context) ([]map[string]interface{}, error) {
+	toAny, err := utils.ParseMapToAny(query)
+	if err != nil {
+		return nil, err
+	}
+	ao := &track_rpc.RequestAO{
+		Map: toAny,
+	}
+	vo, err := client.InvokeTrackRPCMethod(ctx, "FindTujunLocationListBySerialNumber", ao)
+	if err != nil {
+		return nil, err
+	}
+	return utils.ParseAnyToMapList(vo.MapList), nil
+}

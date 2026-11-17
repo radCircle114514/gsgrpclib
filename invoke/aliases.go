@@ -37,6 +37,7 @@ var (
 	InvokeRpcTrackFindWcwContentNoListBySerialNumberList = track.InvokeRpcTrackFindWcwContentNoListBySerialNumberList
 	InvokeRpcTrackFindWcwHistoryTrackList                = track.InvokeRpcTrackFindWcwHistoryTrackList
 	InvokeRpcTrackFindWcwOngoingTrackList                = track.InvokeRpcTrackFindWcwOngoingTrackList
+	InvokeRpcTrackFindWcwTrackListBySerialNumber         = track.InvokeRpcTrackFindWcwTrackListBySerialNumber
 	InvokeRpcTrackFindWcwStationList                     = track.InvokeRpcTrackFindWcwStationList
 	InvokeRpcTrackFinishWcwTrack                         = track.InvokeRpcTrackFinishWcwTrack
 	InvokeRpcTrackQueryDataInTimeScope                   = track.InvokeRpcTrackQueryDataInTimeScope
@@ -46,6 +47,7 @@ var (
 	InvokeRpcTrackFinishTujunLocation                    = track.InvokeRpcTrackFinishTujunLocation
 	InvokeRpcTrackSyncTujunLocation                      = track.InvokeRpcTrackSyncTujunLocation
 	InvokeRpcTrackFindTujunLocationList                  = track.InvokeRpcTrackFindTujunLocationList
+	InvokeRpcTrackFindTujunLocationListBySerialNumber    = track.InvokeRpcTrackFindTujunLocationListBySerialNumber
 	InvokeRpcTrackFindTujunUnsubscribedDevices           = track.InvokeRpcTrackFindTujunUnsubscribedDevices
 	InvokeRpcTrackFindTujunSubscribedDevices             = track.InvokeRpcTrackFindTujunSubscribedDevices
 	InvokeRpcTrackFindTujunHistorySubscribedDevices      = track.InvokeRpcTrackFindTujunHistorySubscribedDevices

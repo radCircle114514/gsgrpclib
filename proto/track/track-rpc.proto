@@ -39,6 +39,10 @@ service TrackRPC {
 
   // WCW content query
   rpc FindWcwContentNoListBySerialNumberList (RequestAO) returns (ResponseVO) {}
+  // FindWcwTrackListBySerialNumber returns all WCW tracks for every content
+  // number (truck/container) under one business order serial number, grouped by
+  // content number. mode selects live (ongoing) or archived (history) tables.
+  rpc FindWcwTrackListBySerialNumber (RequestAO) returns (ResponseVO) {}
 
   // Time Scope Query (shared generic data-query surface)
   rpc QueryDataInTimeScope(RequestAO) returns (ResponseVO) {}
@@ -53,6 +57,10 @@ service TrackRPC {
   // FindTujunLocationList returns stored location points for one sn (mode:
   // ongoing -> live table, history -> history table).
   rpc FindTujunLocationList (RequestAO) returns (ResponseVO) {}
+  // FindTujunLocationListBySerialNumber returns stored location points for
+  // every device sn under one business order serial number, grouped by sn.
+  // mode selects live (ongoing) or archived (history) tables.
+  rpc FindTujunLocationListBySerialNumber (RequestAO) returns (ResponseVO) {}
   // SyncTujunLocation manually triggers a single-device location pull.
   rpc SyncTujunLocation (RequestAO) returns (ResponseVO) {}
   // FindTujunUnsubscribedDevices returns active devices that have no live

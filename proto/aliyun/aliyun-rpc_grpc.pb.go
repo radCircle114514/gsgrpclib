@@ -33,8 +33,21 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AliyunRPC_SendSms_FullMethodName         = "/arpc.AliyunRPC/SendSms"
-	AliyunRPC_DoCommonRequest_FullMethodName = "/arpc.AliyunRPC/DoCommonRequest"
+	AliyunRPC_SendSms_FullMethodName                   = "/arpc.AliyunRPC/SendSms"
+	AliyunRPC_DoCommonRequest_FullMethodName           = "/arpc.AliyunRPC/DoCommonRequest"
+	AliyunRPC_ListBuckets_FullMethodName               = "/arpc.AliyunRPC/ListBuckets"
+	AliyunRPC_CreateBucket_FullMethodName              = "/arpc.AliyunRPC/CreateBucket"
+	AliyunRPC_SetBucketACL_FullMethodName              = "/arpc.AliyunRPC/SetBucketACL"
+	AliyunRPC_UploadObject_FullMethodName              = "/arpc.AliyunRPC/UploadObject"
+	AliyunRPC_GetObjectURL_FullMethodName              = "/arpc.AliyunRPC/GetObjectURL"
+	AliyunRPC_DownloadObject_FullMethodName            = "/arpc.AliyunRPC/DownloadObject"
+	AliyunRPC_ListObjects_FullMethodName               = "/arpc.AliyunRPC/ListObjects"
+	AliyunRPC_DeleteObject_FullMethodName              = "/arpc.AliyunRPC/DeleteObject"
+	AliyunRPC_DoesObjectExist_FullMethodName           = "/arpc.AliyunRPC/DoesObjectExist"
+	AliyunRPC_ListCertificateOrders_FullMethodName     = "/arpc.AliyunRPC/ListCertificateOrders"
+	AliyunRPC_GetCertificateDetail_FullMethodName      = "/arpc.AliyunRPC/GetCertificateDetail"
+	AliyunRPC_DescribeCertificateState_FullMethodName  = "/arpc.AliyunRPC/DescribeCertificateState"
+	AliyunRPC_DeployCertificateInstance_FullMethodName = "/arpc.AliyunRPC/DeployCertificateInstance"
 )
 
 // AliyunRPCClient is the client API for AliyunRPC service.
@@ -49,6 +62,35 @@ type AliyunRPCClient interface {
 	// Generic Aliyun OpenAPI RPC-style call (CommonRequest).
 	// Expects ao.Map: domain, version, apiAction, method, regionId, params(map).
 	DoCommonRequest(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// ===== OSS bucket management =====
+	// List buckets under the account (optional prefix/marker pagination).
+	ListBuckets(ctx context.Context, in *ListBucketsRequest, opts ...grpc.CallOption) (*ListBucketsResponse, error)
+	// Create a bucket with optional ACL and storage class.
+	CreateBucket(ctx context.Context, in *CreateBucketRequest, opts ...grpc.CallOption) (*BucketInfoResponse, error)
+	// Set the canned ACL of an existing bucket.
+	SetBucketACL(ctx context.Context, in *SetBucketACLRequest, opts ...grpc.CallOption) (*BucketInfoResponse, error)
+	// ===== OSS objects =====
+	// Upload bytes as an object and return its permanent and signed URLs.
+	UploadObject(ctx context.Context, in *UploadObjectRequest, opts ...grpc.CallOption) (*UploadObjectResponse, error)
+	// Resolve the permanent and time-limited signed URL of an object.
+	GetObjectURL(ctx context.Context, in *GetObjectURLRequest, opts ...grpc.CallOption) (*ObjectURLResponse, error)
+	// Download an object's bytes.
+	DownloadObject(ctx context.Context, in *DownloadObjectRequest, opts ...grpc.CallOption) (*DownloadObjectResponse, error)
+	// List objects in a bucket (v2 pagination via continuation token).
+	ListObjects(ctx context.Context, in *ListObjectsRequest, opts ...grpc.CallOption) (*ListObjectsResponse, error)
+	// Delete a single object.
+	DeleteObject(ctx context.Context, in *DeleteObjectRequest, opts ...grpc.CallOption) (*DeleteObjectResponse, error)
+	// Check whether an object exists.
+	DoesObjectExist(ctx context.Context, in *DoesObjectExistRequest, opts ...grpc.CallOption) (*DoesObjectExistResponse, error)
+	// ===== CAS (Digital Certificate Management Service, 2020-04-07) =====
+	// List certificate orders/certs under the account (paged, filtered).
+	ListCertificateOrders(ctx context.Context, in *ListCertificateOrdersRequest, opts ...grpc.CallOption) (*ListCertificateOrdersResponse, error)
+	// Get the detail of a single uploaded/issued certificate (private keys omitted).
+	GetCertificateDetail(ctx context.Context, in *GetCertificateDetailRequest, opts ...grpc.CallOption) (*GetCertificateDetailResponse, error)
+	// Describe the validation/issue state of a certificate order.
+	DescribeCertificateState(ctx context.Context, in *DescribeCertificateStateRequest, opts ...grpc.CallOption) (*DescribeCertificateStateResponse, error)
+	// Deploy a certificate to a cloud resource (SLB/CDN/WAF/ALB ...); driven by CommonRequest.
+	DeployCertificateInstance(ctx context.Context, in *DeployCertificateInstanceRequest, opts ...grpc.CallOption) (*DeployCertificateInstanceResponse, error)
 }
 
 type aliyunRPCClient struct {
@@ -79,6 +121,136 @@ func (c *aliyunRPCClient) DoCommonRequest(ctx context.Context, in *RequestAO, op
 	return out, nil
 }
 
+func (c *aliyunRPCClient) ListBuckets(ctx context.Context, in *ListBucketsRequest, opts ...grpc.CallOption) (*ListBucketsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListBucketsResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_ListBuckets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) CreateBucket(ctx context.Context, in *CreateBucketRequest, opts ...grpc.CallOption) (*BucketInfoResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BucketInfoResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_CreateBucket_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) SetBucketACL(ctx context.Context, in *SetBucketACLRequest, opts ...grpc.CallOption) (*BucketInfoResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BucketInfoResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_SetBucketACL_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) UploadObject(ctx context.Context, in *UploadObjectRequest, opts ...grpc.CallOption) (*UploadObjectResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UploadObjectResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_UploadObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) GetObjectURL(ctx context.Context, in *GetObjectURLRequest, opts ...grpc.CallOption) (*ObjectURLResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectURLResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_GetObjectURL_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) DownloadObject(ctx context.Context, in *DownloadObjectRequest, opts ...grpc.CallOption) (*DownloadObjectResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DownloadObjectResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_DownloadObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) ListObjects(ctx context.Context, in *ListObjectsRequest, opts ...grpc.CallOption) (*ListObjectsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListObjectsResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_ListObjects_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) DeleteObject(ctx context.Context, in *DeleteObjectRequest, opts ...grpc.CallOption) (*DeleteObjectResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteObjectResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_DeleteObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) DoesObjectExist(ctx context.Context, in *DoesObjectExistRequest, opts ...grpc.CallOption) (*DoesObjectExistResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DoesObjectExistResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_DoesObjectExist_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) ListCertificateOrders(ctx context.Context, in *ListCertificateOrdersRequest, opts ...grpc.CallOption) (*ListCertificateOrdersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListCertificateOrdersResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_ListCertificateOrders_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) GetCertificateDetail(ctx context.Context, in *GetCertificateDetailRequest, opts ...grpc.CallOption) (*GetCertificateDetailResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCertificateDetailResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_GetCertificateDetail_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) DescribeCertificateState(ctx context.Context, in *DescribeCertificateStateRequest, opts ...grpc.CallOption) (*DescribeCertificateStateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DescribeCertificateStateResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_DescribeCertificateState_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) DeployCertificateInstance(ctx context.Context, in *DeployCertificateInstanceRequest, opts ...grpc.CallOption) (*DeployCertificateInstanceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeployCertificateInstanceResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_DeployCertificateInstance_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AliyunRPCServer is the server API for AliyunRPC service.
 // All implementations must embed UnimplementedAliyunRPCServer
 // for forward compatibility.
@@ -91,6 +263,35 @@ type AliyunRPCServer interface {
 	// Generic Aliyun OpenAPI RPC-style call (CommonRequest).
 	// Expects ao.Map: domain, version, apiAction, method, regionId, params(map).
 	DoCommonRequest(context.Context, *RequestAO) (*ResponseVO, error)
+	// ===== OSS bucket management =====
+	// List buckets under the account (optional prefix/marker pagination).
+	ListBuckets(context.Context, *ListBucketsRequest) (*ListBucketsResponse, error)
+	// Create a bucket with optional ACL and storage class.
+	CreateBucket(context.Context, *CreateBucketRequest) (*BucketInfoResponse, error)
+	// Set the canned ACL of an existing bucket.
+	SetBucketACL(context.Context, *SetBucketACLRequest) (*BucketInfoResponse, error)
+	// ===== OSS objects =====
+	// Upload bytes as an object and return its permanent and signed URLs.
+	UploadObject(context.Context, *UploadObjectRequest) (*UploadObjectResponse, error)
+	// Resolve the permanent and time-limited signed URL of an object.
+	GetObjectURL(context.Context, *GetObjectURLRequest) (*ObjectURLResponse, error)
+	// Download an object's bytes.
+	DownloadObject(context.Context, *DownloadObjectRequest) (*DownloadObjectResponse, error)
+	// List objects in a bucket (v2 pagination via continuation token).
+	ListObjects(context.Context, *ListObjectsRequest) (*ListObjectsResponse, error)
+	// Delete a single object.
+	DeleteObject(context.Context, *DeleteObjectRequest) (*DeleteObjectResponse, error)
+	// Check whether an object exists.
+	DoesObjectExist(context.Context, *DoesObjectExistRequest) (*DoesObjectExistResponse, error)
+	// ===== CAS (Digital Certificate Management Service, 2020-04-07) =====
+	// List certificate orders/certs under the account (paged, filtered).
+	ListCertificateOrders(context.Context, *ListCertificateOrdersRequest) (*ListCertificateOrdersResponse, error)
+	// Get the detail of a single uploaded/issued certificate (private keys omitted).
+	GetCertificateDetail(context.Context, *GetCertificateDetailRequest) (*GetCertificateDetailResponse, error)
+	// Describe the validation/issue state of a certificate order.
+	DescribeCertificateState(context.Context, *DescribeCertificateStateRequest) (*DescribeCertificateStateResponse, error)
+	// Deploy a certificate to a cloud resource (SLB/CDN/WAF/ALB ...); driven by CommonRequest.
+	DeployCertificateInstance(context.Context, *DeployCertificateInstanceRequest) (*DeployCertificateInstanceResponse, error)
 	mustEmbedUnimplementedAliyunRPCServer()
 }
 
@@ -106,6 +307,45 @@ func (UnimplementedAliyunRPCServer) SendSms(context.Context, *RequestAO) (*Respo
 }
 func (UnimplementedAliyunRPCServer) DoCommonRequest(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method DoCommonRequest not implemented")
+}
+func (UnimplementedAliyunRPCServer) ListBuckets(context.Context, *ListBucketsRequest) (*ListBucketsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBuckets not implemented")
+}
+func (UnimplementedAliyunRPCServer) CreateBucket(context.Context, *CreateBucketRequest) (*BucketInfoResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateBucket not implemented")
+}
+func (UnimplementedAliyunRPCServer) SetBucketACL(context.Context, *SetBucketACLRequest) (*BucketInfoResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetBucketACL not implemented")
+}
+func (UnimplementedAliyunRPCServer) UploadObject(context.Context, *UploadObjectRequest) (*UploadObjectResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadObject not implemented")
+}
+func (UnimplementedAliyunRPCServer) GetObjectURL(context.Context, *GetObjectURLRequest) (*ObjectURLResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetObjectURL not implemented")
+}
+func (UnimplementedAliyunRPCServer) DownloadObject(context.Context, *DownloadObjectRequest) (*DownloadObjectResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadObject not implemented")
+}
+func (UnimplementedAliyunRPCServer) ListObjects(context.Context, *ListObjectsRequest) (*ListObjectsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListObjects not implemented")
+}
+func (UnimplementedAliyunRPCServer) DeleteObject(context.Context, *DeleteObjectRequest) (*DeleteObjectResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteObject not implemented")
+}
+func (UnimplementedAliyunRPCServer) DoesObjectExist(context.Context, *DoesObjectExistRequest) (*DoesObjectExistResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DoesObjectExist not implemented")
+}
+func (UnimplementedAliyunRPCServer) ListCertificateOrders(context.Context, *ListCertificateOrdersRequest) (*ListCertificateOrdersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListCertificateOrders not implemented")
+}
+func (UnimplementedAliyunRPCServer) GetCertificateDetail(context.Context, *GetCertificateDetailRequest) (*GetCertificateDetailResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCertificateDetail not implemented")
+}
+func (UnimplementedAliyunRPCServer) DescribeCertificateState(context.Context, *DescribeCertificateStateRequest) (*DescribeCertificateStateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DescribeCertificateState not implemented")
+}
+func (UnimplementedAliyunRPCServer) DeployCertificateInstance(context.Context, *DeployCertificateInstanceRequest) (*DeployCertificateInstanceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeployCertificateInstance not implemented")
 }
 func (UnimplementedAliyunRPCServer) mustEmbedUnimplementedAliyunRPCServer() {}
 func (UnimplementedAliyunRPCServer) testEmbeddedByValue()                   {}
@@ -164,6 +404,240 @@ func _AliyunRPC_DoCommonRequest_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AliyunRPC_ListBuckets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBucketsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).ListBuckets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_ListBuckets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).ListBuckets(ctx, req.(*ListBucketsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_CreateBucket_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateBucketRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).CreateBucket(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_CreateBucket_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).CreateBucket(ctx, req.(*CreateBucketRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_SetBucketACL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetBucketACLRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).SetBucketACL(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_SetBucketACL_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).SetBucketACL(ctx, req.(*SetBucketACLRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_UploadObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UploadObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).UploadObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_UploadObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).UploadObject(ctx, req.(*UploadObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_GetObjectURL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetObjectURLRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).GetObjectURL(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_GetObjectURL_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).GetObjectURL(ctx, req.(*GetObjectURLRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_DownloadObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DownloadObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).DownloadObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_DownloadObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).DownloadObject(ctx, req.(*DownloadObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_ListObjects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListObjectsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).ListObjects(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_ListObjects_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).ListObjects(ctx, req.(*ListObjectsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_DeleteObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).DeleteObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_DeleteObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).DeleteObject(ctx, req.(*DeleteObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_DoesObjectExist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DoesObjectExistRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).DoesObjectExist(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_DoesObjectExist_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).DoesObjectExist(ctx, req.(*DoesObjectExistRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_ListCertificateOrders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListCertificateOrdersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).ListCertificateOrders(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_ListCertificateOrders_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).ListCertificateOrders(ctx, req.(*ListCertificateOrdersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_GetCertificateDetail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCertificateDetailRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).GetCertificateDetail(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_GetCertificateDetail_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).GetCertificateDetail(ctx, req.(*GetCertificateDetailRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_DescribeCertificateState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DescribeCertificateStateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).DescribeCertificateState(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_DescribeCertificateState_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).DescribeCertificateState(ctx, req.(*DescribeCertificateStateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_DeployCertificateInstance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeployCertificateInstanceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).DeployCertificateInstance(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_DeployCertificateInstance_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).DeployCertificateInstance(ctx, req.(*DeployCertificateInstanceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AliyunRPC_ServiceDesc is the grpc.ServiceDesc for AliyunRPC service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -178,6 +652,58 @@ var AliyunRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DoCommonRequest",
 			Handler:    _AliyunRPC_DoCommonRequest_Handler,
+		},
+		{
+			MethodName: "ListBuckets",
+			Handler:    _AliyunRPC_ListBuckets_Handler,
+		},
+		{
+			MethodName: "CreateBucket",
+			Handler:    _AliyunRPC_CreateBucket_Handler,
+		},
+		{
+			MethodName: "SetBucketACL",
+			Handler:    _AliyunRPC_SetBucketACL_Handler,
+		},
+		{
+			MethodName: "UploadObject",
+			Handler:    _AliyunRPC_UploadObject_Handler,
+		},
+		{
+			MethodName: "GetObjectURL",
+			Handler:    _AliyunRPC_GetObjectURL_Handler,
+		},
+		{
+			MethodName: "DownloadObject",
+			Handler:    _AliyunRPC_DownloadObject_Handler,
+		},
+		{
+			MethodName: "ListObjects",
+			Handler:    _AliyunRPC_ListObjects_Handler,
+		},
+		{
+			MethodName: "DeleteObject",
+			Handler:    _AliyunRPC_DeleteObject_Handler,
+		},
+		{
+			MethodName: "DoesObjectExist",
+			Handler:    _AliyunRPC_DoesObjectExist_Handler,
+		},
+		{
+			MethodName: "ListCertificateOrders",
+			Handler:    _AliyunRPC_ListCertificateOrders_Handler,
+		},
+		{
+			MethodName: "GetCertificateDetail",
+			Handler:    _AliyunRPC_GetCertificateDetail_Handler,
+		},
+		{
+			MethodName: "DescribeCertificateState",
+			Handler:    _AliyunRPC_DescribeCertificateState_Handler,
+		},
+		{
+			MethodName: "DeployCertificateInstance",
+			Handler:    _AliyunRPC_DeployCertificateInstance_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
