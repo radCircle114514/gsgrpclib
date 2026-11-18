@@ -2741,6 +2741,271 @@ func (x *DeployCertificateInstanceResponse) GetResult() map[string]string {
 	return nil
 }
 
+type ManagedCertificateInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Primary       string                 `protobuf:"bytes,1,opt,name=primary,proto3" json:"primary,omitempty"`
+	Domains       []string               `protobuf:"bytes,2,rep,name=domains,proto3" json:"domains,omitempty"`
+	CertName      string                 `protobuf:"bytes,3,opt,name=cert_name,json=certName,proto3" json:"cert_name,omitempty"`
+	Targets       []string               `protobuf:"bytes,4,rep,name=targets,proto3" json:"targets,omitempty"`
+	Issuer        string                 `protobuf:"bytes,5,opt,name=issuer,proto3" json:"issuer,omitempty"`
+	NotBefore     string                 `protobuf:"bytes,6,opt,name=not_before,json=notBefore,proto3" json:"not_before,omitempty"`
+	NotAfter      string                 `protobuf:"bytes,7,opt,name=not_after,json=notAfter,proto3" json:"not_after,omitempty"`
+	SerialNumber  string                 `protobuf:"bytes,8,opt,name=serial_number,json=serialNumber,proto3" json:"serial_number,omitempty"`
+	DaysRemaining int32                  `protobuf:"varint,9,opt,name=days_remaining,json=daysRemaining,proto3" json:"days_remaining,omitempty"`
+	NeedsRenew    bool                   `protobuf:"varint,10,opt,name=needs_renew,json=needsRenew,proto3" json:"needs_renew,omitempty"`
+	HasCert       bool                   `protobuf:"varint,11,opt,name=has_cert,json=hasCert,proto3" json:"has_cert,omitempty"`
+	LastError     string                 `protobuf:"bytes,12,opt,name=last_error,json=lastError,proto3" json:"last_error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ManagedCertificateInfo) Reset() {
+	*x = ManagedCertificateInfo{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManagedCertificateInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManagedCertificateInfo) ProtoMessage() {}
+
+func (x *ManagedCertificateInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManagedCertificateInfo.ProtoReflect.Descriptor instead.
+func (*ManagedCertificateInfo) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ManagedCertificateInfo) GetPrimary() string {
+	if x != nil {
+		return x.Primary
+	}
+	return ""
+}
+
+func (x *ManagedCertificateInfo) GetDomains() []string {
+	if x != nil {
+		return x.Domains
+	}
+	return nil
+}
+
+func (x *ManagedCertificateInfo) GetCertName() string {
+	if x != nil {
+		return x.CertName
+	}
+	return ""
+}
+
+func (x *ManagedCertificateInfo) GetTargets() []string {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+func (x *ManagedCertificateInfo) GetIssuer() string {
+	if x != nil {
+		return x.Issuer
+	}
+	return ""
+}
+
+func (x *ManagedCertificateInfo) GetNotBefore() string {
+	if x != nil {
+		return x.NotBefore
+	}
+	return ""
+}
+
+func (x *ManagedCertificateInfo) GetNotAfter() string {
+	if x != nil {
+		return x.NotAfter
+	}
+	return ""
+}
+
+func (x *ManagedCertificateInfo) GetSerialNumber() string {
+	if x != nil {
+		return x.SerialNumber
+	}
+	return ""
+}
+
+func (x *ManagedCertificateInfo) GetDaysRemaining() int32 {
+	if x != nil {
+		return x.DaysRemaining
+	}
+	return 0
+}
+
+func (x *ManagedCertificateInfo) GetNeedsRenew() bool {
+	if x != nil {
+		return x.NeedsRenew
+	}
+	return false
+}
+
+func (x *ManagedCertificateInfo) GetHasCert() bool {
+	if x != nil {
+		return x.HasCert
+	}
+	return false
+}
+
+func (x *ManagedCertificateInfo) GetLastError() string {
+	if x != nil {
+		return x.LastError
+	}
+	return ""
+}
+
+type ListManagedCertificatesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListManagedCertificatesRequest) Reset() {
+	*x = ListManagedCertificatesRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListManagedCertificatesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListManagedCertificatesRequest) ProtoMessage() {}
+
+func (x *ListManagedCertificatesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListManagedCertificatesRequest.ProtoReflect.Descriptor instead.
+func (*ListManagedCertificatesRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{32}
+}
+
+type ListManagedCertificatesResponse struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Enabled       bool                      `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Certificates  []*ManagedCertificateInfo `protobuf:"bytes,2,rep,name=certificates,proto3" json:"certificates,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListManagedCertificatesResponse) Reset() {
+	*x = ListManagedCertificatesResponse{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListManagedCertificatesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListManagedCertificatesResponse) ProtoMessage() {}
+
+func (x *ListManagedCertificatesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListManagedCertificatesResponse.ProtoReflect.Descriptor instead.
+func (*ListManagedCertificatesResponse) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ListManagedCertificatesResponse) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *ListManagedCertificatesResponse) GetCertificates() []*ManagedCertificateInfo {
+	if x != nil {
+		return x.Certificates
+	}
+	return nil
+}
+
+type RenewCertificateNowRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Primary (CommonName) domain of the configured certificate to renew now.
+	Primary       string `protobuf:"bytes,1,opt,name=primary,proto3" json:"primary,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RenewCertificateNowRequest) Reset() {
+	*x = RenewCertificateNowRequest{}
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenewCertificateNowRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenewCertificateNowRequest) ProtoMessage() {}
+
+func (x *RenewCertificateNowRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_aliyun_aliyun_rpc_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenewCertificateNowRequest.ProtoReflect.Descriptor instead.
+func (*RenewCertificateNowRequest) Descriptor() ([]byte, []int) {
+	return file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *RenewCertificateNowRequest) GetPrimary() string {
+	if x != nil {
+		return x.Primary
+	}
+	return ""
+}
+
 var File_proto_aliyun_aliyun_rpc_proto protoreflect.FileDescriptor
 
 const file_proto_aliyun_aliyun_rpc_proto_rawDesc = "" +
@@ -3018,7 +3283,31 @@ const file_proto_aliyun_aliyun_rpc_proto_rawDesc = "" +
 	"\x06result\x18\x02 \x03(\v23.arpc.DeployCertificateInstanceResponse.ResultEntryR\x06result\x1a9\n" +
 	"\vResultEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xa8\t\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xfe\x02\n" +
+	"\x16ManagedCertificateInfo\x12\x18\n" +
+	"\aprimary\x18\x01 \x01(\tR\aprimary\x12\x18\n" +
+	"\adomains\x18\x02 \x03(\tR\adomains\x12\x1b\n" +
+	"\tcert_name\x18\x03 \x01(\tR\bcertName\x12\x18\n" +
+	"\atargets\x18\x04 \x03(\tR\atargets\x12\x16\n" +
+	"\x06issuer\x18\x05 \x01(\tR\x06issuer\x12\x1d\n" +
+	"\n" +
+	"not_before\x18\x06 \x01(\tR\tnotBefore\x12\x1b\n" +
+	"\tnot_after\x18\a \x01(\tR\bnotAfter\x12#\n" +
+	"\rserial_number\x18\b \x01(\tR\fserialNumber\x12%\n" +
+	"\x0edays_remaining\x18\t \x01(\x05R\rdaysRemaining\x12\x1f\n" +
+	"\vneeds_renew\x18\n" +
+	" \x01(\bR\n" +
+	"needsRenew\x12\x19\n" +
+	"\bhas_cert\x18\v \x01(\bR\ahasCert\x12\x1d\n" +
+	"\n" +
+	"last_error\x18\f \x01(\tR\tlastError\" \n" +
+	"\x1eListManagedCertificatesRequest\"}\n" +
+	"\x1fListManagedCertificatesResponse\x12\x18\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\x12@\n" +
+	"\fcertificates\x18\x02 \x03(\v2\x1c.arpc.ManagedCertificateInfoR\fcertificates\"6\n" +
+	"\x1aRenewCertificateNowRequest\x12\x18\n" +
+	"\aprimary\x18\x01 \x01(\tR\aprimary2\xeb\n" +
+	"\n" +
 	"\tAliyunRPC\x12.\n" +
 	"\aSendSms\x12\x0f.arpc.RequestAO\x1a\x10.arpc.ResponseVO\"\x00\x126\n" +
 	"\x0fDoCommonRequest\x12\x0f.arpc.RequestAO\x1a\x10.arpc.ResponseVO\"\x00\x12D\n" +
@@ -3034,7 +3323,9 @@ const file_proto_aliyun_aliyun_rpc_proto_rawDesc = "" +
 	"\x15ListCertificateOrders\x12\".arpc.ListCertificateOrdersRequest\x1a#.arpc.ListCertificateOrdersResponse\"\x00\x12_\n" +
 	"\x14GetCertificateDetail\x12!.arpc.GetCertificateDetailRequest\x1a\".arpc.GetCertificateDetailResponse\"\x00\x12k\n" +
 	"\x18DescribeCertificateState\x12%.arpc.DescribeCertificateStateRequest\x1a&.arpc.DescribeCertificateStateResponse\"\x00\x12n\n" +
-	"\x19DeployCertificateInstance\x12&.arpc.DeployCertificateInstanceRequest\x1a'.arpc.DeployCertificateInstanceResponse\"\x00B\x1fZ\x1dgithub.com/iznilul/aliyun_rpcb\x06proto3"
+	"\x19DeployCertificateInstance\x12&.arpc.DeployCertificateInstanceRequest\x1a'.arpc.DeployCertificateInstanceResponse\"\x00\x12h\n" +
+	"\x17ListManagedCertificates\x12$.arpc.ListManagedCertificatesRequest\x1a%.arpc.ListManagedCertificatesResponse\"\x00\x12W\n" +
+	"\x13RenewCertificateNow\x12 .arpc.RenewCertificateNowRequest\x1a\x1c.arpc.ManagedCertificateInfo\"\x00B\x1fZ\x1dgithub.com/iznilul/aliyun_rpcb\x06proto3"
 
 var (
 	file_proto_aliyun_aliyun_rpc_proto_rawDescOnce sync.Once
@@ -3048,7 +3339,7 @@ func file_proto_aliyun_aliyun_rpc_proto_rawDescGZIP() []byte {
 	return file_proto_aliyun_aliyun_rpc_proto_rawDescData
 }
 
-var file_proto_aliyun_aliyun_rpc_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
+var file_proto_aliyun_aliyun_rpc_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
 var file_proto_aliyun_aliyun_rpc_proto_goTypes = []any{
 	(*RequestAO)(nil),                         // 0: arpc.RequestAO
 	(*ResponseVO)(nil),                        // 1: arpc.ResponseVO
@@ -3081,61 +3372,70 @@ var file_proto_aliyun_aliyun_rpc_proto_goTypes = []any{
 	(*DescribeCertificateStateResponse)(nil),  // 28: arpc.DescribeCertificateStateResponse
 	(*DeployCertificateInstanceRequest)(nil),  // 29: arpc.DeployCertificateInstanceRequest
 	(*DeployCertificateInstanceResponse)(nil), // 30: arpc.DeployCertificateInstanceResponse
-	nil,               // 31: arpc.UploadObjectRequest.MetadataEntry
-	nil,               // 32: arpc.DeployCertificateInstanceRequest.ExtraParamsEntry
-	nil,               // 33: arpc.DeployCertificateInstanceResponse.ResultEntry
-	(*anypb.Any)(nil), // 34: google.protobuf.Any
+	(*ManagedCertificateInfo)(nil),            // 31: arpc.ManagedCertificateInfo
+	(*ListManagedCertificatesRequest)(nil),    // 32: arpc.ListManagedCertificatesRequest
+	(*ListManagedCertificatesResponse)(nil),   // 33: arpc.ListManagedCertificatesResponse
+	(*RenewCertificateNowRequest)(nil),        // 34: arpc.RenewCertificateNowRequest
+	nil,                                       // 35: arpc.UploadObjectRequest.MetadataEntry
+	nil,                                       // 36: arpc.DeployCertificateInstanceRequest.ExtraParamsEntry
+	nil,                                       // 37: arpc.DeployCertificateInstanceResponse.ResultEntry
+	(*anypb.Any)(nil),                         // 38: google.protobuf.Any
 }
 var file_proto_aliyun_aliyun_rpc_proto_depIdxs = []int32{
-	34, // 0: arpc.RequestAO.data:type_name -> google.protobuf.Any
-	34, // 1: arpc.RequestAO.dataList:type_name -> google.protobuf.Any
-	34, // 2: arpc.RequestAO.map:type_name -> google.protobuf.Any
-	34, // 3: arpc.RequestAO.mapList:type_name -> google.protobuf.Any
-	34, // 4: arpc.ResponseVO.data:type_name -> google.protobuf.Any
-	34, // 5: arpc.ResponseVO.dataList:type_name -> google.protobuf.Any
-	34, // 6: arpc.ResponseVO.map:type_name -> google.protobuf.Any
-	34, // 7: arpc.ResponseVO.mapList:type_name -> google.protobuf.Any
+	38, // 0: arpc.RequestAO.data:type_name -> google.protobuf.Any
+	38, // 1: arpc.RequestAO.dataList:type_name -> google.protobuf.Any
+	38, // 2: arpc.RequestAO.map:type_name -> google.protobuf.Any
+	38, // 3: arpc.RequestAO.mapList:type_name -> google.protobuf.Any
+	38, // 4: arpc.ResponseVO.data:type_name -> google.protobuf.Any
+	38, // 5: arpc.ResponseVO.dataList:type_name -> google.protobuf.Any
+	38, // 6: arpc.ResponseVO.map:type_name -> google.protobuf.Any
+	38, // 7: arpc.ResponseVO.mapList:type_name -> google.protobuf.Any
 	3,  // 8: arpc.ListBucketsResponse.buckets:type_name -> arpc.BucketInfo
-	31, // 9: arpc.UploadObjectRequest.metadata:type_name -> arpc.UploadObjectRequest.MetadataEntry
+	35, // 9: arpc.UploadObjectRequest.metadata:type_name -> arpc.UploadObjectRequest.MetadataEntry
 	4,  // 10: arpc.ListObjectsResponse.objects:type_name -> arpc.ObjectInfo
 	22, // 11: arpc.ListCertificateOrdersResponse.orders:type_name -> arpc.CertificateOrderInfo
-	32, // 12: arpc.DeployCertificateInstanceRequest.extra_params:type_name -> arpc.DeployCertificateInstanceRequest.ExtraParamsEntry
-	33, // 13: arpc.DeployCertificateInstanceResponse.result:type_name -> arpc.DeployCertificateInstanceResponse.ResultEntry
-	0,  // 14: arpc.AliyunRPC.SendSms:input_type -> arpc.RequestAO
-	0,  // 15: arpc.AliyunRPC.DoCommonRequest:input_type -> arpc.RequestAO
-	5,  // 16: arpc.AliyunRPC.ListBuckets:input_type -> arpc.ListBucketsRequest
-	7,  // 17: arpc.AliyunRPC.CreateBucket:input_type -> arpc.CreateBucketRequest
-	8,  // 18: arpc.AliyunRPC.SetBucketACL:input_type -> arpc.SetBucketACLRequest
-	10, // 19: arpc.AliyunRPC.UploadObject:input_type -> arpc.UploadObjectRequest
-	12, // 20: arpc.AliyunRPC.GetObjectURL:input_type -> arpc.GetObjectURLRequest
-	14, // 21: arpc.AliyunRPC.DownloadObject:input_type -> arpc.DownloadObjectRequest
-	16, // 22: arpc.AliyunRPC.ListObjects:input_type -> arpc.ListObjectsRequest
-	18, // 23: arpc.AliyunRPC.DeleteObject:input_type -> arpc.DeleteObjectRequest
-	20, // 24: arpc.AliyunRPC.DoesObjectExist:input_type -> arpc.DoesObjectExistRequest
-	23, // 25: arpc.AliyunRPC.ListCertificateOrders:input_type -> arpc.ListCertificateOrdersRequest
-	25, // 26: arpc.AliyunRPC.GetCertificateDetail:input_type -> arpc.GetCertificateDetailRequest
-	27, // 27: arpc.AliyunRPC.DescribeCertificateState:input_type -> arpc.DescribeCertificateStateRequest
-	29, // 28: arpc.AliyunRPC.DeployCertificateInstance:input_type -> arpc.DeployCertificateInstanceRequest
-	1,  // 29: arpc.AliyunRPC.SendSms:output_type -> arpc.ResponseVO
-	1,  // 30: arpc.AliyunRPC.DoCommonRequest:output_type -> arpc.ResponseVO
-	6,  // 31: arpc.AliyunRPC.ListBuckets:output_type -> arpc.ListBucketsResponse
-	9,  // 32: arpc.AliyunRPC.CreateBucket:output_type -> arpc.BucketInfoResponse
-	9,  // 33: arpc.AliyunRPC.SetBucketACL:output_type -> arpc.BucketInfoResponse
-	11, // 34: arpc.AliyunRPC.UploadObject:output_type -> arpc.UploadObjectResponse
-	13, // 35: arpc.AliyunRPC.GetObjectURL:output_type -> arpc.ObjectURLResponse
-	15, // 36: arpc.AliyunRPC.DownloadObject:output_type -> arpc.DownloadObjectResponse
-	17, // 37: arpc.AliyunRPC.ListObjects:output_type -> arpc.ListObjectsResponse
-	19, // 38: arpc.AliyunRPC.DeleteObject:output_type -> arpc.DeleteObjectResponse
-	21, // 39: arpc.AliyunRPC.DoesObjectExist:output_type -> arpc.DoesObjectExistResponse
-	24, // 40: arpc.AliyunRPC.ListCertificateOrders:output_type -> arpc.ListCertificateOrdersResponse
-	26, // 41: arpc.AliyunRPC.GetCertificateDetail:output_type -> arpc.GetCertificateDetailResponse
-	28, // 42: arpc.AliyunRPC.DescribeCertificateState:output_type -> arpc.DescribeCertificateStateResponse
-	30, // 43: arpc.AliyunRPC.DeployCertificateInstance:output_type -> arpc.DeployCertificateInstanceResponse
-	29, // [29:44] is the sub-list for method output_type
-	14, // [14:29] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	36, // 12: arpc.DeployCertificateInstanceRequest.extra_params:type_name -> arpc.DeployCertificateInstanceRequest.ExtraParamsEntry
+	37, // 13: arpc.DeployCertificateInstanceResponse.result:type_name -> arpc.DeployCertificateInstanceResponse.ResultEntry
+	31, // 14: arpc.ListManagedCertificatesResponse.certificates:type_name -> arpc.ManagedCertificateInfo
+	0,  // 15: arpc.AliyunRPC.SendSms:input_type -> arpc.RequestAO
+	0,  // 16: arpc.AliyunRPC.DoCommonRequest:input_type -> arpc.RequestAO
+	5,  // 17: arpc.AliyunRPC.ListBuckets:input_type -> arpc.ListBucketsRequest
+	7,  // 18: arpc.AliyunRPC.CreateBucket:input_type -> arpc.CreateBucketRequest
+	8,  // 19: arpc.AliyunRPC.SetBucketACL:input_type -> arpc.SetBucketACLRequest
+	10, // 20: arpc.AliyunRPC.UploadObject:input_type -> arpc.UploadObjectRequest
+	12, // 21: arpc.AliyunRPC.GetObjectURL:input_type -> arpc.GetObjectURLRequest
+	14, // 22: arpc.AliyunRPC.DownloadObject:input_type -> arpc.DownloadObjectRequest
+	16, // 23: arpc.AliyunRPC.ListObjects:input_type -> arpc.ListObjectsRequest
+	18, // 24: arpc.AliyunRPC.DeleteObject:input_type -> arpc.DeleteObjectRequest
+	20, // 25: arpc.AliyunRPC.DoesObjectExist:input_type -> arpc.DoesObjectExistRequest
+	23, // 26: arpc.AliyunRPC.ListCertificateOrders:input_type -> arpc.ListCertificateOrdersRequest
+	25, // 27: arpc.AliyunRPC.GetCertificateDetail:input_type -> arpc.GetCertificateDetailRequest
+	27, // 28: arpc.AliyunRPC.DescribeCertificateState:input_type -> arpc.DescribeCertificateStateRequest
+	29, // 29: arpc.AliyunRPC.DeployCertificateInstance:input_type -> arpc.DeployCertificateInstanceRequest
+	32, // 30: arpc.AliyunRPC.ListManagedCertificates:input_type -> arpc.ListManagedCertificatesRequest
+	34, // 31: arpc.AliyunRPC.RenewCertificateNow:input_type -> arpc.RenewCertificateNowRequest
+	1,  // 32: arpc.AliyunRPC.SendSms:output_type -> arpc.ResponseVO
+	1,  // 33: arpc.AliyunRPC.DoCommonRequest:output_type -> arpc.ResponseVO
+	6,  // 34: arpc.AliyunRPC.ListBuckets:output_type -> arpc.ListBucketsResponse
+	9,  // 35: arpc.AliyunRPC.CreateBucket:output_type -> arpc.BucketInfoResponse
+	9,  // 36: arpc.AliyunRPC.SetBucketACL:output_type -> arpc.BucketInfoResponse
+	11, // 37: arpc.AliyunRPC.UploadObject:output_type -> arpc.UploadObjectResponse
+	13, // 38: arpc.AliyunRPC.GetObjectURL:output_type -> arpc.ObjectURLResponse
+	15, // 39: arpc.AliyunRPC.DownloadObject:output_type -> arpc.DownloadObjectResponse
+	17, // 40: arpc.AliyunRPC.ListObjects:output_type -> arpc.ListObjectsResponse
+	19, // 41: arpc.AliyunRPC.DeleteObject:output_type -> arpc.DeleteObjectResponse
+	21, // 42: arpc.AliyunRPC.DoesObjectExist:output_type -> arpc.DoesObjectExistResponse
+	24, // 43: arpc.AliyunRPC.ListCertificateOrders:output_type -> arpc.ListCertificateOrdersResponse
+	26, // 44: arpc.AliyunRPC.GetCertificateDetail:output_type -> arpc.GetCertificateDetailResponse
+	28, // 45: arpc.AliyunRPC.DescribeCertificateState:output_type -> arpc.DescribeCertificateStateResponse
+	30, // 46: arpc.AliyunRPC.DeployCertificateInstance:output_type -> arpc.DeployCertificateInstanceResponse
+	33, // 47: arpc.AliyunRPC.ListManagedCertificates:output_type -> arpc.ListManagedCertificatesResponse
+	31, // 48: arpc.AliyunRPC.RenewCertificateNow:output_type -> arpc.ManagedCertificateInfo
+	32, // [32:49] is the sub-list for method output_type
+	15, // [15:32] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_proto_aliyun_aliyun_rpc_proto_init() }
@@ -3149,7 +3449,7 @@ func file_proto_aliyun_aliyun_rpc_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_aliyun_aliyun_rpc_proto_rawDesc), len(file_proto_aliyun_aliyun_rpc_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   34,
+			NumMessages:   38,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

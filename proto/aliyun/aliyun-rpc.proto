@@ -59,6 +59,12 @@ service AliyunRPC {
   rpc DescribeCertificateState(DescribeCertificateStateRequest) returns (DescribeCertificateStateResponse) {}
   // Deploy a certificate to a cloud resource (SLB/CDN/WAF/ALB ...); driven by CommonRequest.
   rpc DeployCertificateInstance(DeployCertificateInstanceRequest) returns (DeployCertificateInstanceResponse) {}
+
+  // ===== ACME automated certificate lifecycle =====
+  // List the status of every managed (config-driven) ACME certificate.
+  rpc ListManagedCertificates(ListManagedCertificatesRequest) returns (ListManagedCertificatesResponse) {}
+  // Force an immediate issue/renew + deploy of one managed domain.
+  rpc RenewCertificateNow(RenewCertificateNowRequest) returns (ManagedCertificateInfo) {}
 }
 
 message RequestAO {
@@ -377,4 +383,33 @@ message DeployCertificateInstanceResponse {
   string request_id = 1;
   // Full raw CommonRequest result for forward compatibility.
   map<string, string> result = 2;
+}
+
+// ===== ACME automated lifecycle messages =====
+
+message ManagedCertificateInfo {
+  string primary = 1;
+  repeated string domains = 2;
+  string cert_name = 3;
+  repeated string targets = 4;
+  string issuer = 5;
+  string not_before = 6;
+  string not_after = 7;
+  string serial_number = 8;
+  int32 days_remaining = 9;
+  bool needs_renew = 10;
+  bool has_cert = 11;
+  string last_error = 12;
+}
+
+message ListManagedCertificatesRequest {}
+
+message ListManagedCertificatesResponse {
+  bool enabled = 1;
+  repeated ManagedCertificateInfo certificates = 2;
+}
+
+message RenewCertificateNowRequest {
+  // Primary (CommonName) domain of the configured certificate to renew now.
+  string primary = 1;
 }

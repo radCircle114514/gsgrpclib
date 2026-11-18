@@ -48,6 +48,8 @@ const (
 	AliyunRPC_GetCertificateDetail_FullMethodName      = "/arpc.AliyunRPC/GetCertificateDetail"
 	AliyunRPC_DescribeCertificateState_FullMethodName  = "/arpc.AliyunRPC/DescribeCertificateState"
 	AliyunRPC_DeployCertificateInstance_FullMethodName = "/arpc.AliyunRPC/DeployCertificateInstance"
+	AliyunRPC_ListManagedCertificates_FullMethodName   = "/arpc.AliyunRPC/ListManagedCertificates"
+	AliyunRPC_RenewCertificateNow_FullMethodName       = "/arpc.AliyunRPC/RenewCertificateNow"
 )
 
 // AliyunRPCClient is the client API for AliyunRPC service.
@@ -91,6 +93,11 @@ type AliyunRPCClient interface {
 	DescribeCertificateState(ctx context.Context, in *DescribeCertificateStateRequest, opts ...grpc.CallOption) (*DescribeCertificateStateResponse, error)
 	// Deploy a certificate to a cloud resource (SLB/CDN/WAF/ALB ...); driven by CommonRequest.
 	DeployCertificateInstance(ctx context.Context, in *DeployCertificateInstanceRequest, opts ...grpc.CallOption) (*DeployCertificateInstanceResponse, error)
+	// ===== ACME automated certificate lifecycle =====
+	// List the status of every managed (config-driven) ACME certificate.
+	ListManagedCertificates(ctx context.Context, in *ListManagedCertificatesRequest, opts ...grpc.CallOption) (*ListManagedCertificatesResponse, error)
+	// Force an immediate issue/renew + deploy of one managed domain.
+	RenewCertificateNow(ctx context.Context, in *RenewCertificateNowRequest, opts ...grpc.CallOption) (*ManagedCertificateInfo, error)
 }
 
 type aliyunRPCClient struct {
@@ -251,6 +258,26 @@ func (c *aliyunRPCClient) DeployCertificateInstance(ctx context.Context, in *Dep
 	return out, nil
 }
 
+func (c *aliyunRPCClient) ListManagedCertificates(ctx context.Context, in *ListManagedCertificatesRequest, opts ...grpc.CallOption) (*ListManagedCertificatesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListManagedCertificatesResponse)
+	err := c.cc.Invoke(ctx, AliyunRPC_ListManagedCertificates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) RenewCertificateNow(ctx context.Context, in *RenewCertificateNowRequest, opts ...grpc.CallOption) (*ManagedCertificateInfo, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ManagedCertificateInfo)
+	err := c.cc.Invoke(ctx, AliyunRPC_RenewCertificateNow_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AliyunRPCServer is the server API for AliyunRPC service.
 // All implementations must embed UnimplementedAliyunRPCServer
 // for forward compatibility.
@@ -292,6 +319,11 @@ type AliyunRPCServer interface {
 	DescribeCertificateState(context.Context, *DescribeCertificateStateRequest) (*DescribeCertificateStateResponse, error)
 	// Deploy a certificate to a cloud resource (SLB/CDN/WAF/ALB ...); driven by CommonRequest.
 	DeployCertificateInstance(context.Context, *DeployCertificateInstanceRequest) (*DeployCertificateInstanceResponse, error)
+	// ===== ACME automated certificate lifecycle =====
+	// List the status of every managed (config-driven) ACME certificate.
+	ListManagedCertificates(context.Context, *ListManagedCertificatesRequest) (*ListManagedCertificatesResponse, error)
+	// Force an immediate issue/renew + deploy of one managed domain.
+	RenewCertificateNow(context.Context, *RenewCertificateNowRequest) (*ManagedCertificateInfo, error)
 	mustEmbedUnimplementedAliyunRPCServer()
 }
 
@@ -346,6 +378,12 @@ func (UnimplementedAliyunRPCServer) DescribeCertificateState(context.Context, *D
 }
 func (UnimplementedAliyunRPCServer) DeployCertificateInstance(context.Context, *DeployCertificateInstanceRequest) (*DeployCertificateInstanceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeployCertificateInstance not implemented")
+}
+func (UnimplementedAliyunRPCServer) ListManagedCertificates(context.Context, *ListManagedCertificatesRequest) (*ListManagedCertificatesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListManagedCertificates not implemented")
+}
+func (UnimplementedAliyunRPCServer) RenewCertificateNow(context.Context, *RenewCertificateNowRequest) (*ManagedCertificateInfo, error) {
+	return nil, status.Error(codes.Unimplemented, "method RenewCertificateNow not implemented")
 }
 func (UnimplementedAliyunRPCServer) mustEmbedUnimplementedAliyunRPCServer() {}
 func (UnimplementedAliyunRPCServer) testEmbeddedByValue()                   {}
@@ -638,6 +676,42 @@ func _AliyunRPC_DeployCertificateInstance_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AliyunRPC_ListManagedCertificates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListManagedCertificatesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).ListManagedCertificates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_ListManagedCertificates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).ListManagedCertificates(ctx, req.(*ListManagedCertificatesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_RenewCertificateNow_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RenewCertificateNowRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).RenewCertificateNow(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_RenewCertificateNow_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).RenewCertificateNow(ctx, req.(*RenewCertificateNowRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AliyunRPC_ServiceDesc is the grpc.ServiceDesc for AliyunRPC service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -704,6 +778,14 @@ var AliyunRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeployCertificateInstance",
 			Handler:    _AliyunRPC_DeployCertificateInstance_Handler,
+		},
+		{
+			MethodName: "ListManagedCertificates",
+			Handler:    _AliyunRPC_ListManagedCertificates_Handler,
+		},
+		{
+			MethodName: "RenewCertificateNow",
+			Handler:    _AliyunRPC_RenewCertificateNow_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
