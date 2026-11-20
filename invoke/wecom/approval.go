@@ -72,9 +72,10 @@ func InvokeRpcGetApprovalTemplate(templateID string, ctx context.Context) (map[s
 //	creatorUserid   提单人 userid，留空取 form.applicant
 //	departmentId    提单部门 id，留空由企业微信取主部门
 //	approvers       审批人 userid 列表（单节点或签）
-//	nodes           完整审批流程 [{type, approveRel, userids[], sources[]}]，与 approvers 二选一
-//	               approverSources / node.sources 取 "applicant_leader" | "helper_leader"，
-//	               由下游按 user 表 leader_id（通讯录 direct_leader）动态解析成审批人
+//	nodes           完整审批流程 [{type, approveRel, userids[], sources[], optional}]，与 approvers 二选一
+//	               approverSources / node.sources 取 "applicant_leader" | "helper_leader" | "tag:<标签ID或名称>"，
+//	               由下游按 user 表 leader_id（通讯录 direct_leader）与 tag/user_tag 表动态解析成审批人；
+//	               optional=true 的节点解析不到成员时整节跳过（流程随之变短）
 //	useTemplateFlow true 则改用模板后台配置的审批流（业务辅助审批当前会被企业微信拒绝）
 //	form            模板表单，业务辅助审批为
 //	                {applicant, helpers[], businessNumber, customerName, workContent}

@@ -231,9 +231,10 @@ type WecomRPCClient interface {
 	// CreateApproval 提交审批申请（oa/applyevent）。
 	// ao.map = {templateId, creatorUserid, departmentId, approvers[], approverSources[],
 	//
-	//	nodes[]{type, approveRel, userids[], sources[]}, useTemplateFlow, form{...}}
+	//	nodes[]{type, approveRel, userids[], sources[], optional}, useTemplateFlow, form{...}}
 	//
-	// approverSources / node.sources 取 applicant_leader | helper_leader（按 user 表 leader_id 动态解析审批人）。
+	// approverSources / node.sources 取 applicant_leader | helper_leader | tag:<标签ID或名称>
+	// （按 user 表 leader_id、tag/user_tag 表动态解析审批人；optional 节点解析不到人时整节跳过）。
 	// 返回 map = {spNo, templateId}。
 	CreateApproval(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// CheckIN
@@ -1340,9 +1341,10 @@ type WecomRPCServer interface {
 	// CreateApproval 提交审批申请（oa/applyevent）。
 	// ao.map = {templateId, creatorUserid, departmentId, approvers[], approverSources[],
 	//
-	//	nodes[]{type, approveRel, userids[], sources[]}, useTemplateFlow, form{...}}
+	//	nodes[]{type, approveRel, userids[], sources[], optional}, useTemplateFlow, form{...}}
 	//
-	// approverSources / node.sources 取 applicant_leader | helper_leader（按 user 表 leader_id 动态解析审批人）。
+	// approverSources / node.sources 取 applicant_leader | helper_leader | tag:<标签ID或名称>
+	// （按 user 表 leader_id、tag/user_tag 表动态解析审批人；optional 节点解析不到人时整节跳过）。
 	// 返回 map = {spNo, templateId}。
 	CreateApproval(context.Context, *RequestAO) (*ResponseVO, error)
 	// CheckIN

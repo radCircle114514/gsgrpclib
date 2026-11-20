@@ -52,6 +52,9 @@ var (
 	InvokeRpcTrackFindTujunSubscribedDevices             = track.InvokeRpcTrackFindTujunSubscribedDevices
 	InvokeRpcTrackFindTujunHistorySubscribedDevices      = track.InvokeRpcTrackFindTujunHistorySubscribedDevices
 	InvokeRpcTrackSubscribeTujun                         = track.InvokeRpcTrackSubscribeTujun
+	TrackSaveManualGeoLocation                           = track.InvokeRpcTrackSaveManualGeoLocation
+	TrackFindManualGeoLocationListBySerialNumber         = track.InvokeRpcTrackFindManualGeoLocationListBySerialNumber
+	TrackFindManualGeoLocationByContentNo                = track.InvokeRpcTrackFindManualGeoLocationByContentNo
 	InvokeQuerySupplierBySpNoList                        = wecom.InvokeQuerySupplierBySpNoList
 	InvokeRPCFindClaimedCustomer                         = wecom.InvokeRPCFindClaimedCustomer
 	InvokeRPCGenerateReportRecord                        = wecom.InvokeRPCGenerateReportRecord
@@ -77,6 +80,8 @@ var (
 	InvokeRpcGetAllUserList                              = wecom.InvokeRpcGetAllUserList
 	InvokeRpcGetApprovalDetail                           = wecom.InvokeRpcGetApprovalDetail
 	InvokeRpcGetApprovalList                             = wecom.InvokeRpcGetApprovalList
+	InvokeRpcGetApprovalTemplate                         = wecom.InvokeRpcGetApprovalTemplate
+	InvokeRpcCreateApproval                              = wecom.InvokeRpcCreateApproval
 	InvokeRpcGetBusinessCustomer                         = wecom.InvokeRpcGetBusinessCustomer
 	InvokeRpcGetCheckInData                              = wecom.InvokeRpcGetCheckInData
 	InvokeRpcGetCustomerGroup                            = wecom.InvokeRpcGetCustomerGroup
@@ -133,3 +138,7 @@ var (
 	InvokeWecomRpcQueryDataInTimeScope                   = wecom.InvokeWecomRpcQueryDataInTimeScope
 	InvokeWecomRpcUpdateUser                             = wecom.InvokeWecomRpcUpdateUser
 )
+
+// TrackManualGeoAO re-exports the manual geo point payload type for callers
+// that import only the root invoke package.
+type TrackManualGeoAO = track.ManualGeoAO

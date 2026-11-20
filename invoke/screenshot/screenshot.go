@@ -258,6 +258,36 @@ func InvokeRpcSubmitCapture(ao SubmitCaptureAO, ctx context.Context) (map[string
 	return parseMap(vo)
 }
 
+// ManualPointAO is the explicit single point rendered for a source="manual"
+// capture. The daemon renders this point directly instead of pulling a
+// multi-point trail from the tracking service.
+type ManualPointAO struct {
+	Lat     float64 `json:"lat"`
+	Lng     float64 `json:"lng"`
+	Address string  `json:"address,omitempty"`
+	Text    string  `json:"text,omitempty"`
+}
+
+// InvokeRpcSubmitManualCapture enqueues a single-marker render for a
+// user-entered point. contentNo is the manual point's correlation token and
+// manualPoint is carried inline so the daemon never needs to discover it. Like
+// InvokeRpcSubmitCapture this only enqueues and returns in milliseconds.
+func InvokeRpcSubmitManualCapture(serialNumber, contentNo, stateSignature string, manualPoint ManualPointAO, ctx context.Context) (map[string]interface{}, error) {
+	if contentNo == "" {
+		return nil, errors.New("manual capture requires contentNo")
+	}
+	ao := SubmitCaptureAO{
+		SerialNumber:   serialNumber,
+		ContentNo:      contentNo,
+		Source:         "manual",
+		StateSignature: stateSignature,
+		Extra: map[string]interface{}{
+			"manualPoint": manualPoint,
+		},
+	}
+	return InvokeRpcSubmitCapture(ao, ctx)
+}
+
 // InvokeRpcQueryScreenshotRecords reads screenshot_record rows with the raw
 // filter map, so callers can select by id list / status / serial number without
 // a new wire method per filter combination.

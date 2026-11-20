@@ -35,24 +35,27 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	TrackRPC_QueryFieldList_FullMethodName                         = "/trpc.TrackRPC/QueryFieldList"
-	TrackRPC_FindWcwStationList_FullMethodName                     = "/trpc.TrackRPC/FindWcwStationList"
-	TrackRPC_SendWcwSyncRequest_FullMethodName                     = "/trpc.TrackRPC/SendWcwSyncRequest"
-	TrackRPC_FindWcwOngoingTrackList_FullMethodName                = "/trpc.TrackRPC/FindWcwOngoingTrackList"
-	TrackRPC_FindWcwHistoryTrackList_FullMethodName                = "/trpc.TrackRPC/FindWcwHistoryTrackList"
-	TrackRPC_FinishWcwTrack_FullMethodName                         = "/trpc.TrackRPC/FinishWcwTrack"
-	TrackRPC_SyncWcwTrack_FullMethodName                           = "/trpc.TrackRPC/SyncWcwTrack"
-	TrackRPC_FindWcwContentNoListBySerialNumberList_FullMethodName = "/trpc.TrackRPC/FindWcwContentNoListBySerialNumberList"
-	TrackRPC_FindWcwTrackListBySerialNumber_FullMethodName         = "/trpc.TrackRPC/FindWcwTrackListBySerialNumber"
-	TrackRPC_QueryDataInTimeScope_FullMethodName                   = "/trpc.TrackRPC/QueryDataInTimeScope"
-	TrackRPC_SubscribeTujun_FullMethodName                         = "/trpc.TrackRPC/SubscribeTujun"
-	TrackRPC_FinishTujunLocation_FullMethodName                    = "/trpc.TrackRPC/FinishTujunLocation"
-	TrackRPC_FindTujunLocationList_FullMethodName                  = "/trpc.TrackRPC/FindTujunLocationList"
-	TrackRPC_FindTujunLocationListBySerialNumber_FullMethodName    = "/trpc.TrackRPC/FindTujunLocationListBySerialNumber"
-	TrackRPC_SyncTujunLocation_FullMethodName                      = "/trpc.TrackRPC/SyncTujunLocation"
-	TrackRPC_FindTujunUnsubscribedDevices_FullMethodName           = "/trpc.TrackRPC/FindTujunUnsubscribedDevices"
-	TrackRPC_FindTujunSubscribedDevices_FullMethodName             = "/trpc.TrackRPC/FindTujunSubscribedDevices"
-	TrackRPC_FindTujunHistorySubscribedDevices_FullMethodName      = "/trpc.TrackRPC/FindTujunHistorySubscribedDevices"
+	TrackRPC_QueryFieldList_FullMethodName                          = "/trpc.TrackRPC/QueryFieldList"
+	TrackRPC_FindWcwStationList_FullMethodName                      = "/trpc.TrackRPC/FindWcwStationList"
+	TrackRPC_SendWcwSyncRequest_FullMethodName                      = "/trpc.TrackRPC/SendWcwSyncRequest"
+	TrackRPC_FindWcwOngoingTrackList_FullMethodName                 = "/trpc.TrackRPC/FindWcwOngoingTrackList"
+	TrackRPC_FindWcwHistoryTrackList_FullMethodName                 = "/trpc.TrackRPC/FindWcwHistoryTrackList"
+	TrackRPC_FinishWcwTrack_FullMethodName                          = "/trpc.TrackRPC/FinishWcwTrack"
+	TrackRPC_SyncWcwTrack_FullMethodName                            = "/trpc.TrackRPC/SyncWcwTrack"
+	TrackRPC_FindWcwContentNoListBySerialNumberList_FullMethodName  = "/trpc.TrackRPC/FindWcwContentNoListBySerialNumberList"
+	TrackRPC_FindWcwTrackListBySerialNumber_FullMethodName          = "/trpc.TrackRPC/FindWcwTrackListBySerialNumber"
+	TrackRPC_QueryDataInTimeScope_FullMethodName                    = "/trpc.TrackRPC/QueryDataInTimeScope"
+	TrackRPC_SubscribeTujun_FullMethodName                          = "/trpc.TrackRPC/SubscribeTujun"
+	TrackRPC_FinishTujunLocation_FullMethodName                     = "/trpc.TrackRPC/FinishTujunLocation"
+	TrackRPC_FindTujunLocationList_FullMethodName                   = "/trpc.TrackRPC/FindTujunLocationList"
+	TrackRPC_FindTujunLocationListBySerialNumber_FullMethodName     = "/trpc.TrackRPC/FindTujunLocationListBySerialNumber"
+	TrackRPC_SyncTujunLocation_FullMethodName                       = "/trpc.TrackRPC/SyncTujunLocation"
+	TrackRPC_FindTujunUnsubscribedDevices_FullMethodName            = "/trpc.TrackRPC/FindTujunUnsubscribedDevices"
+	TrackRPC_FindTujunSubscribedDevices_FullMethodName              = "/trpc.TrackRPC/FindTujunSubscribedDevices"
+	TrackRPC_FindTujunHistorySubscribedDevices_FullMethodName       = "/trpc.TrackRPC/FindTujunHistorySubscribedDevices"
+	TrackRPC_SaveManualGeoLocation_FullMethodName                   = "/trpc.TrackRPC/SaveManualGeoLocation"
+	TrackRPC_FindManualGeoLocationListBySerialNumber_FullMethodName = "/trpc.TrackRPC/FindManualGeoLocationListBySerialNumber"
+	TrackRPC_FindManualGeoLocationByContentNo_FullMethodName        = "/trpc.TrackRPC/FindManualGeoLocationByContentNo"
 )
 
 // TrackRPCClient is the client API for TrackRPC service.
@@ -102,6 +105,17 @@ type TrackRPCClient interface {
 	// FindTujunHistorySubscribedDevices returns archived (finished) subscribed
 	// devices that drive the business "途骏-历史定位" tab SN search.
 	FindTujunHistorySubscribedDevices(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// Manual geo location (人工定位上报): a user-entered address + lat/lng point,
+	// distinct from device-reported Tujun/WCW rows. Coordinates use the Google
+	// tile datum (WGS84) as picked on the map, not the Tujun BD09 datum.
+	// SaveManualGeoLocation persists one manual point for a business order.
+	SaveManualGeoLocation(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// FindManualGeoLocationListBySerialNumber returns the manual points stored
+	// under one business order serial number, newest first.
+	FindManualGeoLocationListBySerialNumber(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// FindManualGeoLocationByContentNo returns one manual point by its screenshot
+	// correlation token, so the screenshot daemon can resolve its render data.
+	FindManualGeoLocationByContentNo(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 }
 
 type trackRPCClient struct {
@@ -292,6 +306,36 @@ func (c *trackRPCClient) FindTujunHistorySubscribedDevices(ctx context.Context, 
 	return out, nil
 }
 
+func (c *trackRPCClient) SaveManualGeoLocation(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, TrackRPC_SaveManualGeoLocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *trackRPCClient) FindManualGeoLocationListBySerialNumber(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, TrackRPC_FindManualGeoLocationListBySerialNumber_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *trackRPCClient) FindManualGeoLocationByContentNo(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, TrackRPC_FindManualGeoLocationByContentNo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TrackRPCServer is the server API for TrackRPC service.
 // All implementations must embed UnimplementedTrackRPCServer
 // for forward compatibility.
@@ -339,6 +383,17 @@ type TrackRPCServer interface {
 	// FindTujunHistorySubscribedDevices returns archived (finished) subscribed
 	// devices that drive the business "途骏-历史定位" tab SN search.
 	FindTujunHistorySubscribedDevices(context.Context, *RequestAO) (*ResponseVO, error)
+	// Manual geo location (人工定位上报): a user-entered address + lat/lng point,
+	// distinct from device-reported Tujun/WCW rows. Coordinates use the Google
+	// tile datum (WGS84) as picked on the map, not the Tujun BD09 datum.
+	// SaveManualGeoLocation persists one manual point for a business order.
+	SaveManualGeoLocation(context.Context, *RequestAO) (*ResponseVO, error)
+	// FindManualGeoLocationListBySerialNumber returns the manual points stored
+	// under one business order serial number, newest first.
+	FindManualGeoLocationListBySerialNumber(context.Context, *RequestAO) (*ResponseVO, error)
+	// FindManualGeoLocationByContentNo returns one manual point by its screenshot
+	// correlation token, so the screenshot daemon can resolve its render data.
+	FindManualGeoLocationByContentNo(context.Context, *RequestAO) (*ResponseVO, error)
 	mustEmbedUnimplementedTrackRPCServer()
 }
 
@@ -402,6 +457,15 @@ func (UnimplementedTrackRPCServer) FindTujunSubscribedDevices(context.Context, *
 }
 func (UnimplementedTrackRPCServer) FindTujunHistorySubscribedDevices(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method FindTujunHistorySubscribedDevices not implemented")
+}
+func (UnimplementedTrackRPCServer) SaveManualGeoLocation(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveManualGeoLocation not implemented")
+}
+func (UnimplementedTrackRPCServer) FindManualGeoLocationListBySerialNumber(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindManualGeoLocationListBySerialNumber not implemented")
+}
+func (UnimplementedTrackRPCServer) FindManualGeoLocationByContentNo(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindManualGeoLocationByContentNo not implemented")
 }
 func (UnimplementedTrackRPCServer) mustEmbedUnimplementedTrackRPCServer() {}
 func (UnimplementedTrackRPCServer) testEmbeddedByValue()                  {}
@@ -748,6 +812,60 @@ func _TrackRPC_FindTujunHistorySubscribedDevices_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TrackRPC_SaveManualGeoLocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TrackRPCServer).SaveManualGeoLocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TrackRPC_SaveManualGeoLocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TrackRPCServer).SaveManualGeoLocation(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TrackRPC_FindManualGeoLocationListBySerialNumber_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TrackRPCServer).FindManualGeoLocationListBySerialNumber(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TrackRPC_FindManualGeoLocationListBySerialNumber_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TrackRPCServer).FindManualGeoLocationListBySerialNumber(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TrackRPC_FindManualGeoLocationByContentNo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TrackRPCServer).FindManualGeoLocationByContentNo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TrackRPC_FindManualGeoLocationByContentNo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TrackRPCServer).FindManualGeoLocationByContentNo(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TrackRPC_ServiceDesc is the grpc.ServiceDesc for TrackRPC service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -826,6 +944,18 @@ var TrackRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "FindTujunHistorySubscribedDevices",
 			Handler:    _TrackRPC_FindTujunHistorySubscribedDevices_Handler,
+		},
+		{
+			MethodName: "SaveManualGeoLocation",
+			Handler:    _TrackRPC_SaveManualGeoLocation_Handler,
+		},
+		{
+			MethodName: "FindManualGeoLocationListBySerialNumber",
+			Handler:    _TrackRPC_FindManualGeoLocationListBySerialNumber_Handler,
+		},
+		{
+			MethodName: "FindManualGeoLocationByContentNo",
+			Handler:    _TrackRPC_FindManualGeoLocationByContentNo_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

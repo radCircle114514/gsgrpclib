@@ -300,7 +300,8 @@ const file_proto_track_track_rpc_proto_rawDesc = "" +
 	"\amapList\x18\x06 \x03(\v2\x14.google.protobuf.AnyR\amapList\"H\n" +
 	"\bKeyValue\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12*\n" +
-	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value2\xff\b\n" +
+	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value2\xd6\n" +
+	"\n" +
 	"\bTrackRPC\x125\n" +
 	"\x0eQueryFieldList\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x129\n" +
 	"\x12FindWcwStationList\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x129\n" +
@@ -319,7 +320,10 @@ const file_proto_track_track_rpc_proto_rawDesc = "" +
 	"\x11SyncTujunLocation\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12C\n" +
 	"\x1cFindTujunUnsubscribedDevices\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12A\n" +
 	"\x1aFindTujunSubscribedDevices\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12H\n" +
-	"!FindTujunHistorySubscribedDevices\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00B\x1eZ\x1cgithub.com/iznilul/track_rpcb\x06proto3"
+	"!FindTujunHistorySubscribedDevices\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12<\n" +
+	"\x15SaveManualGeoLocation\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12N\n" +
+	"'FindManualGeoLocationListBySerialNumber\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00\x12G\n" +
+	" FindManualGeoLocationByContentNo\x12\x0f.trpc.RequestAO\x1a\x10.trpc.ResponseVO\"\x00B\x1eZ\x1cgithub.com/iznilul/track_rpcb\x06proto3"
 
 var (
 	file_proto_track_track_rpc_proto_rawDescOnce sync.Once
@@ -369,26 +373,32 @@ var file_proto_track_track_rpc_proto_depIdxs = []int32{
 	1,  // 24: trpc.TrackRPC.FindTujunUnsubscribedDevices:input_type -> trpc.RequestAO
 	1,  // 25: trpc.TrackRPC.FindTujunSubscribedDevices:input_type -> trpc.RequestAO
 	1,  // 26: trpc.TrackRPC.FindTujunHistorySubscribedDevices:input_type -> trpc.RequestAO
-	2,  // 27: trpc.TrackRPC.QueryFieldList:output_type -> trpc.ResponseVO
-	2,  // 28: trpc.TrackRPC.FindWcwStationList:output_type -> trpc.ResponseVO
-	2,  // 29: trpc.TrackRPC.SendWcwSyncRequest:output_type -> trpc.ResponseVO
-	2,  // 30: trpc.TrackRPC.FindWcwOngoingTrackList:output_type -> trpc.ResponseVO
-	2,  // 31: trpc.TrackRPC.FindWcwHistoryTrackList:output_type -> trpc.ResponseVO
-	2,  // 32: trpc.TrackRPC.FinishWcwTrack:output_type -> trpc.ResponseVO
-	2,  // 33: trpc.TrackRPC.SyncWcwTrack:output_type -> trpc.ResponseVO
-	2,  // 34: trpc.TrackRPC.FindWcwContentNoListBySerialNumberList:output_type -> trpc.ResponseVO
-	2,  // 35: trpc.TrackRPC.FindWcwTrackListBySerialNumber:output_type -> trpc.ResponseVO
-	2,  // 36: trpc.TrackRPC.QueryDataInTimeScope:output_type -> trpc.ResponseVO
-	2,  // 37: trpc.TrackRPC.SubscribeTujun:output_type -> trpc.ResponseVO
-	2,  // 38: trpc.TrackRPC.FinishTujunLocation:output_type -> trpc.ResponseVO
-	2,  // 39: trpc.TrackRPC.FindTujunLocationList:output_type -> trpc.ResponseVO
-	2,  // 40: trpc.TrackRPC.FindTujunLocationListBySerialNumber:output_type -> trpc.ResponseVO
-	2,  // 41: trpc.TrackRPC.SyncTujunLocation:output_type -> trpc.ResponseVO
-	2,  // 42: trpc.TrackRPC.FindTujunUnsubscribedDevices:output_type -> trpc.ResponseVO
-	2,  // 43: trpc.TrackRPC.FindTujunSubscribedDevices:output_type -> trpc.ResponseVO
-	2,  // 44: trpc.TrackRPC.FindTujunHistorySubscribedDevices:output_type -> trpc.ResponseVO
-	27, // [27:45] is the sub-list for method output_type
-	9,  // [9:27] is the sub-list for method input_type
+	1,  // 27: trpc.TrackRPC.SaveManualGeoLocation:input_type -> trpc.RequestAO
+	1,  // 28: trpc.TrackRPC.FindManualGeoLocationListBySerialNumber:input_type -> trpc.RequestAO
+	1,  // 29: trpc.TrackRPC.FindManualGeoLocationByContentNo:input_type -> trpc.RequestAO
+	2,  // 30: trpc.TrackRPC.QueryFieldList:output_type -> trpc.ResponseVO
+	2,  // 31: trpc.TrackRPC.FindWcwStationList:output_type -> trpc.ResponseVO
+	2,  // 32: trpc.TrackRPC.SendWcwSyncRequest:output_type -> trpc.ResponseVO
+	2,  // 33: trpc.TrackRPC.FindWcwOngoingTrackList:output_type -> trpc.ResponseVO
+	2,  // 34: trpc.TrackRPC.FindWcwHistoryTrackList:output_type -> trpc.ResponseVO
+	2,  // 35: trpc.TrackRPC.FinishWcwTrack:output_type -> trpc.ResponseVO
+	2,  // 36: trpc.TrackRPC.SyncWcwTrack:output_type -> trpc.ResponseVO
+	2,  // 37: trpc.TrackRPC.FindWcwContentNoListBySerialNumberList:output_type -> trpc.ResponseVO
+	2,  // 38: trpc.TrackRPC.FindWcwTrackListBySerialNumber:output_type -> trpc.ResponseVO
+	2,  // 39: trpc.TrackRPC.QueryDataInTimeScope:output_type -> trpc.ResponseVO
+	2,  // 40: trpc.TrackRPC.SubscribeTujun:output_type -> trpc.ResponseVO
+	2,  // 41: trpc.TrackRPC.FinishTujunLocation:output_type -> trpc.ResponseVO
+	2,  // 42: trpc.TrackRPC.FindTujunLocationList:output_type -> trpc.ResponseVO
+	2,  // 43: trpc.TrackRPC.FindTujunLocationListBySerialNumber:output_type -> trpc.ResponseVO
+	2,  // 44: trpc.TrackRPC.SyncTujunLocation:output_type -> trpc.ResponseVO
+	2,  // 45: trpc.TrackRPC.FindTujunUnsubscribedDevices:output_type -> trpc.ResponseVO
+	2,  // 46: trpc.TrackRPC.FindTujunSubscribedDevices:output_type -> trpc.ResponseVO
+	2,  // 47: trpc.TrackRPC.FindTujunHistorySubscribedDevices:output_type -> trpc.ResponseVO
+	2,  // 48: trpc.TrackRPC.SaveManualGeoLocation:output_type -> trpc.ResponseVO
+	2,  // 49: trpc.TrackRPC.FindManualGeoLocationListBySerialNumber:output_type -> trpc.ResponseVO
+	2,  // 50: trpc.TrackRPC.FindManualGeoLocationByContentNo:output_type -> trpc.ResponseVO
+	30, // [30:51] is the sub-list for method output_type
+	9,  // [9:30] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name
 	9,  // [9:9] is the sub-list for extension extendee
 	0,  // [0:9] is the sub-list for field type_name

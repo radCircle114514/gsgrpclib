@@ -72,6 +72,18 @@ service TrackRPC {
   // FindTujunHistorySubscribedDevices returns archived (finished) subscribed
   // devices that drive the business "途骏-历史定位" tab SN search.
   rpc FindTujunHistorySubscribedDevices (RequestAO) returns (ResponseVO) {}
+
+  // Manual geo location (人工定位上报): a user-entered address + lat/lng point,
+  // distinct from device-reported Tujun/WCW rows. Coordinates use the Google
+  // tile datum (WGS84) as picked on the map, not the Tujun BD09 datum.
+  // SaveManualGeoLocation persists one manual point for a business order.
+  rpc SaveManualGeoLocation (RequestAO) returns (ResponseVO) {}
+  // FindManualGeoLocationListBySerialNumber returns the manual points stored
+  // under one business order serial number, newest first.
+  rpc FindManualGeoLocationListBySerialNumber (RequestAO) returns (ResponseVO) {}
+  // FindManualGeoLocationByContentNo returns one manual point by its screenshot
+  // correlation token, so the screenshot daemon can resolve its render data.
+  rpc FindManualGeoLocationByContentNo (RequestAO) returns (ResponseVO) {}
 }
 
 message NoParam {
