@@ -38,6 +38,7 @@ const (
 	WorkToolRPC_FlushAllRobotCustomers_FullMethodName        = "/wtrpc.WorkToolRPC/FlushAllRobotCustomers"
 	WorkToolRPC_FlushAllRobotGroups_FullMethodName           = "/wtrpc.WorkToolRPC/FlushAllRobotGroups"
 	WorkToolRPC_SendTextMessage_FullMethodName               = "/wtrpc.WorkToolRPC/SendTextMessage"
+	WorkToolRPC_SendImageMessage_FullMethodName              = "/wtrpc.WorkToolRPC/SendImageMessage"
 	WorkToolRPC_AddCustomer_FullMethodName                   = "/wtrpc.WorkToolRPC/AddCustomer"
 	WorkToolRPC_UpdateCustomerRemark_FullMethodName          = "/wtrpc.WorkToolRPC/UpdateCustomerRemark"
 	WorkToolRPC_QueryCommandResults_FullMethodName           = "/wtrpc.WorkToolRPC/QueryCommandResults"
@@ -61,6 +62,7 @@ type WorkToolRPCClient interface {
 	FlushAllRobotCustomers(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	FlushAllRobotGroups(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	SendTextMessage(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	SendImageMessage(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	AddCustomer(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	UpdateCustomerRemark(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	QueryCommandResults(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
@@ -127,6 +129,16 @@ func (c *workToolRPCClient) SendTextMessage(ctx context.Context, in *RequestAO, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
 	err := c.cc.Invoke(ctx, WorkToolRPC_SendTextMessage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workToolRPCClient) SendImageMessage(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, WorkToolRPC_SendImageMessage_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -262,6 +274,7 @@ type WorkToolRPCServer interface {
 	FlushAllRobotCustomers(context.Context, *RequestAO) (*ResponseVO, error)
 	FlushAllRobotGroups(context.Context, *RequestAO) (*ResponseVO, error)
 	SendTextMessage(context.Context, *RequestAO) (*ResponseVO, error)
+	SendImageMessage(context.Context, *RequestAO) (*ResponseVO, error)
 	AddCustomer(context.Context, *RequestAO) (*ResponseVO, error)
 	UpdateCustomerRemark(context.Context, *RequestAO) (*ResponseVO, error)
 	QueryCommandResults(context.Context, *RequestAO) (*ResponseVO, error)
@@ -298,6 +311,9 @@ func (UnimplementedWorkToolRPCServer) FlushAllRobotGroups(context.Context, *Requ
 }
 func (UnimplementedWorkToolRPCServer) SendTextMessage(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendTextMessage not implemented")
+}
+func (UnimplementedWorkToolRPCServer) SendImageMessage(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method SendImageMessage not implemented")
 }
 func (UnimplementedWorkToolRPCServer) AddCustomer(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddCustomer not implemented")
@@ -442,6 +458,24 @@ func _WorkToolRPC_SendTextMessage_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(WorkToolRPCServer).SendTextMessage(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkToolRPC_SendImageMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkToolRPCServer).SendImageMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkToolRPC_SendImageMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkToolRPCServer).SendImageMessage(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -688,6 +722,10 @@ var WorkToolRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendTextMessage",
 			Handler:    _WorkToolRPC_SendTextMessage_Handler,
+		},
+		{
+			MethodName: "SendImageMessage",
+			Handler:    _WorkToolRPC_SendImageMessage_Handler,
 		},
 		{
 			MethodName: "AddCustomer",

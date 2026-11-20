@@ -9,6 +9,7 @@ package screenshot
 import (
 	"context"
 	"encoding/json"
+	"errors"
 
 	"github.com/iznilul/gsgrpclib/client"
 	screenshot_rpc "github.com/iznilul/gsgrpclib/proto/screenshot"
@@ -30,6 +31,53 @@ type CaptureAO struct {
 type ScreenshotStatusAO struct {
 	SuccessMessageIDList []string `json:"successMessageIDList"`
 	FailMessageIDList    []string `json:"failMessageIDList"`
+}
+
+// SubmitCaptureAO is the SubmitCapture request payload (carried in RequestAO.Map).
+// Submitting only enqueues a render job: the daemon answers in milliseconds and a
+// capture worker renders it later, so the caller never blocks on the browser.
+type SubmitCaptureAO struct {
+	SerialNumber   string // origin order; stored for correlation, never resolved here
+	ContentNo      string // WCW content number or Tujun device SN
+	Source         string // wcw (default) | tujun
+	StateSignature string // fingerprint of the track state, part of the dedup key
+	Format         string // jpeg | png
+	Quality        int
+	Scale          int
+	Limit          int // tujun point cap
+	Extra          map[string]interface{}
+}
+
+func toSubmitMap(ao SubmitCaptureAO) map[string]interface{} {
+	payload := map[string]interface{}{}
+	if ao.SerialNumber != "" {
+		payload["serialNumber"] = ao.SerialNumber
+	}
+	if ao.ContentNo != "" {
+		payload["contentNo"] = ao.ContentNo
+	}
+	if ao.Source != "" {
+		payload["source"] = ao.Source
+	}
+	if ao.StateSignature != "" {
+		payload["stateSignature"] = ao.StateSignature
+	}
+	if ao.Format != "" {
+		payload["format"] = ao.Format
+	}
+	if ao.Quality > 0 {
+		payload["quality"] = ao.Quality
+	}
+	if ao.Scale > 0 {
+		payload["scale"] = ao.Scale
+	}
+	if ao.Limit > 0 {
+		payload["limit"] = ao.Limit
+	}
+	for k, v := range ao.Extra {
+		payload[k] = v
+	}
+	return payload
 }
 
 func toMap(ao CaptureAO) map[string]interface{} {
@@ -187,4 +235,72 @@ func InvokeRpcListScreenshotRecords(status int, contentNo string, limit int, ctx
 		return nil, err
 	}
 	return parseMapList(vo)
+}
+
+// InvokeRpcSubmitCapture enqueues one render job and returns immediately.
+// The response carries recordId, status and superseded (the job ids that this
+// submission cancelled because the track state moved on).
+func InvokeRpcSubmitCapture(ao SubmitCaptureAO, ctx context.Context) (map[string]interface{}, error) {
+	if ao.ContentNo == "" {
+		return nil, errors.New("screenshot submit capture requires contentNo")
+	}
+	toAny, err := utils.ParseMapToAny(toSubmitMap(ao))
+	if err != nil {
+		return nil, err
+	}
+	vo, err := client.InvokeScreenshotRPCMethod(ctx, "SubmitCapture", &screenshot_rpc.RequestAO{Map: toAny})
+	if err != nil {
+		return nil, err
+	}
+	if err := checkCode(vo); err != nil {
+		return nil, err
+	}
+	return parseMap(vo)
+}
+
+// InvokeRpcQueryScreenshotRecords reads screenshot_record rows with the raw
+// filter map, so callers can select by id list / status / serial number without
+// a new wire method per filter combination.
+func InvokeRpcQueryScreenshotRecords(payload map[string]interface{}, ctx context.Context) ([]map[string]interface{}, error) {
+	toAny, err := utils.ParseMapToAny(payload)
+	if err != nil {
+		return nil, err
+	}
+	vo, err := client.InvokeScreenshotRPCMethod(ctx, "ListScreenshotRecords", &screenshot_rpc.RequestAO{Map: toAny})
+	if err != nil {
+		return nil, err
+	}
+	if err := checkCode(vo); err != nil {
+		return nil, err
+	}
+	return parseMapList(vo)
+}
+
+// InvokeRpcMarkScreenshotSent attaches one WorkTool messageID to a batch of
+// screenshot_record ids and moves them to sent. A whole shipment can be pushed
+// as a single image command, so one messageID legitimately covers many records.
+func InvokeRpcMarkScreenshotSent(recordIDs []int, messageID string, ctx context.Context) (map[string]interface{}, error) {
+	if messageID == "" {
+		return nil, errors.New("mark screenshot sent requires messageID")
+	}
+	if len(recordIDs) == 0 {
+		return nil, errors.New("mark screenshot sent requires recordIDs")
+	}
+	ids := make([]interface{}, 0, len(recordIDs))
+	for _, id := range recordIDs {
+		ids = append(ids, id)
+	}
+	payload := map[string]interface{}{"messageId": messageID, "recordIds": ids}
+	toAny, err := utils.ParseMapToAny(payload)
+	if err != nil {
+		return nil, err
+	}
+	vo, err := client.InvokeScreenshotRPCMethod(ctx, "MarkScreenshotSent", &screenshot_rpc.RequestAO{Map: toAny})
+	if err != nil {
+		return nil, err
+	}
+	if err := checkCode(vo); err != nil {
+		return nil, err
+	}
+	return parseMap(vo)
 }

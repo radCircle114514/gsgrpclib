@@ -48,6 +48,7 @@ const (
 	BusinessRPC_FindTaskOverviewInAgent_FullMethodName              = "/brpc.BusinessRPC/FindTaskOverviewInAgent"
 	BusinessRPC_FindTaskDetailInAgent_FullMethodName                = "/brpc.BusinessRPC/FindTaskDetailInAgent"
 	BusinessRPC_UpdateTrack_FullMethodName                          = "/brpc.BusinessRPC/UpdateTrack"
+	BusinessRPC_RegisterScreenshotNotify_FullMethodName             = "/brpc.BusinessRPC/RegisterScreenshotNotify"
 	BusinessRPC_FindContentNoList_FullMethodName                    = "/brpc.BusinessRPC/FindContentNoList"
 	BusinessRPC_UpdateNotifyMode_FullMethodName                     = "/brpc.BusinessRPC/UpdateNotifyMode"
 	BusinessRPC_UpdateCustomerRemark_FullMethodName                 = "/brpc.BusinessRPC/UpdateCustomerRemark"
@@ -95,6 +96,12 @@ type BusinessRPCClient interface {
 	FindTaskDetailInAgent(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Track
 	UpdateTrack(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// Registers the screenshot delivery debt for one order (serialNumber) before
+	// anyone asks gs-screenshot-service to render it. RequestAO.Map carries
+	// serialNumber plus contentList[{contentNo, source, stateSignature}].
+	// Idempotent on (serialNumber, contentNo, stateSignature); returns the
+	// notify rows keyed by that triple so callers can submit renders safely.
+	RegisterScreenshotNotify(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Content
 	FindContentNoList(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Customer and Account Settings
@@ -258,6 +265,16 @@ func (c *businessRPCClient) UpdateTrack(ctx context.Context, in *RequestAO, opts
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
 	err := c.cc.Invoke(ctx, BusinessRPC_UpdateTrack_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRPCClient) RegisterScreenshotNotify(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, BusinessRPC_RegisterScreenshotNotify_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -516,6 +533,12 @@ type BusinessRPCServer interface {
 	FindTaskDetailInAgent(context.Context, *RequestAO) (*ResponseVO, error)
 	// Track
 	UpdateTrack(context.Context, *RequestAO) (*ResponseVO, error)
+	// Registers the screenshot delivery debt for one order (serialNumber) before
+	// anyone asks gs-screenshot-service to render it. RequestAO.Map carries
+	// serialNumber plus contentList[{contentNo, source, stateSignature}].
+	// Idempotent on (serialNumber, contentNo, stateSignature); returns the
+	// notify rows keyed by that triple so callers can submit renders safely.
+	RegisterScreenshotNotify(context.Context, *RequestAO) (*ResponseVO, error)
 	// Content
 	FindContentNoList(context.Context, *RequestAO) (*ResponseVO, error)
 	// Customer and Account Settings
@@ -593,6 +616,9 @@ func (UnimplementedBusinessRPCServer) FindTaskDetailInAgent(context.Context, *Re
 }
 func (UnimplementedBusinessRPCServer) UpdateTrack(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateTrack not implemented")
+}
+func (UnimplementedBusinessRPCServer) RegisterScreenshotNotify(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method RegisterScreenshotNotify not implemented")
 }
 func (UnimplementedBusinessRPCServer) FindContentNoList(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method FindContentNoList not implemented")
@@ -914,6 +940,24 @@ func _BusinessRPC_UpdateTrack_Handler(srv interface{}, ctx context.Context, dec 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BusinessRPCServer).UpdateTrack(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BusinessRPC_RegisterScreenshotNotify_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BusinessRPCServer).RegisterScreenshotNotify(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BusinessRPC_RegisterScreenshotNotify_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BusinessRPCServer).RegisterScreenshotNotify(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1390,6 +1434,10 @@ var BusinessRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateTrack",
 			Handler:    _BusinessRPC_UpdateTrack_Handler,
+		},
+		{
+			MethodName: "RegisterScreenshotNotify",
+			Handler:    _BusinessRPC_RegisterScreenshotNotify_Handler,
 		},
 		{
 			MethodName: "FindContentNoList",

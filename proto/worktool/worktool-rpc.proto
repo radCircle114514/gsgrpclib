@@ -24,6 +24,7 @@ service WorkToolRPC {
   rpc FlushAllRobotCustomers(RequestAO) returns (ResponseVO);
   rpc FlushAllRobotGroups(RequestAO) returns (ResponseVO);
   rpc SendTextMessage(RequestAO) returns (ResponseVO);
+  rpc SendImageMessage(RequestAO) returns (ResponseVO);
   rpc AddCustomer(RequestAO) returns (ResponseVO);
   rpc UpdateCustomerRemark(RequestAO) returns (ResponseVO);
   rpc QueryCommandResults(RequestAO) returns (ResponseVO);

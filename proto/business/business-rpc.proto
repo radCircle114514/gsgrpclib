@@ -44,6 +44,12 @@ service BusinessRPC {
 
   // Track
   rpc UpdateTrack(RequestAO) returns (ResponseVO) {}
+  // Registers the screenshot delivery debt for one order (serialNumber) before
+  // anyone asks gs-screenshot-service to render it. RequestAO.Map carries
+  // serialNumber plus contentList[{contentNo, source, stateSignature}].
+  // Idempotent on (serialNumber, contentNo, stateSignature); returns the
+  // notify rows keyed by that triple so callers can submit renders safely.
+  rpc RegisterScreenshotNotify(RequestAO) returns (ResponseVO) {}
 
   // Content
   rpc FindContentNoList(RequestAO) returns (ResponseVO) {}

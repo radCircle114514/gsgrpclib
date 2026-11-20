@@ -108,6 +108,8 @@ const (
 	WecomRPC_QueryDataInTimeScope_FullMethodName            = "/wrpc.WecomRPC/QueryDataInTimeScope"
 	WecomRPC_GetApprovalDetail_FullMethodName               = "/wrpc.WecomRPC/GetApprovalDetail"
 	WecomRPC_GetApprovalList_FullMethodName                 = "/wrpc.WecomRPC/GetApprovalList"
+	WecomRPC_GetApprovalTemplate_FullMethodName             = "/wrpc.WecomRPC/GetApprovalTemplate"
+	WecomRPC_CreateApproval_FullMethodName                  = "/wrpc.WecomRPC/CreateApproval"
 	WecomRPC_GetCheckInData_FullMethodName                  = "/wrpc.WecomRPC/GetCheckInData"
 	WecomRPC_GetReportList_FullMethodName                   = "/wrpc.WecomRPC/GetReportList"
 	WecomRPC_GetReportDetail_FullMethodName                 = "/wrpc.WecomRPC/GetReportDetail"
@@ -224,6 +226,16 @@ type WecomRPCClient interface {
 	// Approval
 	GetApprovalDetail(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	GetApprovalList(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// GetApprovalTemplate 获取审批模板详情（控件 id/类型/必填），ao.data = template_id 字符串。
+	GetApprovalTemplate(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// CreateApproval 提交审批申请（oa/applyevent）。
+	// ao.map = {templateId, creatorUserid, departmentId, approvers[], approverSources[],
+	//
+	//	nodes[]{type, approveRel, userids[], sources[]}, useTemplateFlow, form{...}}
+	//
+	// approverSources / node.sources 取 applicant_leader | helper_leader（按 user 表 leader_id 动态解析审批人）。
+	// 返回 map = {spNo, templateId}。
+	CreateApproval(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// CheckIN
 	GetCheckInData(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Journal
@@ -991,6 +1003,26 @@ func (c *wecomRPCClient) GetApprovalList(ctx context.Context, in *RequestAO, opt
 	return out, nil
 }
 
+func (c *wecomRPCClient) GetApprovalTemplate(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, WecomRPC_GetApprovalTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *wecomRPCClient) CreateApproval(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, WecomRPC_CreateApproval_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *wecomRPCClient) GetCheckInData(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
@@ -1303,6 +1335,16 @@ type WecomRPCServer interface {
 	// Approval
 	GetApprovalDetail(context.Context, *RequestAO) (*ResponseVO, error)
 	GetApprovalList(context.Context, *RequestAO) (*ResponseVO, error)
+	// GetApprovalTemplate 获取审批模板详情（控件 id/类型/必填），ao.data = template_id 字符串。
+	GetApprovalTemplate(context.Context, *RequestAO) (*ResponseVO, error)
+	// CreateApproval 提交审批申请（oa/applyevent）。
+	// ao.map = {templateId, creatorUserid, departmentId, approvers[], approverSources[],
+	//
+	//	nodes[]{type, approveRel, userids[], sources[]}, useTemplateFlow, form{...}}
+	//
+	// approverSources / node.sources 取 applicant_leader | helper_leader（按 user 表 leader_id 动态解析审批人）。
+	// 返回 map = {spNo, templateId}。
+	CreateApproval(context.Context, *RequestAO) (*ResponseVO, error)
 	// CheckIN
 	GetCheckInData(context.Context, *RequestAO) (*ResponseVO, error)
 	// Journal
@@ -1558,6 +1600,12 @@ func (UnimplementedWecomRPCServer) GetApprovalDetail(context.Context, *RequestAO
 }
 func (UnimplementedWecomRPCServer) GetApprovalList(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetApprovalList not implemented")
+}
+func (UnimplementedWecomRPCServer) GetApprovalTemplate(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetApprovalTemplate not implemented")
+}
+func (UnimplementedWecomRPCServer) CreateApproval(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateApproval not implemented")
 }
 func (UnimplementedWecomRPCServer) GetCheckInData(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetCheckInData not implemented")
@@ -2960,6 +3008,42 @@ func _WecomRPC_GetApprovalList_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WecomRPC_GetApprovalTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WecomRPCServer).GetApprovalTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WecomRPC_GetApprovalTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WecomRPCServer).GetApprovalTemplate(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WecomRPC_CreateApproval_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WecomRPCServer).CreateApproval(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WecomRPC_CreateApproval_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WecomRPCServer).CreateApproval(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _WecomRPC_GetCheckInData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
@@ -3654,6 +3738,14 @@ var WecomRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetApprovalList",
 			Handler:    _WecomRPC_GetApprovalList_Handler,
+		},
+		{
+			MethodName: "GetApprovalTemplate",
+			Handler:    _WecomRPC_GetApprovalTemplate_Handler,
+		},
+		{
+			MethodName: "CreateApproval",
+			Handler:    _WecomRPC_CreateApproval_Handler,
 		},
 		{
 			MethodName: "GetCheckInData",

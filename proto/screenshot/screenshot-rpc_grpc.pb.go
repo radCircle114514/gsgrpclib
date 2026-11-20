@@ -37,7 +37,9 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	ScreenshotRPC_CaptureScreenshot_FullMethodName       = "/srpc.ScreenshotRPC/CaptureScreenshot"
 	ScreenshotRPC_BatchCaptureScreenshots_FullMethodName = "/srpc.ScreenshotRPC/BatchCaptureScreenshots"
+	ScreenshotRPC_SubmitCapture_FullMethodName           = "/srpc.ScreenshotRPC/SubmitCapture"
 	ScreenshotRPC_RefreshScreenshotStatus_FullMethodName = "/srpc.ScreenshotRPC/RefreshScreenshotStatus"
+	ScreenshotRPC_MarkScreenshotSent_FullMethodName      = "/srpc.ScreenshotRPC/MarkScreenshotSent"
 	ScreenshotRPC_ListScreenshotRecords_FullMethodName   = "/srpc.ScreenshotRPC/ListScreenshotRecords"
 )
 
@@ -52,8 +54,17 @@ type ScreenshotRPCClient interface {
 	CaptureScreenshot(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Render several identifiers sequentially under the single-browser semaphore.
 	BatchCaptureScreenshots(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// Enqueue a render job and return in milliseconds: upserts one PENDING
+	// screenshot_record row, no browser runs in this call path. Workers drain the
+	// table afterwards. RequestAO.Map carries serialNumber, contentNo, source,
+	// stateSignature; ResponseVO.Data carries recordId, status, superseded.
+	SubmitCapture(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// WorkTool write-back: flip delivery status by message_id (idempotent).
 	RefreshScreenshotStatus(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// Attach the WorkTool message_id covering a batch of record ids and move them
+	// to sent. One message_id can span a whole shipment, so delivery state is
+	// written by record id rather than by file name.
+	MarkScreenshotSent(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Read recent screenshot_record rows (filters carried as JSON in map).
 	ListScreenshotRecords(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 }
@@ -86,10 +97,30 @@ func (c *screenshotRPCClient) BatchCaptureScreenshots(ctx context.Context, in *R
 	return out, nil
 }
 
+func (c *screenshotRPCClient) SubmitCapture(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, ScreenshotRPC_SubmitCapture_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *screenshotRPCClient) RefreshScreenshotStatus(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
 	err := c.cc.Invoke(ctx, ScreenshotRPC_RefreshScreenshotStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *screenshotRPCClient) MarkScreenshotSent(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, ScreenshotRPC_MarkScreenshotSent_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -117,8 +148,17 @@ type ScreenshotRPCServer interface {
 	CaptureScreenshot(context.Context, *RequestAO) (*ResponseVO, error)
 	// Render several identifiers sequentially under the single-browser semaphore.
 	BatchCaptureScreenshots(context.Context, *RequestAO) (*ResponseVO, error)
+	// Enqueue a render job and return in milliseconds: upserts one PENDING
+	// screenshot_record row, no browser runs in this call path. Workers drain the
+	// table afterwards. RequestAO.Map carries serialNumber, contentNo, source,
+	// stateSignature; ResponseVO.Data carries recordId, status, superseded.
+	SubmitCapture(context.Context, *RequestAO) (*ResponseVO, error)
 	// WorkTool write-back: flip delivery status by message_id (idempotent).
 	RefreshScreenshotStatus(context.Context, *RequestAO) (*ResponseVO, error)
+	// Attach the WorkTool message_id covering a batch of record ids and move them
+	// to sent. One message_id can span a whole shipment, so delivery state is
+	// written by record id rather than by file name.
+	MarkScreenshotSent(context.Context, *RequestAO) (*ResponseVO, error)
 	// Read recent screenshot_record rows (filters carried as JSON in map).
 	ListScreenshotRecords(context.Context, *RequestAO) (*ResponseVO, error)
 	mustEmbedUnimplementedScreenshotRPCServer()
@@ -137,8 +177,14 @@ func (UnimplementedScreenshotRPCServer) CaptureScreenshot(context.Context, *Requ
 func (UnimplementedScreenshotRPCServer) BatchCaptureScreenshots(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchCaptureScreenshots not implemented")
 }
+func (UnimplementedScreenshotRPCServer) SubmitCapture(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitCapture not implemented")
+}
 func (UnimplementedScreenshotRPCServer) RefreshScreenshotStatus(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method RefreshScreenshotStatus not implemented")
+}
+func (UnimplementedScreenshotRPCServer) MarkScreenshotSent(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method MarkScreenshotSent not implemented")
 }
 func (UnimplementedScreenshotRPCServer) ListScreenshotRecords(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListScreenshotRecords not implemented")
@@ -200,6 +246,24 @@ func _ScreenshotRPC_BatchCaptureScreenshots_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ScreenshotRPC_SubmitCapture_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScreenshotRPCServer).SubmitCapture(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScreenshotRPC_SubmitCapture_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScreenshotRPCServer).SubmitCapture(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ScreenshotRPC_RefreshScreenshotStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
@@ -214,6 +278,24 @@ func _ScreenshotRPC_RefreshScreenshotStatus_Handler(srv interface{}, ctx context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ScreenshotRPCServer).RefreshScreenshotStatus(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ScreenshotRPC_MarkScreenshotSent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScreenshotRPCServer).MarkScreenshotSent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScreenshotRPC_MarkScreenshotSent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScreenshotRPCServer).MarkScreenshotSent(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -252,8 +334,16 @@ var ScreenshotRPC_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _ScreenshotRPC_BatchCaptureScreenshots_Handler,
 		},
 		{
+			MethodName: "SubmitCapture",
+			Handler:    _ScreenshotRPC_SubmitCapture_Handler,
+		},
+		{
 			MethodName: "RefreshScreenshotStatus",
 			Handler:    _ScreenshotRPC_RefreshScreenshotStatus_Handler,
+		},
+		{
+			MethodName: "MarkScreenshotSent",
+			Handler:    _ScreenshotRPC_MarkScreenshotSent_Handler,
 		},
 		{
 			MethodName: "ListScreenshotRecords",

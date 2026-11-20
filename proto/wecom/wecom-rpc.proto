@@ -124,6 +124,14 @@ service WecomRPC {
   // Approval
   rpc GetApprovalDetail(RequestAO) returns (ResponseVO) {}
   rpc GetApprovalList(RequestAO) returns (ResponseVO) {}
+  // GetApprovalTemplate 获取审批模板详情（控件 id/类型/必填），ao.data = template_id 字符串。
+  rpc GetApprovalTemplate(RequestAO) returns (ResponseVO) {}
+  // CreateApproval 提交审批申请（oa/applyevent）。
+  // ao.map = {templateId, creatorUserid, departmentId, approvers[], approverSources[],
+  //           nodes[]{type, approveRel, userids[], sources[]}, useTemplateFlow, form{...}}
+  // approverSources / node.sources 取 applicant_leader | helper_leader（按 user 表 leader_id 动态解析审批人）。
+  // 返回 map = {spNo, templateId}。
+  rpc CreateApproval(RequestAO) returns (ResponseVO) {}
 
   // CheckIN
   rpc GetCheckInData(RequestAO) returns (ResponseVO) {}

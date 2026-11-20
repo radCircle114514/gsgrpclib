@@ -207,11 +207,13 @@ const file_proto_screenshot_screenshot_rpc_proto_rawDesc = "" +
 	"\x04data\x18\x03 \x01(\v2\x14.google.protobuf.AnyR\x04data\x120\n" +
 	"\bdataList\x18\x04 \x03(\v2\x14.google.protobuf.AnyR\bdataList\x12&\n" +
 	"\x03map\x18\x05 \x01(\v2\x14.google.protobuf.AnyR\x03map\x12.\n" +
-	"\amapList\x18\x06 \x03(\v2\x14.google.protobuf.AnyR\amapList2\x87\x02\n" +
+	"\amapList\x18\x06 \x03(\v2\x14.google.protobuf.AnyR\amapList2\xf8\x02\n" +
 	"\rScreenshotRPC\x128\n" +
 	"\x11CaptureScreenshot\x12\x0f.srpc.RequestAO\x1a\x10.srpc.ResponseVO\"\x00\x12>\n" +
-	"\x17BatchCaptureScreenshots\x12\x0f.srpc.RequestAO\x1a\x10.srpc.ResponseVO\"\x00\x12>\n" +
-	"\x17RefreshScreenshotStatus\x12\x0f.srpc.RequestAO\x1a\x10.srpc.ResponseVO\"\x00\x12<\n" +
+	"\x17BatchCaptureScreenshots\x12\x0f.srpc.RequestAO\x1a\x10.srpc.ResponseVO\"\x00\x124\n" +
+	"\rSubmitCapture\x12\x0f.srpc.RequestAO\x1a\x10.srpc.ResponseVO\"\x00\x12>\n" +
+	"\x17RefreshScreenshotStatus\x12\x0f.srpc.RequestAO\x1a\x10.srpc.ResponseVO\"\x00\x129\n" +
+	"\x12MarkScreenshotSent\x12\x0f.srpc.RequestAO\x1a\x10.srpc.ResponseVO\"\x00\x12<\n" +
 	"\x15ListScreenshotRecords\x12\x0f.srpc.RequestAO\x1a\x10.srpc.ResponseVO\"\x00B#Z!github.com/iznilul/screenshot_rpcb\x06proto3"
 
 var (
@@ -243,14 +245,18 @@ var file_proto_screenshot_screenshot_rpc_proto_depIdxs = []int32{
 	2,  // 7: srpc.ResponseVO.mapList:type_name -> google.protobuf.Any
 	0,  // 8: srpc.ScreenshotRPC.CaptureScreenshot:input_type -> srpc.RequestAO
 	0,  // 9: srpc.ScreenshotRPC.BatchCaptureScreenshots:input_type -> srpc.RequestAO
-	0,  // 10: srpc.ScreenshotRPC.RefreshScreenshotStatus:input_type -> srpc.RequestAO
-	0,  // 11: srpc.ScreenshotRPC.ListScreenshotRecords:input_type -> srpc.RequestAO
-	1,  // 12: srpc.ScreenshotRPC.CaptureScreenshot:output_type -> srpc.ResponseVO
-	1,  // 13: srpc.ScreenshotRPC.BatchCaptureScreenshots:output_type -> srpc.ResponseVO
-	1,  // 14: srpc.ScreenshotRPC.RefreshScreenshotStatus:output_type -> srpc.ResponseVO
-	1,  // 15: srpc.ScreenshotRPC.ListScreenshotRecords:output_type -> srpc.ResponseVO
-	12, // [12:16] is the sub-list for method output_type
-	8,  // [8:12] is the sub-list for method input_type
+	0,  // 10: srpc.ScreenshotRPC.SubmitCapture:input_type -> srpc.RequestAO
+	0,  // 11: srpc.ScreenshotRPC.RefreshScreenshotStatus:input_type -> srpc.RequestAO
+	0,  // 12: srpc.ScreenshotRPC.MarkScreenshotSent:input_type -> srpc.RequestAO
+	0,  // 13: srpc.ScreenshotRPC.ListScreenshotRecords:input_type -> srpc.RequestAO
+	1,  // 14: srpc.ScreenshotRPC.CaptureScreenshot:output_type -> srpc.ResponseVO
+	1,  // 15: srpc.ScreenshotRPC.BatchCaptureScreenshots:output_type -> srpc.ResponseVO
+	1,  // 16: srpc.ScreenshotRPC.SubmitCapture:output_type -> srpc.ResponseVO
+	1,  // 17: srpc.ScreenshotRPC.RefreshScreenshotStatus:output_type -> srpc.ResponseVO
+	1,  // 18: srpc.ScreenshotRPC.MarkScreenshotSent:output_type -> srpc.ResponseVO
+	1,  // 19: srpc.ScreenshotRPC.ListScreenshotRecords:output_type -> srpc.ResponseVO
+	14, // [14:20] is the sub-list for method output_type
+	8,  // [8:14] is the sub-list for method input_type
 	8,  // [8:8] is the sub-list for extension type_name
 	8,  // [8:8] is the sub-list for extension extendee
 	0,  // [0:8] is the sub-list for field type_name

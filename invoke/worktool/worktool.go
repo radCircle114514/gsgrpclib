@@ -2,6 +2,7 @@ package worktool
 
 import (
 	"context"
+	"errors"
 
 	"github.com/iznilul/gsgrpclib/client"
 	worktool_rpc "github.com/iznilul/gsgrpclib/proto/worktool"
@@ -123,4 +124,51 @@ func buildMapAO(data map[string]interface{}) (*worktool_rpc.RequestAO, error) {
 		return nil, err
 	}
 	return &worktool_rpc.RequestAO{Map: anyMap}, nil
+}
+
+// SendImageItem is one image inside a WorkTool type=218 command. FileURL must be
+// publicly downloadable by the WeChat client, so use the permanent OSS URL rather
+// than a short-lived signed one. WebP is not supported by WorkTool.
+type SendImageItem struct {
+	ObjectName string `json:"objectName,omitempty"`
+	FileURL    string `json:"fileUrl"`
+	ExtraText  string `json:"extraText,omitempty"`
+}
+
+// SendImageMessageAO is the SendImageMessage payload. ImageList is sent as a
+// single WorkTool command, so one shipment's several containers reach the group
+// as one command (one quota unit) and share one messageID.
+type SendImageMessageAO struct {
+	RobotKey  string          `json:"robotKey,omitempty"`
+	RobotID   string          `json:"robotID,omitempty"`
+	UserID    string          `json:"userID,omitempty"`
+	TitleList []string        `json:"titleList"`
+	ImageList []SendImageItem `json:"imageList"`
+}
+
+// InvokeRpcSendImageMessage pushes one or more images to a customer group and
+// returns the response payload, whose messageID covers the whole batch.
+func InvokeRpcSendImageMessage(ao SendImageMessageAO, ctx context.Context) (map[string]interface{}, error) {
+	if len(ao.ImageList) == 0 {
+		return nil, errors.New("worktool send image message requires at least one image")
+	}
+	payload := map[string]interface{}{
+		"robotKey":  ao.RobotKey,
+		"robotID":   ao.RobotID,
+		"userID":    ao.UserID,
+		"titleList": ao.TitleList,
+		"imageList": ao.ImageList,
+	}
+	toAny, err := utils.ParseMapToAny(payload)
+	if err != nil {
+		return nil, err
+	}
+	vo, err := client.InvokeWorkToolRPCMethod(ctx, "SendImageMessage", &worktool_rpc.RequestAO{Map: toAny})
+	if err != nil {
+		return nil, err
+	}
+	if vo.Data == nil || len(vo.Data.Value) == 0 {
+		return map[string]interface{}{}, nil
+	}
+	return utils.ParseAnyToMap(vo.Data), nil
 }

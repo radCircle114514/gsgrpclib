@@ -1299,7 +1299,7 @@ const file_proto_wecom_wecom_rpc_proto_rawDesc = "" +
 	"\x15GetApprovalTemplateAO\x12\x1e\n" +
 	"\n" +
 	"templateID\x18\x01 \x01(\tR\n" +
-	"templateID2\xa7,\n" +
+	"templateID2\x9a-\n" +
 	"\bWecomRPC\x122\n" +
 	"\vGetUserList\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x125\n" +
 	"\x0eGetAllUserList\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x122\n" +
@@ -1375,7 +1375,9 @@ const file_proto_wecom_wecom_rpc_proto_rawDesc = "" +
 	"\x12SyncInternshipPlan\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x12;\n" +
 	"\x14QueryDataInTimeScope\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x128\n" +
 	"\x11GetApprovalDetail\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x126\n" +
-	"\x0fGetApprovalList\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x125\n" +
+	"\x0fGetApprovalList\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x12:\n" +
+	"\x13GetApprovalTemplate\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x125\n" +
+	"\x0eCreateApproval\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x125\n" +
 	"\x0eGetCheckInData\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x124\n" +
 	"\rGetReportList\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x126\n" +
 	"\x0fGetReportDetail\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x128\n" +
@@ -1516,125 +1518,129 @@ var file_proto_wecom_wecom_rpc_proto_depIdxs = []int32{
 	13,  // 79: wrpc.WecomRPC.QueryDataInTimeScope:input_type -> wrpc.RequestAO
 	13,  // 80: wrpc.WecomRPC.GetApprovalDetail:input_type -> wrpc.RequestAO
 	13,  // 81: wrpc.WecomRPC.GetApprovalList:input_type -> wrpc.RequestAO
-	13,  // 82: wrpc.WecomRPC.GetCheckInData:input_type -> wrpc.RequestAO
-	13,  // 83: wrpc.WecomRPC.GetReportList:input_type -> wrpc.RequestAO
-	13,  // 84: wrpc.WecomRPC.GetReportDetail:input_type -> wrpc.RequestAO
-	13,  // 85: wrpc.WecomRPC.GetReportStatList:input_type -> wrpc.RequestAO
-	13,  // 86: wrpc.WecomRPC.GetJournalData:input_type -> wrpc.RequestAO
-	13,  // 87: wrpc.WecomRPC.GetHRFields:input_type -> wrpc.RequestAO
-	13,  // 88: wrpc.WecomRPC.GetHRStaffInfo:input_type -> wrpc.RequestAO
-	13,  // 89: wrpc.WecomRPC.UpdateHRStaffInfo:input_type -> wrpc.RequestAO
-	13,  // 90: wrpc.WecomRPC.CreateWeDriveSpace:input_type -> wrpc.RequestAO
-	13,  // 91: wrpc.WecomRPC.AddWeDriveSpaceACL:input_type -> wrpc.RequestAO
-	13,  // 92: wrpc.WecomRPC.ListWeDriveFiles:input_type -> wrpc.RequestAO
-	13,  // 93: wrpc.WecomRPC.RenameWeDriveFile:input_type -> wrpc.RequestAO
-	13,  // 94: wrpc.WecomRPC.DeleteWeDriveFiles:input_type -> wrpc.RequestAO
-	13,  // 95: wrpc.WecomRPC.UploadWeDriveFile:input_type -> wrpc.RequestAO
-	13,  // 96: wrpc.WecomRPC.InitWeDriveFileUpload:input_type -> wrpc.RequestAO
-	13,  // 97: wrpc.WecomRPC.UploadWeDriveFilePart:input_type -> wrpc.RequestAO
-	13,  // 98: wrpc.WecomRPC.FinishWeDriveFileUpload:input_type -> wrpc.RequestAO
-	13,  // 99: wrpc.WecomRPC.RegisterWeDriveSpace:input_type -> wrpc.RequestAO
-	13,  // 100: wrpc.WecomRPC.DismissWeDriveSpace:input_type -> wrpc.RequestAO
-	13,  // 101: wrpc.WecomRPC.GetDefaultWeDriveSpace:input_type -> wrpc.RequestAO
-	13,  // 102: wrpc.WecomRPC.ClearWeDriveSpaceFiles:input_type -> wrpc.RequestAO
-	13,  // 103: wrpc.WecomRPC.UploadWeDriveQRImage:input_type -> wrpc.RequestAO
-	14,  // 104: wrpc.WecomRPC.GetUserList:output_type -> wrpc.ResponseVO
-	14,  // 105: wrpc.WecomRPC.GetAllUserList:output_type -> wrpc.ResponseVO
-	14,  // 106: wrpc.WecomRPC.GetUserInfo:output_type -> wrpc.ResponseVO
-	14,  // 107: wrpc.WecomRPC.SaveUserDetail:output_type -> wrpc.ResponseVO
-	14,  // 108: wrpc.WecomRPC.GetUserDetailByUserID:output_type -> wrpc.ResponseVO
-	14,  // 109: wrpc.WecomRPC.GetUserDetailList:output_type -> wrpc.ResponseVO
-	14,  // 110: wrpc.WecomRPC.GetUserQrCodeList:output_type -> wrpc.ResponseVO
-	14,  // 111: wrpc.WecomRPC.ListUserByCond:output_type -> wrpc.ResponseVO
-	14,  // 112: wrpc.WecomRPC.UpdateUser:output_type -> wrpc.ResponseVO
-	14,  // 113: wrpc.WecomRPC.GetDepartmentTree:output_type -> wrpc.ResponseVO
-	14,  // 114: wrpc.WecomRPC.GetUserIdentity:output_type -> wrpc.ResponseVO
-	14,  // 115: wrpc.WecomRPC.GetRoleList:output_type -> wrpc.ResponseVO
-	14,  // 116: wrpc.WecomRPC.GetRoleByUserID:output_type -> wrpc.ResponseVO
-	14,  // 117: wrpc.WecomRPC.GetUserByRoleName:output_type -> wrpc.ResponseVO
-	14,  // 118: wrpc.WecomRPC.FindCustomerList:output_type -> wrpc.ResponseVO
-	14,  // 119: wrpc.WecomRPC.FindCustomerCouldBeSelectedList:output_type -> wrpc.ResponseVO
-	14,  // 120: wrpc.WecomRPC.AddCustomer:output_type -> wrpc.ResponseVO
-	14,  // 121: wrpc.WecomRPC.UpdateCustomerRemark:output_type -> wrpc.ResponseVO
-	14,  // 122: wrpc.WecomRPC.GetCustomerInRobotChat:output_type -> wrpc.ResponseVO
-	14,  // 123: wrpc.WecomRPC.FlushCustomer:output_type -> wrpc.ResponseVO
-	14,  // 124: wrpc.WecomRPC.GetNeedNotifyCustomerList:output_type -> wrpc.ResponseVO
-	14,  // 125: wrpc.WecomRPC.FindClaimedCustomer:output_type -> wrpc.ResponseVO
-	14,  // 126: wrpc.WecomRPC.FindCustomerGroupList:output_type -> wrpc.ResponseVO
-	14,  // 127: wrpc.WecomRPC.GetCustomerGroup:output_type -> wrpc.ResponseVO
-	14,  // 128: wrpc.WecomRPC.GetCustomerGroupList:output_type -> wrpc.ResponseVO
-	14,  // 129: wrpc.WecomRPC.GetCustomerGroupChat:output_type -> wrpc.ResponseVO
-	14,  // 130: wrpc.WecomRPC.GetCustomerGroupChatByChatID:output_type -> wrpc.ResponseVO
-	14,  // 131: wrpc.WecomRPC.QueryCustomerGroupByCond:output_type -> wrpc.ResponseVO
-	14,  // 132: wrpc.WecomRPC.FindNotifyGroups:output_type -> wrpc.ResponseVO
-	14,  // 133: wrpc.WecomRPC.SyncCustomerGroup:output_type -> wrpc.ResponseVO
-	14,  // 134: wrpc.WecomRPC.FlushCustomerGroup:output_type -> wrpc.ResponseVO
-	14,  // 135: wrpc.WecomRPC.FindAccountUserList:output_type -> wrpc.ResponseVO
-	14,  // 136: wrpc.WecomRPC.GetAccountUserList:output_type -> wrpc.ResponseVO
-	14,  // 137: wrpc.WecomRPC.GetAccountUserListByOpenIDList:output_type -> wrpc.ResponseVO
-	14,  // 138: wrpc.WecomRPC.ModifyAccountUserRemark:output_type -> wrpc.ResponseVO
-	14,  // 139: wrpc.WecomRPC.GetAccountTagList:output_type -> wrpc.ResponseVO
-	14,  // 140: wrpc.WecomRPC.SyncAccountUser:output_type -> wrpc.ResponseVO
-	14,  // 141: wrpc.WecomRPC.FlushAccountUser:output_type -> wrpc.ResponseVO
-	14,  // 142: wrpc.WecomRPC.GetOauthCallBackURL:output_type -> wrpc.ResponseVO
-	14,  // 143: wrpc.WecomRPC.SyncContactWayList:output_type -> wrpc.ResponseVO
-	14,  // 144: wrpc.WecomRPC.FlushContactWay:output_type -> wrpc.ResponseVO
-	14,  // 145: wrpc.WecomRPC.SendTextMsg:output_type -> wrpc.ResponseVO
-	14,  // 146: wrpc.WecomRPC.SendWarnMsg:output_type -> wrpc.ResponseVO
-	14,  // 147: wrpc.WecomRPC.SendAccountTrackMsg:output_type -> wrpc.ResponseVO
-	14,  // 148: wrpc.WecomRPC.SendAccountProcMsg:output_type -> wrpc.ResponseVO
-	14,  // 149: wrpc.WecomRPC.FindSupplierList:output_type -> wrpc.ResponseVO
-	14,  // 150: wrpc.WecomRPC.QuerySupplierBySpNoList:output_type -> wrpc.ResponseVO
-	14,  // 151: wrpc.WecomRPC.SyncSupplier:output_type -> wrpc.ResponseVO
-	14,  // 152: wrpc.WecomRPC.UpdateSupplier:output_type -> wrpc.ResponseVO
-	14,  // 153: wrpc.WecomRPC.FindBusinessCustomerList:output_type -> wrpc.ResponseVO
-	14,  // 154: wrpc.WecomRPC.GetBusinessCustomer:output_type -> wrpc.ResponseVO
-	14,  // 155: wrpc.WecomRPC.SyncBusinessCustomer:output_type -> wrpc.ResponseVO
-	14,  // 156: wrpc.WecomRPC.UpdateBusinessCustomer:output_type -> wrpc.ResponseVO
-	14,  // 157: wrpc.WecomRPC.QueryFieldList:output_type -> wrpc.ResponseVO
-	14,  // 158: wrpc.WecomRPC.FindEnumMap:output_type -> wrpc.ResponseVO
-	14,  // 159: wrpc.WecomRPC.QueryNameByType:output_type -> wrpc.ResponseVO
-	14,  // 160: wrpc.WecomRPC.SaveCustomerPointRecord:output_type -> wrpc.ResponseVO
-	14,  // 161: wrpc.WecomRPC.GetCustomerPointRecord:output_type -> wrpc.ResponseVO
-	14,  // 162: wrpc.WecomRPC.ListCustomerPointRecord:output_type -> wrpc.ResponseVO
-	14,  // 163: wrpc.WecomRPC.JudgeTodayIsWorkday:output_type -> wrpc.ResponseVO
-	14,  // 164: wrpc.WecomRPC.QueryIndicatorCount:output_type -> wrpc.ResponseVO
-	14,  // 165: wrpc.WecomRPC.QueryIndicatorDetail:output_type -> wrpc.ResponseVO
-	14,  // 166: wrpc.WecomRPC.QueryIndicatorCountInBatch:output_type -> wrpc.ResponseVO
-	14,  // 167: wrpc.WecomRPC.QueryHalfDayLeaveMap:output_type -> wrpc.ResponseVO
-	14,  // 168: wrpc.WecomRPC.CalculateUserIndicator:output_type -> wrpc.ResponseVO
-	14,  // 169: wrpc.WecomRPC.GenerateReportRecord:output_type -> wrpc.ResponseVO
-	14,  // 170: wrpc.WecomRPC.SyncAcademy:output_type -> wrpc.ResponseVO
-	14,  // 171: wrpc.WecomRPC.SyncTraining:output_type -> wrpc.ResponseVO
-	14,  // 172: wrpc.WecomRPC.SyncCourse:output_type -> wrpc.ResponseVO
-	14,  // 173: wrpc.WecomRPC.SyncInternshipPlan:output_type -> wrpc.ResponseVO
-	14,  // 174: wrpc.WecomRPC.QueryDataInTimeScope:output_type -> wrpc.ResponseVO
-	14,  // 175: wrpc.WecomRPC.GetApprovalDetail:output_type -> wrpc.ResponseVO
-	14,  // 176: wrpc.WecomRPC.GetApprovalList:output_type -> wrpc.ResponseVO
-	14,  // 177: wrpc.WecomRPC.GetCheckInData:output_type -> wrpc.ResponseVO
-	14,  // 178: wrpc.WecomRPC.GetReportList:output_type -> wrpc.ResponseVO
-	14,  // 179: wrpc.WecomRPC.GetReportDetail:output_type -> wrpc.ResponseVO
-	14,  // 180: wrpc.WecomRPC.GetReportStatList:output_type -> wrpc.ResponseVO
-	14,  // 181: wrpc.WecomRPC.GetJournalData:output_type -> wrpc.ResponseVO
-	14,  // 182: wrpc.WecomRPC.GetHRFields:output_type -> wrpc.ResponseVO
-	14,  // 183: wrpc.WecomRPC.GetHRStaffInfo:output_type -> wrpc.ResponseVO
-	14,  // 184: wrpc.WecomRPC.UpdateHRStaffInfo:output_type -> wrpc.ResponseVO
-	14,  // 185: wrpc.WecomRPC.CreateWeDriveSpace:output_type -> wrpc.ResponseVO
-	14,  // 186: wrpc.WecomRPC.AddWeDriveSpaceACL:output_type -> wrpc.ResponseVO
-	14,  // 187: wrpc.WecomRPC.ListWeDriveFiles:output_type -> wrpc.ResponseVO
-	14,  // 188: wrpc.WecomRPC.RenameWeDriveFile:output_type -> wrpc.ResponseVO
-	14,  // 189: wrpc.WecomRPC.DeleteWeDriveFiles:output_type -> wrpc.ResponseVO
-	14,  // 190: wrpc.WecomRPC.UploadWeDriveFile:output_type -> wrpc.ResponseVO
-	14,  // 191: wrpc.WecomRPC.InitWeDriveFileUpload:output_type -> wrpc.ResponseVO
-	14,  // 192: wrpc.WecomRPC.UploadWeDriveFilePart:output_type -> wrpc.ResponseVO
-	14,  // 193: wrpc.WecomRPC.FinishWeDriveFileUpload:output_type -> wrpc.ResponseVO
-	14,  // 194: wrpc.WecomRPC.RegisterWeDriveSpace:output_type -> wrpc.ResponseVO
-	14,  // 195: wrpc.WecomRPC.DismissWeDriveSpace:output_type -> wrpc.ResponseVO
-	14,  // 196: wrpc.WecomRPC.GetDefaultWeDriveSpace:output_type -> wrpc.ResponseVO
-	14,  // 197: wrpc.WecomRPC.ClearWeDriveSpaceFiles:output_type -> wrpc.ResponseVO
-	14,  // 198: wrpc.WecomRPC.UploadWeDriveQRImage:output_type -> wrpc.ResponseVO
-	104, // [104:199] is the sub-list for method output_type
-	9,   // [9:104] is the sub-list for method input_type
+	13,  // 82: wrpc.WecomRPC.GetApprovalTemplate:input_type -> wrpc.RequestAO
+	13,  // 83: wrpc.WecomRPC.CreateApproval:input_type -> wrpc.RequestAO
+	13,  // 84: wrpc.WecomRPC.GetCheckInData:input_type -> wrpc.RequestAO
+	13,  // 85: wrpc.WecomRPC.GetReportList:input_type -> wrpc.RequestAO
+	13,  // 86: wrpc.WecomRPC.GetReportDetail:input_type -> wrpc.RequestAO
+	13,  // 87: wrpc.WecomRPC.GetReportStatList:input_type -> wrpc.RequestAO
+	13,  // 88: wrpc.WecomRPC.GetJournalData:input_type -> wrpc.RequestAO
+	13,  // 89: wrpc.WecomRPC.GetHRFields:input_type -> wrpc.RequestAO
+	13,  // 90: wrpc.WecomRPC.GetHRStaffInfo:input_type -> wrpc.RequestAO
+	13,  // 91: wrpc.WecomRPC.UpdateHRStaffInfo:input_type -> wrpc.RequestAO
+	13,  // 92: wrpc.WecomRPC.CreateWeDriveSpace:input_type -> wrpc.RequestAO
+	13,  // 93: wrpc.WecomRPC.AddWeDriveSpaceACL:input_type -> wrpc.RequestAO
+	13,  // 94: wrpc.WecomRPC.ListWeDriveFiles:input_type -> wrpc.RequestAO
+	13,  // 95: wrpc.WecomRPC.RenameWeDriveFile:input_type -> wrpc.RequestAO
+	13,  // 96: wrpc.WecomRPC.DeleteWeDriveFiles:input_type -> wrpc.RequestAO
+	13,  // 97: wrpc.WecomRPC.UploadWeDriveFile:input_type -> wrpc.RequestAO
+	13,  // 98: wrpc.WecomRPC.InitWeDriveFileUpload:input_type -> wrpc.RequestAO
+	13,  // 99: wrpc.WecomRPC.UploadWeDriveFilePart:input_type -> wrpc.RequestAO
+	13,  // 100: wrpc.WecomRPC.FinishWeDriveFileUpload:input_type -> wrpc.RequestAO
+	13,  // 101: wrpc.WecomRPC.RegisterWeDriveSpace:input_type -> wrpc.RequestAO
+	13,  // 102: wrpc.WecomRPC.DismissWeDriveSpace:input_type -> wrpc.RequestAO
+	13,  // 103: wrpc.WecomRPC.GetDefaultWeDriveSpace:input_type -> wrpc.RequestAO
+	13,  // 104: wrpc.WecomRPC.ClearWeDriveSpaceFiles:input_type -> wrpc.RequestAO
+	13,  // 105: wrpc.WecomRPC.UploadWeDriveQRImage:input_type -> wrpc.RequestAO
+	14,  // 106: wrpc.WecomRPC.GetUserList:output_type -> wrpc.ResponseVO
+	14,  // 107: wrpc.WecomRPC.GetAllUserList:output_type -> wrpc.ResponseVO
+	14,  // 108: wrpc.WecomRPC.GetUserInfo:output_type -> wrpc.ResponseVO
+	14,  // 109: wrpc.WecomRPC.SaveUserDetail:output_type -> wrpc.ResponseVO
+	14,  // 110: wrpc.WecomRPC.GetUserDetailByUserID:output_type -> wrpc.ResponseVO
+	14,  // 111: wrpc.WecomRPC.GetUserDetailList:output_type -> wrpc.ResponseVO
+	14,  // 112: wrpc.WecomRPC.GetUserQrCodeList:output_type -> wrpc.ResponseVO
+	14,  // 113: wrpc.WecomRPC.ListUserByCond:output_type -> wrpc.ResponseVO
+	14,  // 114: wrpc.WecomRPC.UpdateUser:output_type -> wrpc.ResponseVO
+	14,  // 115: wrpc.WecomRPC.GetDepartmentTree:output_type -> wrpc.ResponseVO
+	14,  // 116: wrpc.WecomRPC.GetUserIdentity:output_type -> wrpc.ResponseVO
+	14,  // 117: wrpc.WecomRPC.GetRoleList:output_type -> wrpc.ResponseVO
+	14,  // 118: wrpc.WecomRPC.GetRoleByUserID:output_type -> wrpc.ResponseVO
+	14,  // 119: wrpc.WecomRPC.GetUserByRoleName:output_type -> wrpc.ResponseVO
+	14,  // 120: wrpc.WecomRPC.FindCustomerList:output_type -> wrpc.ResponseVO
+	14,  // 121: wrpc.WecomRPC.FindCustomerCouldBeSelectedList:output_type -> wrpc.ResponseVO
+	14,  // 122: wrpc.WecomRPC.AddCustomer:output_type -> wrpc.ResponseVO
+	14,  // 123: wrpc.WecomRPC.UpdateCustomerRemark:output_type -> wrpc.ResponseVO
+	14,  // 124: wrpc.WecomRPC.GetCustomerInRobotChat:output_type -> wrpc.ResponseVO
+	14,  // 125: wrpc.WecomRPC.FlushCustomer:output_type -> wrpc.ResponseVO
+	14,  // 126: wrpc.WecomRPC.GetNeedNotifyCustomerList:output_type -> wrpc.ResponseVO
+	14,  // 127: wrpc.WecomRPC.FindClaimedCustomer:output_type -> wrpc.ResponseVO
+	14,  // 128: wrpc.WecomRPC.FindCustomerGroupList:output_type -> wrpc.ResponseVO
+	14,  // 129: wrpc.WecomRPC.GetCustomerGroup:output_type -> wrpc.ResponseVO
+	14,  // 130: wrpc.WecomRPC.GetCustomerGroupList:output_type -> wrpc.ResponseVO
+	14,  // 131: wrpc.WecomRPC.GetCustomerGroupChat:output_type -> wrpc.ResponseVO
+	14,  // 132: wrpc.WecomRPC.GetCustomerGroupChatByChatID:output_type -> wrpc.ResponseVO
+	14,  // 133: wrpc.WecomRPC.QueryCustomerGroupByCond:output_type -> wrpc.ResponseVO
+	14,  // 134: wrpc.WecomRPC.FindNotifyGroups:output_type -> wrpc.ResponseVO
+	14,  // 135: wrpc.WecomRPC.SyncCustomerGroup:output_type -> wrpc.ResponseVO
+	14,  // 136: wrpc.WecomRPC.FlushCustomerGroup:output_type -> wrpc.ResponseVO
+	14,  // 137: wrpc.WecomRPC.FindAccountUserList:output_type -> wrpc.ResponseVO
+	14,  // 138: wrpc.WecomRPC.GetAccountUserList:output_type -> wrpc.ResponseVO
+	14,  // 139: wrpc.WecomRPC.GetAccountUserListByOpenIDList:output_type -> wrpc.ResponseVO
+	14,  // 140: wrpc.WecomRPC.ModifyAccountUserRemark:output_type -> wrpc.ResponseVO
+	14,  // 141: wrpc.WecomRPC.GetAccountTagList:output_type -> wrpc.ResponseVO
+	14,  // 142: wrpc.WecomRPC.SyncAccountUser:output_type -> wrpc.ResponseVO
+	14,  // 143: wrpc.WecomRPC.FlushAccountUser:output_type -> wrpc.ResponseVO
+	14,  // 144: wrpc.WecomRPC.GetOauthCallBackURL:output_type -> wrpc.ResponseVO
+	14,  // 145: wrpc.WecomRPC.SyncContactWayList:output_type -> wrpc.ResponseVO
+	14,  // 146: wrpc.WecomRPC.FlushContactWay:output_type -> wrpc.ResponseVO
+	14,  // 147: wrpc.WecomRPC.SendTextMsg:output_type -> wrpc.ResponseVO
+	14,  // 148: wrpc.WecomRPC.SendWarnMsg:output_type -> wrpc.ResponseVO
+	14,  // 149: wrpc.WecomRPC.SendAccountTrackMsg:output_type -> wrpc.ResponseVO
+	14,  // 150: wrpc.WecomRPC.SendAccountProcMsg:output_type -> wrpc.ResponseVO
+	14,  // 151: wrpc.WecomRPC.FindSupplierList:output_type -> wrpc.ResponseVO
+	14,  // 152: wrpc.WecomRPC.QuerySupplierBySpNoList:output_type -> wrpc.ResponseVO
+	14,  // 153: wrpc.WecomRPC.SyncSupplier:output_type -> wrpc.ResponseVO
+	14,  // 154: wrpc.WecomRPC.UpdateSupplier:output_type -> wrpc.ResponseVO
+	14,  // 155: wrpc.WecomRPC.FindBusinessCustomerList:output_type -> wrpc.ResponseVO
+	14,  // 156: wrpc.WecomRPC.GetBusinessCustomer:output_type -> wrpc.ResponseVO
+	14,  // 157: wrpc.WecomRPC.SyncBusinessCustomer:output_type -> wrpc.ResponseVO
+	14,  // 158: wrpc.WecomRPC.UpdateBusinessCustomer:output_type -> wrpc.ResponseVO
+	14,  // 159: wrpc.WecomRPC.QueryFieldList:output_type -> wrpc.ResponseVO
+	14,  // 160: wrpc.WecomRPC.FindEnumMap:output_type -> wrpc.ResponseVO
+	14,  // 161: wrpc.WecomRPC.QueryNameByType:output_type -> wrpc.ResponseVO
+	14,  // 162: wrpc.WecomRPC.SaveCustomerPointRecord:output_type -> wrpc.ResponseVO
+	14,  // 163: wrpc.WecomRPC.GetCustomerPointRecord:output_type -> wrpc.ResponseVO
+	14,  // 164: wrpc.WecomRPC.ListCustomerPointRecord:output_type -> wrpc.ResponseVO
+	14,  // 165: wrpc.WecomRPC.JudgeTodayIsWorkday:output_type -> wrpc.ResponseVO
+	14,  // 166: wrpc.WecomRPC.QueryIndicatorCount:output_type -> wrpc.ResponseVO
+	14,  // 167: wrpc.WecomRPC.QueryIndicatorDetail:output_type -> wrpc.ResponseVO
+	14,  // 168: wrpc.WecomRPC.QueryIndicatorCountInBatch:output_type -> wrpc.ResponseVO
+	14,  // 169: wrpc.WecomRPC.QueryHalfDayLeaveMap:output_type -> wrpc.ResponseVO
+	14,  // 170: wrpc.WecomRPC.CalculateUserIndicator:output_type -> wrpc.ResponseVO
+	14,  // 171: wrpc.WecomRPC.GenerateReportRecord:output_type -> wrpc.ResponseVO
+	14,  // 172: wrpc.WecomRPC.SyncAcademy:output_type -> wrpc.ResponseVO
+	14,  // 173: wrpc.WecomRPC.SyncTraining:output_type -> wrpc.ResponseVO
+	14,  // 174: wrpc.WecomRPC.SyncCourse:output_type -> wrpc.ResponseVO
+	14,  // 175: wrpc.WecomRPC.SyncInternshipPlan:output_type -> wrpc.ResponseVO
+	14,  // 176: wrpc.WecomRPC.QueryDataInTimeScope:output_type -> wrpc.ResponseVO
+	14,  // 177: wrpc.WecomRPC.GetApprovalDetail:output_type -> wrpc.ResponseVO
+	14,  // 178: wrpc.WecomRPC.GetApprovalList:output_type -> wrpc.ResponseVO
+	14,  // 179: wrpc.WecomRPC.GetApprovalTemplate:output_type -> wrpc.ResponseVO
+	14,  // 180: wrpc.WecomRPC.CreateApproval:output_type -> wrpc.ResponseVO
+	14,  // 181: wrpc.WecomRPC.GetCheckInData:output_type -> wrpc.ResponseVO
+	14,  // 182: wrpc.WecomRPC.GetReportList:output_type -> wrpc.ResponseVO
+	14,  // 183: wrpc.WecomRPC.GetReportDetail:output_type -> wrpc.ResponseVO
+	14,  // 184: wrpc.WecomRPC.GetReportStatList:output_type -> wrpc.ResponseVO
+	14,  // 185: wrpc.WecomRPC.GetJournalData:output_type -> wrpc.ResponseVO
+	14,  // 186: wrpc.WecomRPC.GetHRFields:output_type -> wrpc.ResponseVO
+	14,  // 187: wrpc.WecomRPC.GetHRStaffInfo:output_type -> wrpc.ResponseVO
+	14,  // 188: wrpc.WecomRPC.UpdateHRStaffInfo:output_type -> wrpc.ResponseVO
+	14,  // 189: wrpc.WecomRPC.CreateWeDriveSpace:output_type -> wrpc.ResponseVO
+	14,  // 190: wrpc.WecomRPC.AddWeDriveSpaceACL:output_type -> wrpc.ResponseVO
+	14,  // 191: wrpc.WecomRPC.ListWeDriveFiles:output_type -> wrpc.ResponseVO
+	14,  // 192: wrpc.WecomRPC.RenameWeDriveFile:output_type -> wrpc.ResponseVO
+	14,  // 193: wrpc.WecomRPC.DeleteWeDriveFiles:output_type -> wrpc.ResponseVO
+	14,  // 194: wrpc.WecomRPC.UploadWeDriveFile:output_type -> wrpc.ResponseVO
+	14,  // 195: wrpc.WecomRPC.InitWeDriveFileUpload:output_type -> wrpc.ResponseVO
+	14,  // 196: wrpc.WecomRPC.UploadWeDriveFilePart:output_type -> wrpc.ResponseVO
+	14,  // 197: wrpc.WecomRPC.FinishWeDriveFileUpload:output_type -> wrpc.ResponseVO
+	14,  // 198: wrpc.WecomRPC.RegisterWeDriveSpace:output_type -> wrpc.ResponseVO
+	14,  // 199: wrpc.WecomRPC.DismissWeDriveSpace:output_type -> wrpc.ResponseVO
+	14,  // 200: wrpc.WecomRPC.GetDefaultWeDriveSpace:output_type -> wrpc.ResponseVO
+	14,  // 201: wrpc.WecomRPC.ClearWeDriveSpaceFiles:output_type -> wrpc.ResponseVO
+	14,  // 202: wrpc.WecomRPC.UploadWeDriveQRImage:output_type -> wrpc.ResponseVO
+	106, // [106:203] is the sub-list for method output_type
+	9,   // [9:106] is the sub-list for method input_type
 	9,   // [9:9] is the sub-list for extension type_name
 	9,   // [9:9] is the sub-list for extension extendee
 	0,   // [0:9] is the sub-list for field type_name
