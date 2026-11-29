@@ -72,6 +72,8 @@ func InvokeRpcTrackSendWcwSyncRequest(comment map[string]interface{}, userID str
 		"endStation":    endStationStr,
 		"serialNumber":  inst["serialNumber"],
 		"userID":        userID,
+		// 发送运踪请求节点的「是否启用运踪截图」单选；缺省或未勾选时关闭截图。
+		"enableScreenshot": parseBoolField(comment["enable_screenshot"]),
 	}
 	toAny, err := utils.ParseMapToAny(map1)
 	if err != nil {
@@ -86,4 +88,19 @@ func InvokeRpcTrackSendWcwSyncRequest(comment map[string]interface{}, userID str
 		return err
 	}
 	return nil
+}
+
+// parseBoolField 归一化审批表单里 radio 提交的布尔值：兼容 bool、
+// "true"/"1" 字符串以及数字 1；字段缺失返回 false。
+func parseBoolField(value interface{}) bool {
+	switch v := value.(type) {
+	case bool:
+		return v
+	case string:
+		return v == "true" || v == "1"
+	case float64:
+		return v == 1
+	default:
+		return false
+	}
 }

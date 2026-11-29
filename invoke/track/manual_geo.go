@@ -17,8 +17,9 @@ type ManualGeoAO struct {
 	Lat          float64 `json:"lat"`
 	Lng          float64 `json:"lng"`
 	UserID       string  `json:"userId,omitempty"`
-	// ContentNo is the per-point correlation token used by the screenshot
-	// pipeline; when empty the tracking service generates one.
+	// ContentNo is the per-point internal correlation token used by the
+	// screenshot pipeline (carried as stateSignature, never as the screenshot
+	// contentNo); when empty the tracking service generates one.
 	ContentNo string `json:"contentNo,omitempty"`
 }
 

@@ -38,9 +38,9 @@ type ScreenshotStatusAO struct {
 // capture worker renders it later, so the caller never blocks on the browser.
 type SubmitCaptureAO struct {
 	SerialNumber   string // origin order; stored for correlation, never resolved here
-	ContentNo      string // WCW content number or Tujun device SN
-	Source         string // wcw (default) | tujun
-	StateSignature string // fingerprint of the track state, part of the dedup key
+	ContentNo      string // WCW content number, Tujun device SN, or manual report's real box/plate selection (semicolon-joined)
+	Source         string // wcw (default) | tujun | manual
+	StateSignature string // fingerprint of the track state (part of the dedup key); manual carries the internal MG correlation token
 	Format         string // jpeg | png
 	Quality        int
 	Scale          int
@@ -269,9 +269,12 @@ type ManualPointAO struct {
 }
 
 // InvokeRpcSubmitManualCapture enqueues a single-marker render for a
-// user-entered point. contentNo is the manual point's correlation token and
-// manualPoint is carried inline so the daemon never needs to discover it. Like
-// InvokeRpcSubmitCapture this only enqueues and returns in milliseconds.
+// user-entered point. contentNo is the report's real box/plate selection (a
+// semicolon-joined list when several) and stateSignature is the internal MG
+// correlation token used for dedup and tracking-service point lookup; the token
+// is never passed as contentNo. manualPoint is carried inline so the daemon
+// never needs to discover it. Like InvokeRpcSubmitCapture this only enqueues
+// and returns in milliseconds.
 func InvokeRpcSubmitManualCapture(serialNumber, contentNo, stateSignature string, manualPoint ManualPointAO, ctx context.Context) (map[string]interface{}, error) {
 	if contentNo == "" {
 		return nil, errors.New("manual capture requires contentNo")
