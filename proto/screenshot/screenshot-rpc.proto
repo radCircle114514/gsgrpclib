@@ -28,17 +28,11 @@ service ScreenshotRPC {
   rpc CaptureScreenshot (RequestAO) returns (ResponseVO) {}
   // Render several identifiers sequentially under the single-browser semaphore.
   rpc BatchCaptureScreenshots (RequestAO) returns (ResponseVO) {}
-  // Enqueue a render job and return in milliseconds: upserts one PENDING
+  // Enqueue a render job and return in milliseconds: inserts one QUEUED
   // screenshot_record row, no browser runs in this call path. Workers drain the
   // table afterwards. RequestAO.Map carries serialNumber, contentNo, source,
   // stateSignature; ResponseVO.Data carries recordId, status, superseded.
   rpc SubmitCapture (RequestAO) returns (ResponseVO) {}
-  // WorkTool write-back: flip delivery status by message_id (idempotent).
-  rpc RefreshScreenshotStatus (RequestAO) returns (ResponseVO) {}
-  // Attach the WorkTool message_id covering a batch of record ids and move them
-  // to sent. One message_id can span a whole shipment, so delivery state is
-  // written by record id rather than by file name.
-  rpc MarkScreenshotSent (RequestAO) returns (ResponseVO) {}
   // Read recent screenshot_record rows (filters carried as JSON in map).
   rpc ListScreenshotRecords (RequestAO) returns (ResponseVO) {}
 }

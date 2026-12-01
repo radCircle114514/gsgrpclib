@@ -59,6 +59,17 @@ service BusinessRPC {
   rpc UpdateCustomerRemark(RequestAO) returns (ResponseVO) {}
   rpc UpdateMiniAndAccount(RequestAO) returns (ResponseVO) {}
 
+  // Renames a customer group across every business record that references it
+  // inside a single transaction, so a WeCom group rename never leaves half the
+  // records on the old name. Covered tables: business_order,
+  // business_order_history, proc_inst, proc_inst_history (finished records are
+  // unioned into user-facing lists, so history must follow) and
+  // screenshot_notify (linked via proc_inst_id).
+  // RequestAO.Map carries chatID and chatGroupName; ResponseVO.Map returns the
+  // per-table affected row counts (orderRows / orderHistoryRows / procInstRows
+  // / procInstHistoryRows / screenshotRows).
+  rpc UpdateGroupChatName(RequestAO) returns (ResponseVO) {}
+
   // Indicator and Report
   rpc QueryIndicatorCount(RequestAO) returns (ResponseVO) {}
   rpc QueryIndicatorDetail(RequestAO) returns (ResponseVO) {}

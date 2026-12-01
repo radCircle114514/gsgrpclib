@@ -27,6 +27,7 @@ var (
 	InvokeRPCSyncOrderProfit                             = business.InvokeRPCSyncOrderProfit
 	InvokeRpcBusinessFindProcInstByChatID                = business.InvokeRpcBusinessFindProcInstByChatID
 	InvokeRpcBusinessUpdateCustomerRemark                = business.InvokeRpcBusinessUpdateCustomerRemark
+	InvokeRpcBusinessUpdateGroupChatName                 = business.InvokeRpcBusinessUpdateGroupChatName
 	InvokeRpcBusinessUpdateMiniAndAccount                = business.InvokeRpcBusinessUpdateMiniAndAccount
 	InvokeRpcBusinessUpdateNotifyMode                    = business.InvokeRpcBusinessUpdateNotifyMode
 	InvokeRpcFindContentNoList                           = business.InvokeRpcFindContentNoList

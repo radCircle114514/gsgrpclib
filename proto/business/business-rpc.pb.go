@@ -682,7 +682,7 @@ const file_proto_business_business_rpc_proto_rawDesc = "" +
 	"\x0eprocInstVOList\x18\a \x03(\v2\x10.brpc.ProcInstVOR\x0eprocInstVOList\"H\n" +
 	"\bKeyValue\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12*\n" +
-	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value2\xa7\x12\n" +
+	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value2\xe3\x12\n" +
 	"\vBusinessRPC\x124\n" +
 	"\rGenerateOrder\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x124\n" +
 	"\rFindOrderInfo\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x124\n" +
@@ -702,6 +702,7 @@ const file_proto_business_business_rpc_proto_rawDesc = "" +
 	"\x10UpdateNotifyMode\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12;\n" +
 	"\x14UpdateCustomerRemark\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12;\n" +
 	"\x14UpdateMiniAndAccount\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12:\n" +
+	"\x13UpdateGroupChatName\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12:\n" +
 	"\x13QueryIndicatorCount\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12;\n" +
 	"\x14QueryIndicatorDetail\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12A\n" +
 	"\x1aQueryIndicatorCountInBatch\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12=\n" +
@@ -777,64 +778,66 @@ var file_proto_business_business_rpc_proto_depIdxs = []int32{
 	4,  // 28: brpc.BusinessRPC.UpdateNotifyMode:input_type -> brpc.RequestAO
 	4,  // 29: brpc.BusinessRPC.UpdateCustomerRemark:input_type -> brpc.RequestAO
 	4,  // 30: brpc.BusinessRPC.UpdateMiniAndAccount:input_type -> brpc.RequestAO
-	4,  // 31: brpc.BusinessRPC.QueryIndicatorCount:input_type -> brpc.RequestAO
-	4,  // 32: brpc.BusinessRPC.QueryIndicatorDetail:input_type -> brpc.RequestAO
-	4,  // 33: brpc.BusinessRPC.QueryIndicatorCountInBatch:input_type -> brpc.RequestAO
-	4,  // 34: brpc.BusinessRPC.CalculateUserIndicator:input_type -> brpc.RequestAO
-	4,  // 35: brpc.BusinessRPC.GenerateRecordInMonth:input_type -> brpc.RequestAO
-	4,  // 36: brpc.BusinessRPC.FindReportOverviewInAgent:input_type -> brpc.RequestAO
-	4,  // 37: brpc.BusinessRPC.FindOrderBillOverviewInAgent:input_type -> brpc.RequestAO
-	4,  // 38: brpc.BusinessRPC.DetailOrderBillInAgent:input_type -> brpc.RequestAO
-	4,  // 39: brpc.BusinessRPC.SyncOrderProfit:input_type -> brpc.RequestAO
-	4,  // 40: brpc.BusinessRPC.FindChatbotOngoingInsts:input_type -> brpc.RequestAO
-	4,  // 41: brpc.BusinessRPC.FindChatbotHistoryInsts:input_type -> brpc.RequestAO
-	4,  // 42: brpc.BusinessRPC.FindChatbotProcInstIDBySerialNumber:input_type -> brpc.RequestAO
-	4,  // 43: brpc.BusinessRPC.FindChatbotIdentityLinksByProcInstID:input_type -> brpc.RequestAO
-	4,  // 44: brpc.BusinessRPC.FindChatbotIdentityLinkByID:input_type -> brpc.RequestAO
-	4,  // 45: brpc.BusinessRPC.FindChatbotBoxInfos:input_type -> brpc.RequestAO
-	4,  // 46: brpc.BusinessRPC.FindChatbotTraceInfos:input_type -> brpc.RequestAO
-	4,  // 47: brpc.BusinessRPC.FindChatbotInspectionInfos:input_type -> brpc.RequestAO
-	4,  // 48: brpc.BusinessRPC.FindChatbotFormItems:input_type -> brpc.RequestAO
-	4,  // 49: brpc.BusinessRPC.RefreshReportInfoStatus:input_type -> brpc.RequestAO
-	5,  // 50: brpc.BusinessRPC.GenerateOrder:output_type -> brpc.ResponseVO
-	5,  // 51: brpc.BusinessRPC.FindOrderInfo:output_type -> brpc.ResponseVO
-	5,  // 52: brpc.BusinessRPC.ListOrderInfo:output_type -> brpc.ResponseVO
-	5,  // 53: brpc.BusinessRPC.FindOrderListInAgent:output_type -> brpc.ResponseVO
-	5,  // 54: brpc.BusinessRPC.DetailOrderInfoInAgent:output_type -> brpc.ResponseVO
-	5,  // 55: brpc.BusinessRPC.FindProcInstByChatID:output_type -> brpc.ResponseVO
-	5,  // 56: brpc.BusinessRPC.FindOngoingProcessInfoInAgent:output_type -> brpc.ResponseVO
-	5,  // 57: brpc.BusinessRPC.FindFinishedProcessInfoInAgent:output_type -> brpc.ResponseVO
-	5,  // 58: brpc.BusinessRPC.FindProcessOverviewInAgent:output_type -> brpc.ResponseVO
-	5,  // 59: brpc.BusinessRPC.FindProcessDetailInAgent:output_type -> brpc.ResponseVO
-	5,  // 60: brpc.BusinessRPC.FindTaskOverviewInAgent:output_type -> brpc.ResponseVO
-	5,  // 61: brpc.BusinessRPC.FindTaskDetailInAgent:output_type -> brpc.ResponseVO
-	5,  // 62: brpc.BusinessRPC.UpdateTrack:output_type -> brpc.ResponseVO
-	5,  // 63: brpc.BusinessRPC.RegisterScreenshotNotify:output_type -> brpc.ResponseVO
-	5,  // 64: brpc.BusinessRPC.FindContentNoList:output_type -> brpc.ResponseVO
-	5,  // 65: brpc.BusinessRPC.UpdateNotifyMode:output_type -> brpc.ResponseVO
-	5,  // 66: brpc.BusinessRPC.UpdateCustomerRemark:output_type -> brpc.ResponseVO
-	5,  // 67: brpc.BusinessRPC.UpdateMiniAndAccount:output_type -> brpc.ResponseVO
-	5,  // 68: brpc.BusinessRPC.QueryIndicatorCount:output_type -> brpc.ResponseVO
-	5,  // 69: brpc.BusinessRPC.QueryIndicatorDetail:output_type -> brpc.ResponseVO
-	5,  // 70: brpc.BusinessRPC.QueryIndicatorCountInBatch:output_type -> brpc.ResponseVO
-	5,  // 71: brpc.BusinessRPC.CalculateUserIndicator:output_type -> brpc.ResponseVO
-	5,  // 72: brpc.BusinessRPC.GenerateRecordInMonth:output_type -> brpc.ResponseVO
-	5,  // 73: brpc.BusinessRPC.FindReportOverviewInAgent:output_type -> brpc.ResponseVO
-	5,  // 74: brpc.BusinessRPC.FindOrderBillOverviewInAgent:output_type -> brpc.ResponseVO
-	5,  // 75: brpc.BusinessRPC.DetailOrderBillInAgent:output_type -> brpc.ResponseVO
-	5,  // 76: brpc.BusinessRPC.SyncOrderProfit:output_type -> brpc.ResponseVO
-	5,  // 77: brpc.BusinessRPC.FindChatbotOngoingInsts:output_type -> brpc.ResponseVO
-	5,  // 78: brpc.BusinessRPC.FindChatbotHistoryInsts:output_type -> brpc.ResponseVO
-	5,  // 79: brpc.BusinessRPC.FindChatbotProcInstIDBySerialNumber:output_type -> brpc.ResponseVO
-	5,  // 80: brpc.BusinessRPC.FindChatbotIdentityLinksByProcInstID:output_type -> brpc.ResponseVO
-	5,  // 81: brpc.BusinessRPC.FindChatbotIdentityLinkByID:output_type -> brpc.ResponseVO
-	5,  // 82: brpc.BusinessRPC.FindChatbotBoxInfos:output_type -> brpc.ResponseVO
-	5,  // 83: brpc.BusinessRPC.FindChatbotTraceInfos:output_type -> brpc.ResponseVO
-	5,  // 84: brpc.BusinessRPC.FindChatbotInspectionInfos:output_type -> brpc.ResponseVO
-	5,  // 85: brpc.BusinessRPC.FindChatbotFormItems:output_type -> brpc.ResponseVO
-	5,  // 86: brpc.BusinessRPC.RefreshReportInfoStatus:output_type -> brpc.ResponseVO
-	50, // [50:87] is the sub-list for method output_type
-	13, // [13:50] is the sub-list for method input_type
+	4,  // 31: brpc.BusinessRPC.UpdateGroupChatName:input_type -> brpc.RequestAO
+	4,  // 32: brpc.BusinessRPC.QueryIndicatorCount:input_type -> brpc.RequestAO
+	4,  // 33: brpc.BusinessRPC.QueryIndicatorDetail:input_type -> brpc.RequestAO
+	4,  // 34: brpc.BusinessRPC.QueryIndicatorCountInBatch:input_type -> brpc.RequestAO
+	4,  // 35: brpc.BusinessRPC.CalculateUserIndicator:input_type -> brpc.RequestAO
+	4,  // 36: brpc.BusinessRPC.GenerateRecordInMonth:input_type -> brpc.RequestAO
+	4,  // 37: brpc.BusinessRPC.FindReportOverviewInAgent:input_type -> brpc.RequestAO
+	4,  // 38: brpc.BusinessRPC.FindOrderBillOverviewInAgent:input_type -> brpc.RequestAO
+	4,  // 39: brpc.BusinessRPC.DetailOrderBillInAgent:input_type -> brpc.RequestAO
+	4,  // 40: brpc.BusinessRPC.SyncOrderProfit:input_type -> brpc.RequestAO
+	4,  // 41: brpc.BusinessRPC.FindChatbotOngoingInsts:input_type -> brpc.RequestAO
+	4,  // 42: brpc.BusinessRPC.FindChatbotHistoryInsts:input_type -> brpc.RequestAO
+	4,  // 43: brpc.BusinessRPC.FindChatbotProcInstIDBySerialNumber:input_type -> brpc.RequestAO
+	4,  // 44: brpc.BusinessRPC.FindChatbotIdentityLinksByProcInstID:input_type -> brpc.RequestAO
+	4,  // 45: brpc.BusinessRPC.FindChatbotIdentityLinkByID:input_type -> brpc.RequestAO
+	4,  // 46: brpc.BusinessRPC.FindChatbotBoxInfos:input_type -> brpc.RequestAO
+	4,  // 47: brpc.BusinessRPC.FindChatbotTraceInfos:input_type -> brpc.RequestAO
+	4,  // 48: brpc.BusinessRPC.FindChatbotInspectionInfos:input_type -> brpc.RequestAO
+	4,  // 49: brpc.BusinessRPC.FindChatbotFormItems:input_type -> brpc.RequestAO
+	4,  // 50: brpc.BusinessRPC.RefreshReportInfoStatus:input_type -> brpc.RequestAO
+	5,  // 51: brpc.BusinessRPC.GenerateOrder:output_type -> brpc.ResponseVO
+	5,  // 52: brpc.BusinessRPC.FindOrderInfo:output_type -> brpc.ResponseVO
+	5,  // 53: brpc.BusinessRPC.ListOrderInfo:output_type -> brpc.ResponseVO
+	5,  // 54: brpc.BusinessRPC.FindOrderListInAgent:output_type -> brpc.ResponseVO
+	5,  // 55: brpc.BusinessRPC.DetailOrderInfoInAgent:output_type -> brpc.ResponseVO
+	5,  // 56: brpc.BusinessRPC.FindProcInstByChatID:output_type -> brpc.ResponseVO
+	5,  // 57: brpc.BusinessRPC.FindOngoingProcessInfoInAgent:output_type -> brpc.ResponseVO
+	5,  // 58: brpc.BusinessRPC.FindFinishedProcessInfoInAgent:output_type -> brpc.ResponseVO
+	5,  // 59: brpc.BusinessRPC.FindProcessOverviewInAgent:output_type -> brpc.ResponseVO
+	5,  // 60: brpc.BusinessRPC.FindProcessDetailInAgent:output_type -> brpc.ResponseVO
+	5,  // 61: brpc.BusinessRPC.FindTaskOverviewInAgent:output_type -> brpc.ResponseVO
+	5,  // 62: brpc.BusinessRPC.FindTaskDetailInAgent:output_type -> brpc.ResponseVO
+	5,  // 63: brpc.BusinessRPC.UpdateTrack:output_type -> brpc.ResponseVO
+	5,  // 64: brpc.BusinessRPC.RegisterScreenshotNotify:output_type -> brpc.ResponseVO
+	5,  // 65: brpc.BusinessRPC.FindContentNoList:output_type -> brpc.ResponseVO
+	5,  // 66: brpc.BusinessRPC.UpdateNotifyMode:output_type -> brpc.ResponseVO
+	5,  // 67: brpc.BusinessRPC.UpdateCustomerRemark:output_type -> brpc.ResponseVO
+	5,  // 68: brpc.BusinessRPC.UpdateMiniAndAccount:output_type -> brpc.ResponseVO
+	5,  // 69: brpc.BusinessRPC.UpdateGroupChatName:output_type -> brpc.ResponseVO
+	5,  // 70: brpc.BusinessRPC.QueryIndicatorCount:output_type -> brpc.ResponseVO
+	5,  // 71: brpc.BusinessRPC.QueryIndicatorDetail:output_type -> brpc.ResponseVO
+	5,  // 72: brpc.BusinessRPC.QueryIndicatorCountInBatch:output_type -> brpc.ResponseVO
+	5,  // 73: brpc.BusinessRPC.CalculateUserIndicator:output_type -> brpc.ResponseVO
+	5,  // 74: brpc.BusinessRPC.GenerateRecordInMonth:output_type -> brpc.ResponseVO
+	5,  // 75: brpc.BusinessRPC.FindReportOverviewInAgent:output_type -> brpc.ResponseVO
+	5,  // 76: brpc.BusinessRPC.FindOrderBillOverviewInAgent:output_type -> brpc.ResponseVO
+	5,  // 77: brpc.BusinessRPC.DetailOrderBillInAgent:output_type -> brpc.ResponseVO
+	5,  // 78: brpc.BusinessRPC.SyncOrderProfit:output_type -> brpc.ResponseVO
+	5,  // 79: brpc.BusinessRPC.FindChatbotOngoingInsts:output_type -> brpc.ResponseVO
+	5,  // 80: brpc.BusinessRPC.FindChatbotHistoryInsts:output_type -> brpc.ResponseVO
+	5,  // 81: brpc.BusinessRPC.FindChatbotProcInstIDBySerialNumber:output_type -> brpc.ResponseVO
+	5,  // 82: brpc.BusinessRPC.FindChatbotIdentityLinksByProcInstID:output_type -> brpc.ResponseVO
+	5,  // 83: brpc.BusinessRPC.FindChatbotIdentityLinkByID:output_type -> brpc.ResponseVO
+	5,  // 84: brpc.BusinessRPC.FindChatbotBoxInfos:output_type -> brpc.ResponseVO
+	5,  // 85: brpc.BusinessRPC.FindChatbotTraceInfos:output_type -> brpc.ResponseVO
+	5,  // 86: brpc.BusinessRPC.FindChatbotInspectionInfos:output_type -> brpc.ResponseVO
+	5,  // 87: brpc.BusinessRPC.FindChatbotFormItems:output_type -> brpc.ResponseVO
+	5,  // 88: brpc.BusinessRPC.RefreshReportInfoStatus:output_type -> brpc.ResponseVO
+	51, // [51:89] is the sub-list for method output_type
+	13, // [13:51] is the sub-list for method input_type
 	13, // [13:13] is the sub-list for extension type_name
 	13, // [13:13] is the sub-list for extension extendee
 	0,  // [0:13] is the sub-list for field type_name

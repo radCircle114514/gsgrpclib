@@ -53,6 +53,7 @@ const (
 	BusinessRPC_UpdateNotifyMode_FullMethodName                     = "/brpc.BusinessRPC/UpdateNotifyMode"
 	BusinessRPC_UpdateCustomerRemark_FullMethodName                 = "/brpc.BusinessRPC/UpdateCustomerRemark"
 	BusinessRPC_UpdateMiniAndAccount_FullMethodName                 = "/brpc.BusinessRPC/UpdateMiniAndAccount"
+	BusinessRPC_UpdateGroupChatName_FullMethodName                  = "/brpc.BusinessRPC/UpdateGroupChatName"
 	BusinessRPC_QueryIndicatorCount_FullMethodName                  = "/brpc.BusinessRPC/QueryIndicatorCount"
 	BusinessRPC_QueryIndicatorDetail_FullMethodName                 = "/brpc.BusinessRPC/QueryIndicatorDetail"
 	BusinessRPC_QueryIndicatorCountInBatch_FullMethodName           = "/brpc.BusinessRPC/QueryIndicatorCountInBatch"
@@ -108,6 +109,16 @@ type BusinessRPCClient interface {
 	UpdateNotifyMode(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	UpdateCustomerRemark(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	UpdateMiniAndAccount(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// Renames a customer group across every business record that references it
+	// inside a single transaction, so a WeCom group rename never leaves half the
+	// records on the old name. Covered tables: business_order,
+	// business_order_history, proc_inst, proc_inst_history (finished records are
+	// unioned into user-facing lists, so history must follow) and
+	// screenshot_notify (linked via proc_inst_id).
+	// RequestAO.Map carries chatID and chatGroupName; ResponseVO.Map returns the
+	// per-table affected row counts (orderRows / orderHistoryRows / procInstRows
+	// / procInstHistoryRows / screenshotRows).
+	UpdateGroupChatName(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Indicator and Report
 	QueryIndicatorCount(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	QueryIndicatorDetail(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
@@ -315,6 +326,16 @@ func (c *businessRPCClient) UpdateMiniAndAccount(ctx context.Context, in *Reques
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
 	err := c.cc.Invoke(ctx, BusinessRPC_UpdateMiniAndAccount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRPCClient) UpdateGroupChatName(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, BusinessRPC_UpdateGroupChatName_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -545,6 +566,16 @@ type BusinessRPCServer interface {
 	UpdateNotifyMode(context.Context, *RequestAO) (*ResponseVO, error)
 	UpdateCustomerRemark(context.Context, *RequestAO) (*ResponseVO, error)
 	UpdateMiniAndAccount(context.Context, *RequestAO) (*ResponseVO, error)
+	// Renames a customer group across every business record that references it
+	// inside a single transaction, so a WeCom group rename never leaves half the
+	// records on the old name. Covered tables: business_order,
+	// business_order_history, proc_inst, proc_inst_history (finished records are
+	// unioned into user-facing lists, so history must follow) and
+	// screenshot_notify (linked via proc_inst_id).
+	// RequestAO.Map carries chatID and chatGroupName; ResponseVO.Map returns the
+	// per-table affected row counts (orderRows / orderHistoryRows / procInstRows
+	// / procInstHistoryRows / screenshotRows).
+	UpdateGroupChatName(context.Context, *RequestAO) (*ResponseVO, error)
 	// Indicator and Report
 	QueryIndicatorCount(context.Context, *RequestAO) (*ResponseVO, error)
 	QueryIndicatorDetail(context.Context, *RequestAO) (*ResponseVO, error)
@@ -631,6 +662,9 @@ func (UnimplementedBusinessRPCServer) UpdateCustomerRemark(context.Context, *Req
 }
 func (UnimplementedBusinessRPCServer) UpdateMiniAndAccount(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateMiniAndAccount not implemented")
+}
+func (UnimplementedBusinessRPCServer) UpdateGroupChatName(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateGroupChatName not implemented")
 }
 func (UnimplementedBusinessRPCServer) QueryIndicatorCount(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryIndicatorCount not implemented")
@@ -1030,6 +1064,24 @@ func _BusinessRPC_UpdateMiniAndAccount_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BusinessRPCServer).UpdateMiniAndAccount(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BusinessRPC_UpdateGroupChatName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BusinessRPCServer).UpdateGroupChatName(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BusinessRPC_UpdateGroupChatName_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BusinessRPCServer).UpdateGroupChatName(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1454,6 +1506,10 @@ var BusinessRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateMiniAndAccount",
 			Handler:    _BusinessRPC_UpdateMiniAndAccount_Handler,
+		},
+		{
+			MethodName: "UpdateGroupChatName",
+			Handler:    _BusinessRPC_UpdateGroupChatName_Handler,
 		},
 		{
 			MethodName: "QueryIndicatorCount",
