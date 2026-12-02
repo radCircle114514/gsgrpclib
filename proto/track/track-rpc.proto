@@ -73,6 +73,13 @@ service TrackRPC {
   // devices that drive the business "途骏-历史定位" tab SN search.
   rpc FindTujunHistorySubscribedDevices (RequestAO) returns (ResponseVO) {}
 
+  // PauseSubscribe deactivates (pauses) the live WCW and Tujun subscribe records
+  // under one business order serial number (is_active -> 0). The business service
+  // calls it when a task is backed or the whole order is returned, so a returned
+  // order stops syncing tracking/location and stops pushing updates to the task
+  // form until it is re-subscribed. Returns the number of paused records in Data.
+  rpc PauseSubscribe (RequestAO) returns (ResponseVO) {}
+
   // Manual geo location (人工定位上报): a user-entered address + lat/lng point,
   // distinct from device-reported Tujun/WCW rows. Coordinates use the Google
   // tile datum (WGS84) as picked on the map, not the Tujun BD09 datum.

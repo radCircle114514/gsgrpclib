@@ -53,6 +53,7 @@ var (
 	InvokeRpcTrackFindTujunSubscribedDevices             = track.InvokeRpcTrackFindTujunSubscribedDevices
 	InvokeRpcTrackFindTujunHistorySubscribedDevices      = track.InvokeRpcTrackFindTujunHistorySubscribedDevices
 	InvokeRpcTrackSubscribeTujun                         = track.InvokeRpcTrackSubscribeTujun
+	InvokeRpcTrackPauseSubscribe                         = track.InvokeRpcTrackPauseSubscribe
 	TrackSaveManualGeoLocation                           = track.InvokeRpcTrackSaveManualGeoLocation
 	TrackFindManualGeoLocationListBySerialNumber         = track.InvokeRpcTrackFindManualGeoLocationListBySerialNumber
 	TrackFindManualGeoLocationByContentNo                = track.InvokeRpcTrackFindManualGeoLocationByContentNo

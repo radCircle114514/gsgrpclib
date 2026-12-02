@@ -243,6 +243,9 @@ type ManualPointAO struct {
 	Lng     float64 `json:"lng"`
 	Address string  `json:"address,omitempty"`
 	Text    string  `json:"text,omitempty"`
+	// CreateTime is the manual report time, rendered as the 汇报时间 line in the
+	// marker's bottom tooltip (UTC+8). Sent as RFC3339; omitted when unknown.
+	CreateTime string `json:"createTime,omitempty"`
 }
 
 // InvokeRpcSubmitManualCapture enqueues a single-marker render for a
