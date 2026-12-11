@@ -35,6 +35,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	AliyunRPC_SendSms_FullMethodName                   = "/arpc.AliyunRPC/SendSms"
 	AliyunRPC_DoCommonRequest_FullMethodName           = "/arpc.AliyunRPC/DoCommonRequest"
+	AliyunRPC_CompleteBailianApp_FullMethodName        = "/arpc.AliyunRPC/CompleteBailianApp"
 	AliyunRPC_ListBuckets_FullMethodName               = "/arpc.AliyunRPC/ListBuckets"
 	AliyunRPC_CreateBucket_FullMethodName              = "/arpc.AliyunRPC/CreateBucket"
 	AliyunRPC_SetBucketACL_FullMethodName              = "/arpc.AliyunRPC/SetBucketACL"
@@ -64,6 +65,12 @@ type AliyunRPCClient interface {
 	// Generic Aliyun OpenAPI RPC-style call (CommonRequest).
 	// Expects ao.Map: domain, version, apiAction, method, regionId, params(map).
 	DoCommonRequest(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// Invoke a published Bailian application (Flow Agent bucket, 应用调用) with
+	// one prompt and return the merged answer.
+	// Expects ao.Map: prompt (required), appID / sessionID (optional, server
+	// falls back to its configured default app / a fresh session), timeoutSec
+	// (optional). Returns Map: text, sessionID, requestID.
+	CompleteBailianApp(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// ===== OSS bucket management =====
 	// List buckets under the account (optional prefix/marker pagination).
 	ListBuckets(ctx context.Context, in *ListBucketsRequest, opts ...grpc.CallOption) (*ListBucketsResponse, error)
@@ -122,6 +129,16 @@ func (c *aliyunRPCClient) DoCommonRequest(ctx context.Context, in *RequestAO, op
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
 	err := c.cc.Invoke(ctx, AliyunRPC_DoCommonRequest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) CompleteBailianApp(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, AliyunRPC_CompleteBailianApp_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -290,6 +307,12 @@ type AliyunRPCServer interface {
 	// Generic Aliyun OpenAPI RPC-style call (CommonRequest).
 	// Expects ao.Map: domain, version, apiAction, method, regionId, params(map).
 	DoCommonRequest(context.Context, *RequestAO) (*ResponseVO, error)
+	// Invoke a published Bailian application (Flow Agent bucket, 应用调用) with
+	// one prompt and return the merged answer.
+	// Expects ao.Map: prompt (required), appID / sessionID (optional, server
+	// falls back to its configured default app / a fresh session), timeoutSec
+	// (optional). Returns Map: text, sessionID, requestID.
+	CompleteBailianApp(context.Context, *RequestAO) (*ResponseVO, error)
 	// ===== OSS bucket management =====
 	// List buckets under the account (optional prefix/marker pagination).
 	ListBuckets(context.Context, *ListBucketsRequest) (*ListBucketsResponse, error)
@@ -339,6 +362,9 @@ func (UnimplementedAliyunRPCServer) SendSms(context.Context, *RequestAO) (*Respo
 }
 func (UnimplementedAliyunRPCServer) DoCommonRequest(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method DoCommonRequest not implemented")
+}
+func (UnimplementedAliyunRPCServer) CompleteBailianApp(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method CompleteBailianApp not implemented")
 }
 func (UnimplementedAliyunRPCServer) ListBuckets(context.Context, *ListBucketsRequest) (*ListBucketsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListBuckets not implemented")
@@ -438,6 +464,24 @@ func _AliyunRPC_DoCommonRequest_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AliyunRPCServer).DoCommonRequest(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_CompleteBailianApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).CompleteBailianApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_CompleteBailianApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).CompleteBailianApp(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -726,6 +770,10 @@ var AliyunRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DoCommonRequest",
 			Handler:    _AliyunRPC_DoCommonRequest_Handler,
+		},
+		{
+			MethodName: "CompleteBailianApp",
+			Handler:    _AliyunRPC_CompleteBailianApp_Handler,
 		},
 		{
 			MethodName: "ListBuckets",

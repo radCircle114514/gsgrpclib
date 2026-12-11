@@ -65,6 +65,13 @@ service WecomRPC {
   rpc SyncCustomerGroup(RequestAO) returns (ResponseVO) {}
   rpc FlushCustomerGroup(RequestAO) returns (ResponseVO) {}
 
+  // Resolves the customer data scope (mode / chat_id / customer_id) for one
+  // WeCom conversation, mirroring what gs-worktool-service does on the
+  // WorkTool callback path before it queries business-service. RequestAO.Map
+  // carries robotKey, groupName, receivedName and isGroup; ResponseVO.Map
+  // returns the scope plus how it was resolved. Read-only.
+  rpc ResolveChatbotCustomerScope(RequestAO) returns (ResponseVO) {}
+
   // Account User
   rpc FindAccountUserList(FindAccountAO) returns (ResponseVO) {}
   rpc GetAccountUserList(RequestAO) returns (ResponseVO) {}

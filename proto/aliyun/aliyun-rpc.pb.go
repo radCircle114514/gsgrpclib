@@ -3306,11 +3306,11 @@ const file_proto_aliyun_aliyun_rpc_proto_rawDesc = "" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12@\n" +
 	"\fcertificates\x18\x02 \x03(\v2\x1c.arpc.ManagedCertificateInfoR\fcertificates\"6\n" +
 	"\x1aRenewCertificateNowRequest\x12\x18\n" +
-	"\aprimary\x18\x01 \x01(\tR\aprimary2\xeb\n" +
-	"\n" +
+	"\aprimary\x18\x01 \x01(\tR\aprimary2\xa6\v\n" +
 	"\tAliyunRPC\x12.\n" +
 	"\aSendSms\x12\x0f.arpc.RequestAO\x1a\x10.arpc.ResponseVO\"\x00\x126\n" +
-	"\x0fDoCommonRequest\x12\x0f.arpc.RequestAO\x1a\x10.arpc.ResponseVO\"\x00\x12D\n" +
+	"\x0fDoCommonRequest\x12\x0f.arpc.RequestAO\x1a\x10.arpc.ResponseVO\"\x00\x129\n" +
+	"\x12CompleteBailianApp\x12\x0f.arpc.RequestAO\x1a\x10.arpc.ResponseVO\"\x00\x12D\n" +
 	"\vListBuckets\x12\x18.arpc.ListBucketsRequest\x1a\x19.arpc.ListBucketsResponse\"\x00\x12E\n" +
 	"\fCreateBucket\x12\x19.arpc.CreateBucketRequest\x1a\x18.arpc.BucketInfoResponse\"\x00\x12E\n" +
 	"\fSetBucketACL\x12\x19.arpc.SetBucketACLRequest\x1a\x18.arpc.BucketInfoResponse\"\x00\x12G\n" +
@@ -3399,40 +3399,42 @@ var file_proto_aliyun_aliyun_rpc_proto_depIdxs = []int32{
 	31, // 14: arpc.ListManagedCertificatesResponse.certificates:type_name -> arpc.ManagedCertificateInfo
 	0,  // 15: arpc.AliyunRPC.SendSms:input_type -> arpc.RequestAO
 	0,  // 16: arpc.AliyunRPC.DoCommonRequest:input_type -> arpc.RequestAO
-	5,  // 17: arpc.AliyunRPC.ListBuckets:input_type -> arpc.ListBucketsRequest
-	7,  // 18: arpc.AliyunRPC.CreateBucket:input_type -> arpc.CreateBucketRequest
-	8,  // 19: arpc.AliyunRPC.SetBucketACL:input_type -> arpc.SetBucketACLRequest
-	10, // 20: arpc.AliyunRPC.UploadObject:input_type -> arpc.UploadObjectRequest
-	12, // 21: arpc.AliyunRPC.GetObjectURL:input_type -> arpc.GetObjectURLRequest
-	14, // 22: arpc.AliyunRPC.DownloadObject:input_type -> arpc.DownloadObjectRequest
-	16, // 23: arpc.AliyunRPC.ListObjects:input_type -> arpc.ListObjectsRequest
-	18, // 24: arpc.AliyunRPC.DeleteObject:input_type -> arpc.DeleteObjectRequest
-	20, // 25: arpc.AliyunRPC.DoesObjectExist:input_type -> arpc.DoesObjectExistRequest
-	23, // 26: arpc.AliyunRPC.ListCertificateOrders:input_type -> arpc.ListCertificateOrdersRequest
-	25, // 27: arpc.AliyunRPC.GetCertificateDetail:input_type -> arpc.GetCertificateDetailRequest
-	27, // 28: arpc.AliyunRPC.DescribeCertificateState:input_type -> arpc.DescribeCertificateStateRequest
-	29, // 29: arpc.AliyunRPC.DeployCertificateInstance:input_type -> arpc.DeployCertificateInstanceRequest
-	32, // 30: arpc.AliyunRPC.ListManagedCertificates:input_type -> arpc.ListManagedCertificatesRequest
-	34, // 31: arpc.AliyunRPC.RenewCertificateNow:input_type -> arpc.RenewCertificateNowRequest
-	1,  // 32: arpc.AliyunRPC.SendSms:output_type -> arpc.ResponseVO
-	1,  // 33: arpc.AliyunRPC.DoCommonRequest:output_type -> arpc.ResponseVO
-	6,  // 34: arpc.AliyunRPC.ListBuckets:output_type -> arpc.ListBucketsResponse
-	9,  // 35: arpc.AliyunRPC.CreateBucket:output_type -> arpc.BucketInfoResponse
-	9,  // 36: arpc.AliyunRPC.SetBucketACL:output_type -> arpc.BucketInfoResponse
-	11, // 37: arpc.AliyunRPC.UploadObject:output_type -> arpc.UploadObjectResponse
-	13, // 38: arpc.AliyunRPC.GetObjectURL:output_type -> arpc.ObjectURLResponse
-	15, // 39: arpc.AliyunRPC.DownloadObject:output_type -> arpc.DownloadObjectResponse
-	17, // 40: arpc.AliyunRPC.ListObjects:output_type -> arpc.ListObjectsResponse
-	19, // 41: arpc.AliyunRPC.DeleteObject:output_type -> arpc.DeleteObjectResponse
-	21, // 42: arpc.AliyunRPC.DoesObjectExist:output_type -> arpc.DoesObjectExistResponse
-	24, // 43: arpc.AliyunRPC.ListCertificateOrders:output_type -> arpc.ListCertificateOrdersResponse
-	26, // 44: arpc.AliyunRPC.GetCertificateDetail:output_type -> arpc.GetCertificateDetailResponse
-	28, // 45: arpc.AliyunRPC.DescribeCertificateState:output_type -> arpc.DescribeCertificateStateResponse
-	30, // 46: arpc.AliyunRPC.DeployCertificateInstance:output_type -> arpc.DeployCertificateInstanceResponse
-	33, // 47: arpc.AliyunRPC.ListManagedCertificates:output_type -> arpc.ListManagedCertificatesResponse
-	31, // 48: arpc.AliyunRPC.RenewCertificateNow:output_type -> arpc.ManagedCertificateInfo
-	32, // [32:49] is the sub-list for method output_type
-	15, // [15:32] is the sub-list for method input_type
+	0,  // 17: arpc.AliyunRPC.CompleteBailianApp:input_type -> arpc.RequestAO
+	5,  // 18: arpc.AliyunRPC.ListBuckets:input_type -> arpc.ListBucketsRequest
+	7,  // 19: arpc.AliyunRPC.CreateBucket:input_type -> arpc.CreateBucketRequest
+	8,  // 20: arpc.AliyunRPC.SetBucketACL:input_type -> arpc.SetBucketACLRequest
+	10, // 21: arpc.AliyunRPC.UploadObject:input_type -> arpc.UploadObjectRequest
+	12, // 22: arpc.AliyunRPC.GetObjectURL:input_type -> arpc.GetObjectURLRequest
+	14, // 23: arpc.AliyunRPC.DownloadObject:input_type -> arpc.DownloadObjectRequest
+	16, // 24: arpc.AliyunRPC.ListObjects:input_type -> arpc.ListObjectsRequest
+	18, // 25: arpc.AliyunRPC.DeleteObject:input_type -> arpc.DeleteObjectRequest
+	20, // 26: arpc.AliyunRPC.DoesObjectExist:input_type -> arpc.DoesObjectExistRequest
+	23, // 27: arpc.AliyunRPC.ListCertificateOrders:input_type -> arpc.ListCertificateOrdersRequest
+	25, // 28: arpc.AliyunRPC.GetCertificateDetail:input_type -> arpc.GetCertificateDetailRequest
+	27, // 29: arpc.AliyunRPC.DescribeCertificateState:input_type -> arpc.DescribeCertificateStateRequest
+	29, // 30: arpc.AliyunRPC.DeployCertificateInstance:input_type -> arpc.DeployCertificateInstanceRequest
+	32, // 31: arpc.AliyunRPC.ListManagedCertificates:input_type -> arpc.ListManagedCertificatesRequest
+	34, // 32: arpc.AliyunRPC.RenewCertificateNow:input_type -> arpc.RenewCertificateNowRequest
+	1,  // 33: arpc.AliyunRPC.SendSms:output_type -> arpc.ResponseVO
+	1,  // 34: arpc.AliyunRPC.DoCommonRequest:output_type -> arpc.ResponseVO
+	1,  // 35: arpc.AliyunRPC.CompleteBailianApp:output_type -> arpc.ResponseVO
+	6,  // 36: arpc.AliyunRPC.ListBuckets:output_type -> arpc.ListBucketsResponse
+	9,  // 37: arpc.AliyunRPC.CreateBucket:output_type -> arpc.BucketInfoResponse
+	9,  // 38: arpc.AliyunRPC.SetBucketACL:output_type -> arpc.BucketInfoResponse
+	11, // 39: arpc.AliyunRPC.UploadObject:output_type -> arpc.UploadObjectResponse
+	13, // 40: arpc.AliyunRPC.GetObjectURL:output_type -> arpc.ObjectURLResponse
+	15, // 41: arpc.AliyunRPC.DownloadObject:output_type -> arpc.DownloadObjectResponse
+	17, // 42: arpc.AliyunRPC.ListObjects:output_type -> arpc.ListObjectsResponse
+	19, // 43: arpc.AliyunRPC.DeleteObject:output_type -> arpc.DeleteObjectResponse
+	21, // 44: arpc.AliyunRPC.DoesObjectExist:output_type -> arpc.DoesObjectExistResponse
+	24, // 45: arpc.AliyunRPC.ListCertificateOrders:output_type -> arpc.ListCertificateOrdersResponse
+	26, // 46: arpc.AliyunRPC.GetCertificateDetail:output_type -> arpc.GetCertificateDetailResponse
+	28, // 47: arpc.AliyunRPC.DescribeCertificateState:output_type -> arpc.DescribeCertificateStateResponse
+	30, // 48: arpc.AliyunRPC.DeployCertificateInstance:output_type -> arpc.DeployCertificateInstanceResponse
+	33, // 49: arpc.AliyunRPC.ListManagedCertificates:output_type -> arpc.ListManagedCertificatesResponse
+	31, // 50: arpc.AliyunRPC.RenewCertificateNow:output_type -> arpc.ManagedCertificateInfo
+	33, // [33:51] is the sub-list for method output_type
+	15, // [15:33] is the sub-list for method input_type
 	15, // [15:15] is the sub-list for extension type_name
 	15, // [15:15] is the sub-list for extension extendee
 	0,  // [0:15] is the sub-list for field type_name

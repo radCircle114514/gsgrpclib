@@ -28,6 +28,13 @@ service AliyunRPC {
   // Expects ao.Map: domain, version, apiAction, method, regionId, params(map).
   rpc DoCommonRequest(RequestAO) returns (ResponseVO) {}
 
+  // Invoke a published Bailian application (Flow Agent bucket, 应用调用) with
+  // one prompt and return the merged answer.
+  // Expects ao.Map: prompt (required), appID / sessionID (optional, server
+  // falls back to its configured default app / a fresh session), timeoutSec
+  // (optional). Returns Map: text, sessionID, requestID.
+  rpc CompleteBailianApp(RequestAO) returns (ResponseVO) {}
+
   // ===== OSS bucket management =====
   // List buckets under the account (optional prefix/marker pagination).
   rpc ListBuckets(ListBucketsRequest) returns (ListBucketsResponse) {}
