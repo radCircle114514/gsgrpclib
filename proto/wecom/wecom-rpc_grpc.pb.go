@@ -66,7 +66,7 @@ const (
 	WecomRPC_FindNotifyGroups_FullMethodName                = "/wrpc.WecomRPC/FindNotifyGroups"
 	WecomRPC_SyncCustomerGroup_FullMethodName               = "/wrpc.WecomRPC/SyncCustomerGroup"
 	WecomRPC_FlushCustomerGroup_FullMethodName              = "/wrpc.WecomRPC/FlushCustomerGroup"
-	WecomRPC_ResolveChatbotCustomerScope_FullMethodName     = "/wrpc.WecomRPC/ResolveChatbotCustomerScope"
+	WecomRPC_ResolveWorktoolCustomerScope_FullMethodName    = "/wrpc.WecomRPC/ResolveWorktoolCustomerScope"
 	WecomRPC_FindAccountUserList_FullMethodName             = "/wrpc.WecomRPC/FindAccountUserList"
 	WecomRPC_GetAccountUserList_FullMethodName              = "/wrpc.WecomRPC/GetAccountUserList"
 	WecomRPC_GetAccountUserListByOpenIDList_FullMethodName  = "/wrpc.WecomRPC/GetAccountUserListByOpenIDList"
@@ -181,7 +181,7 @@ type WecomRPCClient interface {
 	// WorkTool callback path before it queries business-service. RequestAO.Map
 	// carries robotKey, groupName, receivedName and isGroup; ResponseVO.Map
 	// returns the scope plus how it was resolved. Read-only.
-	ResolveChatbotCustomerScope(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	ResolveWorktoolCustomerScope(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Account User
 	FindAccountUserList(ctx context.Context, in *FindAccountAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	GetAccountUserList(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
@@ -591,10 +591,10 @@ func (c *wecomRPCClient) FlushCustomerGroup(ctx context.Context, in *RequestAO, 
 	return out, nil
 }
 
-func (c *wecomRPCClient) ResolveChatbotCustomerScope(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+func (c *wecomRPCClient) ResolveWorktoolCustomerScope(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
-	err := c.cc.Invoke(ctx, WecomRPC_ResolveChatbotCustomerScope_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, WecomRPC_ResolveWorktoolCustomerScope_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1307,7 +1307,7 @@ type WecomRPCServer interface {
 	// WorkTool callback path before it queries business-service. RequestAO.Map
 	// carries robotKey, groupName, receivedName and isGroup; ResponseVO.Map
 	// returns the scope plus how it was resolved. Read-only.
-	ResolveChatbotCustomerScope(context.Context, *RequestAO) (*ResponseVO, error)
+	ResolveWorktoolCustomerScope(context.Context, *RequestAO) (*ResponseVO, error)
 	// Account User
 	FindAccountUserList(context.Context, *FindAccountAO) (*ResponseVO, error)
 	GetAccountUserList(context.Context, *RequestAO) (*ResponseVO, error)
@@ -1500,8 +1500,8 @@ func (UnimplementedWecomRPCServer) SyncCustomerGroup(context.Context, *RequestAO
 func (UnimplementedWecomRPCServer) FlushCustomerGroup(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method FlushCustomerGroup not implemented")
 }
-func (UnimplementedWecomRPCServer) ResolveChatbotCustomerScope(context.Context, *RequestAO) (*ResponseVO, error) {
-	return nil, status.Error(codes.Unimplemented, "method ResolveChatbotCustomerScope not implemented")
+func (UnimplementedWecomRPCServer) ResolveWorktoolCustomerScope(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveWorktoolCustomerScope not implemented")
 }
 func (UnimplementedWecomRPCServer) FindAccountUserList(context.Context, *FindAccountAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method FindAccountUserList not implemented")
@@ -2280,20 +2280,20 @@ func _WecomRPC_FlushCustomerGroup_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _WecomRPC_ResolveChatbotCustomerScope_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _WecomRPC_ResolveWorktoolCustomerScope_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(WecomRPCServer).ResolveChatbotCustomerScope(ctx, in)
+		return srv.(WecomRPCServer).ResolveWorktoolCustomerScope(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: WecomRPC_ResolveChatbotCustomerScope_FullMethodName,
+		FullMethod: WecomRPC_ResolveWorktoolCustomerScope_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WecomRPCServer).ResolveChatbotCustomerScope(ctx, req.(*RequestAO))
+		return srv.(WecomRPCServer).ResolveWorktoolCustomerScope(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3618,8 +3618,8 @@ var WecomRPC_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _WecomRPC_FlushCustomerGroup_Handler,
 		},
 		{
-			MethodName: "ResolveChatbotCustomerScope",
-			Handler:    _WecomRPC_ResolveChatbotCustomerScope_Handler,
+			MethodName: "ResolveWorktoolCustomerScope",
+			Handler:    _WecomRPC_ResolveWorktoolCustomerScope_Handler,
 		},
 		{
 			MethodName: "FindAccountUserList",

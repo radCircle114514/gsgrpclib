@@ -35,6 +35,37 @@ service AliyunRPC {
   // (optional). Returns Map: text, sessionID, requestID.
   rpc CompleteBailianApp(RequestAO) returns (ResponseVO) {}
 
+  // One turn of a server-managed Bailian conversation: the caller sends a prompt
+  // and gets the finished answer back in the same call (同步调用, held open while
+  // the application generates).
+  //
+  // The conversation is the caller's, not the payload's. A server interceptor
+  // derives a key from the inbound metadata (userid, plus the calling service in
+  // `from`), reads the thread id stored for that key in Redis, and hands it to the
+  // handler; whatever thread the turn actually ran on is stored back under the
+  // same key. So a caller that remembers nothing but who is talking gets multi-turn
+  // memory for free, and never has to carry a thread id across calls.
+  //
+  // Expects ao.Map:
+  //   prompt     (string, required)  this turn's user message
+  //   appID      (string, optional)  falls back to [flowagent].appid
+  //   threadID   (string, optional)  explicit conversation id, ahead of the
+  //                                  metadata-derived one (a caller that stores
+  //                                  thread ids itself, or a group chat keyed by
+  //                                  something other than a userid)
+  //   reset      (bool,   optional)  abandon the stored conversation and start a
+  //                                  new one under the same key
+  //   timeoutSec (number, optional)  bound for this blocking call, capped by the
+  //                                  server's own budget
+  //   bizParams  (map,   optional)  the application's custom variables
+  // Returns Map: text, threadID, resumed (bool: the thread already held an
+  // exchange), turns, responseID, requestID, sessionID, status, mode, complete,
+  // inputTokens, outputTokens, totalTokens, elapsedMs.
+  //
+  // Bailian can take minutes; the caller's context must outlast the turn (see
+  // client.SetTimeout, which clamps a deadline-free call to 10s outside dev).
+  rpc ChatBailian(RequestAO) returns (ResponseVO) {}
+
   // ===== OSS bucket management =====
   // List buckets under the account (optional prefix/marker pagination).
   rpc ListBuckets(ListBucketsRequest) returns (ListBucketsResponse) {}

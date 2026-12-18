@@ -36,6 +36,7 @@ const (
 	AliyunRPC_SendSms_FullMethodName                   = "/arpc.AliyunRPC/SendSms"
 	AliyunRPC_DoCommonRequest_FullMethodName           = "/arpc.AliyunRPC/DoCommonRequest"
 	AliyunRPC_CompleteBailianApp_FullMethodName        = "/arpc.AliyunRPC/CompleteBailianApp"
+	AliyunRPC_ChatBailian_FullMethodName               = "/arpc.AliyunRPC/ChatBailian"
 	AliyunRPC_ListBuckets_FullMethodName               = "/arpc.AliyunRPC/ListBuckets"
 	AliyunRPC_CreateBucket_FullMethodName              = "/arpc.AliyunRPC/CreateBucket"
 	AliyunRPC_SetBucketACL_FullMethodName              = "/arpc.AliyunRPC/SetBucketACL"
@@ -71,6 +72,38 @@ type AliyunRPCClient interface {
 	// falls back to its configured default app / a fresh session), timeoutSec
 	// (optional). Returns Map: text, sessionID, requestID.
 	CompleteBailianApp(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// One turn of a server-managed Bailian conversation: the caller sends a prompt
+	// and gets the finished answer back in the same call (同步调用, held open while
+	// the application generates).
+	//
+	// The conversation is the caller's, not the payload's. A server interceptor
+	// derives a key from the inbound metadata (userid, plus the calling service in
+	// `from`), reads the thread id stored for that key in Redis, and hands it to the
+	// handler; whatever thread the turn actually ran on is stored back under the
+	// same key. So a caller that remembers nothing but who is talking gets multi-turn
+	// memory for free, and never has to carry a thread id across calls.
+	//
+	// Expects ao.Map:
+	//
+	//	prompt     (string, required)  this turn's user message
+	//	appID      (string, optional)  falls back to [flowagent].appid
+	//	threadID   (string, optional)  explicit conversation id, ahead of the
+	//	                               metadata-derived one (a caller that stores
+	//	                               thread ids itself, or a group chat keyed by
+	//	                               something other than a userid)
+	//	reset      (bool,   optional)  abandon the stored conversation and start a
+	//	                               new one under the same key
+	//	timeoutSec (number, optional)  bound for this blocking call, capped by the
+	//	                               server's own budget
+	//	bizParams  (map,   optional)  the application's custom variables
+	//
+	// Returns Map: text, threadID, resumed (bool: the thread already held an
+	// exchange), turns, responseID, requestID, sessionID, status, mode, complete,
+	// inputTokens, outputTokens, totalTokens, elapsedMs.
+	//
+	// Bailian can take minutes; the caller's context must outlast the turn (see
+	// client.SetTimeout, which clamps a deadline-free call to 10s outside dev).
+	ChatBailian(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// ===== OSS bucket management =====
 	// List buckets under the account (optional prefix/marker pagination).
 	ListBuckets(ctx context.Context, in *ListBucketsRequest, opts ...grpc.CallOption) (*ListBucketsResponse, error)
@@ -139,6 +172,16 @@ func (c *aliyunRPCClient) CompleteBailianApp(ctx context.Context, in *RequestAO,
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
 	err := c.cc.Invoke(ctx, AliyunRPC_CompleteBailianApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aliyunRPCClient) ChatBailian(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResponseVO)
+	err := c.cc.Invoke(ctx, AliyunRPC_ChatBailian_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -313,6 +356,38 @@ type AliyunRPCServer interface {
 	// falls back to its configured default app / a fresh session), timeoutSec
 	// (optional). Returns Map: text, sessionID, requestID.
 	CompleteBailianApp(context.Context, *RequestAO) (*ResponseVO, error)
+	// One turn of a server-managed Bailian conversation: the caller sends a prompt
+	// and gets the finished answer back in the same call (同步调用, held open while
+	// the application generates).
+	//
+	// The conversation is the caller's, not the payload's. A server interceptor
+	// derives a key from the inbound metadata (userid, plus the calling service in
+	// `from`), reads the thread id stored for that key in Redis, and hands it to the
+	// handler; whatever thread the turn actually ran on is stored back under the
+	// same key. So a caller that remembers nothing but who is talking gets multi-turn
+	// memory for free, and never has to carry a thread id across calls.
+	//
+	// Expects ao.Map:
+	//
+	//	prompt     (string, required)  this turn's user message
+	//	appID      (string, optional)  falls back to [flowagent].appid
+	//	threadID   (string, optional)  explicit conversation id, ahead of the
+	//	                               metadata-derived one (a caller that stores
+	//	                               thread ids itself, or a group chat keyed by
+	//	                               something other than a userid)
+	//	reset      (bool,   optional)  abandon the stored conversation and start a
+	//	                               new one under the same key
+	//	timeoutSec (number, optional)  bound for this blocking call, capped by the
+	//	                               server's own budget
+	//	bizParams  (map,   optional)  the application's custom variables
+	//
+	// Returns Map: text, threadID, resumed (bool: the thread already held an
+	// exchange), turns, responseID, requestID, sessionID, status, mode, complete,
+	// inputTokens, outputTokens, totalTokens, elapsedMs.
+	//
+	// Bailian can take minutes; the caller's context must outlast the turn (see
+	// client.SetTimeout, which clamps a deadline-free call to 10s outside dev).
+	ChatBailian(context.Context, *RequestAO) (*ResponseVO, error)
 	// ===== OSS bucket management =====
 	// List buckets under the account (optional prefix/marker pagination).
 	ListBuckets(context.Context, *ListBucketsRequest) (*ListBucketsResponse, error)
@@ -365,6 +440,9 @@ func (UnimplementedAliyunRPCServer) DoCommonRequest(context.Context, *RequestAO)
 }
 func (UnimplementedAliyunRPCServer) CompleteBailianApp(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method CompleteBailianApp not implemented")
+}
+func (UnimplementedAliyunRPCServer) ChatBailian(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method ChatBailian not implemented")
 }
 func (UnimplementedAliyunRPCServer) ListBuckets(context.Context, *ListBucketsRequest) (*ListBucketsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListBuckets not implemented")
@@ -482,6 +560,24 @@ func _AliyunRPC_CompleteBailianApp_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AliyunRPCServer).CompleteBailianApp(ctx, req.(*RequestAO))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AliyunRPC_ChatBailian_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAO)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AliyunRPCServer).ChatBailian(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AliyunRPC_ChatBailian_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AliyunRPCServer).ChatBailian(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -774,6 +870,10 @@ var AliyunRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CompleteBailianApp",
 			Handler:    _AliyunRPC_CompleteBailianApp_Handler,
+		},
+		{
+			MethodName: "ChatBailian",
+			Handler:    _AliyunRPC_ChatBailian_Handler,
 		},
 		{
 			MethodName: "ListBuckets",

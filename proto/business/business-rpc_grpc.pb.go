@@ -35,44 +35,44 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BusinessRPC_GenerateOrder_FullMethodName                        = "/brpc.BusinessRPC/GenerateOrder"
-	BusinessRPC_FindOrderInfo_FullMethodName                        = "/brpc.BusinessRPC/FindOrderInfo"
-	BusinessRPC_ListOrderInfo_FullMethodName                        = "/brpc.BusinessRPC/ListOrderInfo"
-	BusinessRPC_FindOrderListInAgent_FullMethodName                 = "/brpc.BusinessRPC/FindOrderListInAgent"
-	BusinessRPC_DetailOrderInfoInAgent_FullMethodName               = "/brpc.BusinessRPC/DetailOrderInfoInAgent"
-	BusinessRPC_FindProcInstByChatID_FullMethodName                 = "/brpc.BusinessRPC/FindProcInstByChatID"
-	BusinessRPC_FindOngoingProcessInfoInAgent_FullMethodName        = "/brpc.BusinessRPC/FindOngoingProcessInfoInAgent"
-	BusinessRPC_FindFinishedProcessInfoInAgent_FullMethodName       = "/brpc.BusinessRPC/FindFinishedProcessInfoInAgent"
-	BusinessRPC_FindProcessOverviewInAgent_FullMethodName           = "/brpc.BusinessRPC/FindProcessOverviewInAgent"
-	BusinessRPC_FindProcessDetailInAgent_FullMethodName             = "/brpc.BusinessRPC/FindProcessDetailInAgent"
-	BusinessRPC_FindTaskOverviewInAgent_FullMethodName              = "/brpc.BusinessRPC/FindTaskOverviewInAgent"
-	BusinessRPC_FindTaskDetailInAgent_FullMethodName                = "/brpc.BusinessRPC/FindTaskDetailInAgent"
-	BusinessRPC_UpdateTrack_FullMethodName                          = "/brpc.BusinessRPC/UpdateTrack"
-	BusinessRPC_RegisterScreenshotNotify_FullMethodName             = "/brpc.BusinessRPC/RegisterScreenshotNotify"
-	BusinessRPC_FindContentNoList_FullMethodName                    = "/brpc.BusinessRPC/FindContentNoList"
-	BusinessRPC_UpdateNotifyMode_FullMethodName                     = "/brpc.BusinessRPC/UpdateNotifyMode"
-	BusinessRPC_UpdateCustomerRemark_FullMethodName                 = "/brpc.BusinessRPC/UpdateCustomerRemark"
-	BusinessRPC_UpdateMiniAndAccount_FullMethodName                 = "/brpc.BusinessRPC/UpdateMiniAndAccount"
-	BusinessRPC_UpdateGroupChatName_FullMethodName                  = "/brpc.BusinessRPC/UpdateGroupChatName"
-	BusinessRPC_QueryIndicatorCount_FullMethodName                  = "/brpc.BusinessRPC/QueryIndicatorCount"
-	BusinessRPC_QueryIndicatorDetail_FullMethodName                 = "/brpc.BusinessRPC/QueryIndicatorDetail"
-	BusinessRPC_QueryIndicatorCountInBatch_FullMethodName           = "/brpc.BusinessRPC/QueryIndicatorCountInBatch"
-	BusinessRPC_CalculateUserIndicator_FullMethodName               = "/brpc.BusinessRPC/CalculateUserIndicator"
-	BusinessRPC_GenerateRecordInMonth_FullMethodName                = "/brpc.BusinessRPC/GenerateRecordInMonth"
-	BusinessRPC_FindReportOverviewInAgent_FullMethodName            = "/brpc.BusinessRPC/FindReportOverviewInAgent"
-	BusinessRPC_FindOrderBillOverviewInAgent_FullMethodName         = "/brpc.BusinessRPC/FindOrderBillOverviewInAgent"
-	BusinessRPC_DetailOrderBillInAgent_FullMethodName               = "/brpc.BusinessRPC/DetailOrderBillInAgent"
-	BusinessRPC_SyncOrderProfit_FullMethodName                      = "/brpc.BusinessRPC/SyncOrderProfit"
-	BusinessRPC_FindChatbotOngoingInsts_FullMethodName              = "/brpc.BusinessRPC/FindChatbotOngoingInsts"
-	BusinessRPC_FindChatbotHistoryInsts_FullMethodName              = "/brpc.BusinessRPC/FindChatbotHistoryInsts"
-	BusinessRPC_FindChatbotProcInstIDBySerialNumber_FullMethodName  = "/brpc.BusinessRPC/FindChatbotProcInstIDBySerialNumber"
-	BusinessRPC_FindChatbotIdentityLinksByProcInstID_FullMethodName = "/brpc.BusinessRPC/FindChatbotIdentityLinksByProcInstID"
-	BusinessRPC_FindChatbotIdentityLinkByID_FullMethodName          = "/brpc.BusinessRPC/FindChatbotIdentityLinkByID"
-	BusinessRPC_FindChatbotBoxInfos_FullMethodName                  = "/brpc.BusinessRPC/FindChatbotBoxInfos"
-	BusinessRPC_FindChatbotTraceInfos_FullMethodName                = "/brpc.BusinessRPC/FindChatbotTraceInfos"
-	BusinessRPC_FindChatbotInspectionInfos_FullMethodName           = "/brpc.BusinessRPC/FindChatbotInspectionInfos"
-	BusinessRPC_FindChatbotFormItems_FullMethodName                 = "/brpc.BusinessRPC/FindChatbotFormItems"
-	BusinessRPC_RefreshReportInfoStatus_FullMethodName              = "/brpc.BusinessRPC/RefreshReportInfoStatus"
+	BusinessRPC_GenerateOrder_FullMethodName                         = "/brpc.BusinessRPC/GenerateOrder"
+	BusinessRPC_FindOrderInfo_FullMethodName                         = "/brpc.BusinessRPC/FindOrderInfo"
+	BusinessRPC_ListOrderInfo_FullMethodName                         = "/brpc.BusinessRPC/ListOrderInfo"
+	BusinessRPC_FindOrderListInAgent_FullMethodName                  = "/brpc.BusinessRPC/FindOrderListInAgent"
+	BusinessRPC_DetailOrderInfoInAgent_FullMethodName                = "/brpc.BusinessRPC/DetailOrderInfoInAgent"
+	BusinessRPC_FindProcInstByChatID_FullMethodName                  = "/brpc.BusinessRPC/FindProcInstByChatID"
+	BusinessRPC_FindOngoingProcessInfoInAgent_FullMethodName         = "/brpc.BusinessRPC/FindOngoingProcessInfoInAgent"
+	BusinessRPC_FindFinishedProcessInfoInAgent_FullMethodName        = "/brpc.BusinessRPC/FindFinishedProcessInfoInAgent"
+	BusinessRPC_FindProcessOverviewInAgent_FullMethodName            = "/brpc.BusinessRPC/FindProcessOverviewInAgent"
+	BusinessRPC_FindProcessDetailInAgent_FullMethodName              = "/brpc.BusinessRPC/FindProcessDetailInAgent"
+	BusinessRPC_FindTaskOverviewInAgent_FullMethodName               = "/brpc.BusinessRPC/FindTaskOverviewInAgent"
+	BusinessRPC_FindTaskDetailInAgent_FullMethodName                 = "/brpc.BusinessRPC/FindTaskDetailInAgent"
+	BusinessRPC_UpdateTrack_FullMethodName                           = "/brpc.BusinessRPC/UpdateTrack"
+	BusinessRPC_RegisterScreenshotNotify_FullMethodName              = "/brpc.BusinessRPC/RegisterScreenshotNotify"
+	BusinessRPC_FindContentNoList_FullMethodName                     = "/brpc.BusinessRPC/FindContentNoList"
+	BusinessRPC_UpdateNotifyMode_FullMethodName                      = "/brpc.BusinessRPC/UpdateNotifyMode"
+	BusinessRPC_UpdateCustomerRemark_FullMethodName                  = "/brpc.BusinessRPC/UpdateCustomerRemark"
+	BusinessRPC_UpdateMiniAndAccount_FullMethodName                  = "/brpc.BusinessRPC/UpdateMiniAndAccount"
+	BusinessRPC_UpdateGroupChatName_FullMethodName                   = "/brpc.BusinessRPC/UpdateGroupChatName"
+	BusinessRPC_QueryIndicatorCount_FullMethodName                   = "/brpc.BusinessRPC/QueryIndicatorCount"
+	BusinessRPC_QueryIndicatorDetail_FullMethodName                  = "/brpc.BusinessRPC/QueryIndicatorDetail"
+	BusinessRPC_QueryIndicatorCountInBatch_FullMethodName            = "/brpc.BusinessRPC/QueryIndicatorCountInBatch"
+	BusinessRPC_CalculateUserIndicator_FullMethodName                = "/brpc.BusinessRPC/CalculateUserIndicator"
+	BusinessRPC_GenerateRecordInMonth_FullMethodName                 = "/brpc.BusinessRPC/GenerateRecordInMonth"
+	BusinessRPC_FindReportOverviewInAgent_FullMethodName             = "/brpc.BusinessRPC/FindReportOverviewInAgent"
+	BusinessRPC_FindOrderBillOverviewInAgent_FullMethodName          = "/brpc.BusinessRPC/FindOrderBillOverviewInAgent"
+	BusinessRPC_DetailOrderBillInAgent_FullMethodName                = "/brpc.BusinessRPC/DetailOrderBillInAgent"
+	BusinessRPC_SyncOrderProfit_FullMethodName                       = "/brpc.BusinessRPC/SyncOrderProfit"
+	BusinessRPC_FindWorktoolOngoingInsts_FullMethodName              = "/brpc.BusinessRPC/FindWorktoolOngoingInsts"
+	BusinessRPC_FindWorktoolHistoryInsts_FullMethodName              = "/brpc.BusinessRPC/FindWorktoolHistoryInsts"
+	BusinessRPC_FindWorktoolProcInstIDBySerialNumber_FullMethodName  = "/brpc.BusinessRPC/FindWorktoolProcInstIDBySerialNumber"
+	BusinessRPC_FindWorktoolIdentityLinksByProcInstID_FullMethodName = "/brpc.BusinessRPC/FindWorktoolIdentityLinksByProcInstID"
+	BusinessRPC_FindWorktoolIdentityLinkByID_FullMethodName          = "/brpc.BusinessRPC/FindWorktoolIdentityLinkByID"
+	BusinessRPC_FindWorktoolBoxInfos_FullMethodName                  = "/brpc.BusinessRPC/FindWorktoolBoxInfos"
+	BusinessRPC_FindWorktoolTraceInfos_FullMethodName                = "/brpc.BusinessRPC/FindWorktoolTraceInfos"
+	BusinessRPC_FindWorktoolInspectionInfos_FullMethodName           = "/brpc.BusinessRPC/FindWorktoolInspectionInfos"
+	BusinessRPC_FindWorktoolFormItems_FullMethodName                 = "/brpc.BusinessRPC/FindWorktoolFormItems"
+	BusinessRPC_RefreshReportInfoStatus_FullMethodName               = "/brpc.BusinessRPC/RefreshReportInfoStatus"
 )
 
 // BusinessRPCClient is the client API for BusinessRPC service.
@@ -130,16 +130,16 @@ type BusinessRPCClient interface {
 	DetailOrderBillInAgent(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// Profit Sync
 	SyncOrderProfit(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
-	// WorkTool Chatbot Read APIs
-	FindChatbotOngoingInsts(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
-	FindChatbotHistoryInsts(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
-	FindChatbotProcInstIDBySerialNumber(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
-	FindChatbotIdentityLinksByProcInstID(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
-	FindChatbotIdentityLinkByID(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
-	FindChatbotBoxInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
-	FindChatbotTraceInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
-	FindChatbotInspectionInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
-	FindChatbotFormItems(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	// WorkTool Read APIs
+	FindWorktoolOngoingInsts(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	FindWorktoolHistoryInsts(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	FindWorktoolProcInstIDBySerialNumber(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	FindWorktoolIdentityLinksByProcInstID(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	FindWorktoolIdentityLinkByID(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	FindWorktoolBoxInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	FindWorktoolTraceInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	FindWorktoolInspectionInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
+	FindWorktoolFormItems(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 	// WorkTool Report Status Callback
 	RefreshReportInfoStatus(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error)
 }
@@ -432,90 +432,90 @@ func (c *businessRPCClient) SyncOrderProfit(ctx context.Context, in *RequestAO, 
 	return out, nil
 }
 
-func (c *businessRPCClient) FindChatbotOngoingInsts(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+func (c *businessRPCClient) FindWorktoolOngoingInsts(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
-	err := c.cc.Invoke(ctx, BusinessRPC_FindChatbotOngoingInsts_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BusinessRPC_FindWorktoolOngoingInsts_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *businessRPCClient) FindChatbotHistoryInsts(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+func (c *businessRPCClient) FindWorktoolHistoryInsts(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
-	err := c.cc.Invoke(ctx, BusinessRPC_FindChatbotHistoryInsts_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BusinessRPC_FindWorktoolHistoryInsts_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *businessRPCClient) FindChatbotProcInstIDBySerialNumber(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+func (c *businessRPCClient) FindWorktoolProcInstIDBySerialNumber(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
-	err := c.cc.Invoke(ctx, BusinessRPC_FindChatbotProcInstIDBySerialNumber_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BusinessRPC_FindWorktoolProcInstIDBySerialNumber_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *businessRPCClient) FindChatbotIdentityLinksByProcInstID(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+func (c *businessRPCClient) FindWorktoolIdentityLinksByProcInstID(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
-	err := c.cc.Invoke(ctx, BusinessRPC_FindChatbotIdentityLinksByProcInstID_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BusinessRPC_FindWorktoolIdentityLinksByProcInstID_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *businessRPCClient) FindChatbotIdentityLinkByID(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+func (c *businessRPCClient) FindWorktoolIdentityLinkByID(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
-	err := c.cc.Invoke(ctx, BusinessRPC_FindChatbotIdentityLinkByID_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BusinessRPC_FindWorktoolIdentityLinkByID_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *businessRPCClient) FindChatbotBoxInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+func (c *businessRPCClient) FindWorktoolBoxInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
-	err := c.cc.Invoke(ctx, BusinessRPC_FindChatbotBoxInfos_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BusinessRPC_FindWorktoolBoxInfos_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *businessRPCClient) FindChatbotTraceInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+func (c *businessRPCClient) FindWorktoolTraceInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
-	err := c.cc.Invoke(ctx, BusinessRPC_FindChatbotTraceInfos_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BusinessRPC_FindWorktoolTraceInfos_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *businessRPCClient) FindChatbotInspectionInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+func (c *businessRPCClient) FindWorktoolInspectionInfos(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
-	err := c.cc.Invoke(ctx, BusinessRPC_FindChatbotInspectionInfos_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BusinessRPC_FindWorktoolInspectionInfos_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *businessRPCClient) FindChatbotFormItems(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
+func (c *businessRPCClient) FindWorktoolFormItems(ctx context.Context, in *RequestAO, opts ...grpc.CallOption) (*ResponseVO, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResponseVO)
-	err := c.cc.Invoke(ctx, BusinessRPC_FindChatbotFormItems_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BusinessRPC_FindWorktoolFormItems_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -587,16 +587,16 @@ type BusinessRPCServer interface {
 	DetailOrderBillInAgent(context.Context, *RequestAO) (*ResponseVO, error)
 	// Profit Sync
 	SyncOrderProfit(context.Context, *RequestAO) (*ResponseVO, error)
-	// WorkTool Chatbot Read APIs
-	FindChatbotOngoingInsts(context.Context, *RequestAO) (*ResponseVO, error)
-	FindChatbotHistoryInsts(context.Context, *RequestAO) (*ResponseVO, error)
-	FindChatbotProcInstIDBySerialNumber(context.Context, *RequestAO) (*ResponseVO, error)
-	FindChatbotIdentityLinksByProcInstID(context.Context, *RequestAO) (*ResponseVO, error)
-	FindChatbotIdentityLinkByID(context.Context, *RequestAO) (*ResponseVO, error)
-	FindChatbotBoxInfos(context.Context, *RequestAO) (*ResponseVO, error)
-	FindChatbotTraceInfos(context.Context, *RequestAO) (*ResponseVO, error)
-	FindChatbotInspectionInfos(context.Context, *RequestAO) (*ResponseVO, error)
-	FindChatbotFormItems(context.Context, *RequestAO) (*ResponseVO, error)
+	// WorkTool Read APIs
+	FindWorktoolOngoingInsts(context.Context, *RequestAO) (*ResponseVO, error)
+	FindWorktoolHistoryInsts(context.Context, *RequestAO) (*ResponseVO, error)
+	FindWorktoolProcInstIDBySerialNumber(context.Context, *RequestAO) (*ResponseVO, error)
+	FindWorktoolIdentityLinksByProcInstID(context.Context, *RequestAO) (*ResponseVO, error)
+	FindWorktoolIdentityLinkByID(context.Context, *RequestAO) (*ResponseVO, error)
+	FindWorktoolBoxInfos(context.Context, *RequestAO) (*ResponseVO, error)
+	FindWorktoolTraceInfos(context.Context, *RequestAO) (*ResponseVO, error)
+	FindWorktoolInspectionInfos(context.Context, *RequestAO) (*ResponseVO, error)
+	FindWorktoolFormItems(context.Context, *RequestAO) (*ResponseVO, error)
 	// WorkTool Report Status Callback
 	RefreshReportInfoStatus(context.Context, *RequestAO) (*ResponseVO, error)
 	mustEmbedUnimplementedBusinessRPCServer()
@@ -693,32 +693,32 @@ func (UnimplementedBusinessRPCServer) DetailOrderBillInAgent(context.Context, *R
 func (UnimplementedBusinessRPCServer) SyncOrderProfit(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method SyncOrderProfit not implemented")
 }
-func (UnimplementedBusinessRPCServer) FindChatbotOngoingInsts(context.Context, *RequestAO) (*ResponseVO, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindChatbotOngoingInsts not implemented")
+func (UnimplementedBusinessRPCServer) FindWorktoolOngoingInsts(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindWorktoolOngoingInsts not implemented")
 }
-func (UnimplementedBusinessRPCServer) FindChatbotHistoryInsts(context.Context, *RequestAO) (*ResponseVO, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindChatbotHistoryInsts not implemented")
+func (UnimplementedBusinessRPCServer) FindWorktoolHistoryInsts(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindWorktoolHistoryInsts not implemented")
 }
-func (UnimplementedBusinessRPCServer) FindChatbotProcInstIDBySerialNumber(context.Context, *RequestAO) (*ResponseVO, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindChatbotProcInstIDBySerialNumber not implemented")
+func (UnimplementedBusinessRPCServer) FindWorktoolProcInstIDBySerialNumber(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindWorktoolProcInstIDBySerialNumber not implemented")
 }
-func (UnimplementedBusinessRPCServer) FindChatbotIdentityLinksByProcInstID(context.Context, *RequestAO) (*ResponseVO, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindChatbotIdentityLinksByProcInstID not implemented")
+func (UnimplementedBusinessRPCServer) FindWorktoolIdentityLinksByProcInstID(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindWorktoolIdentityLinksByProcInstID not implemented")
 }
-func (UnimplementedBusinessRPCServer) FindChatbotIdentityLinkByID(context.Context, *RequestAO) (*ResponseVO, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindChatbotIdentityLinkByID not implemented")
+func (UnimplementedBusinessRPCServer) FindWorktoolIdentityLinkByID(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindWorktoolIdentityLinkByID not implemented")
 }
-func (UnimplementedBusinessRPCServer) FindChatbotBoxInfos(context.Context, *RequestAO) (*ResponseVO, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindChatbotBoxInfos not implemented")
+func (UnimplementedBusinessRPCServer) FindWorktoolBoxInfos(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindWorktoolBoxInfos not implemented")
 }
-func (UnimplementedBusinessRPCServer) FindChatbotTraceInfos(context.Context, *RequestAO) (*ResponseVO, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindChatbotTraceInfos not implemented")
+func (UnimplementedBusinessRPCServer) FindWorktoolTraceInfos(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindWorktoolTraceInfos not implemented")
 }
-func (UnimplementedBusinessRPCServer) FindChatbotInspectionInfos(context.Context, *RequestAO) (*ResponseVO, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindChatbotInspectionInfos not implemented")
+func (UnimplementedBusinessRPCServer) FindWorktoolInspectionInfos(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindWorktoolInspectionInfos not implemented")
 }
-func (UnimplementedBusinessRPCServer) FindChatbotFormItems(context.Context, *RequestAO) (*ResponseVO, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindChatbotFormItems not implemented")
+func (UnimplementedBusinessRPCServer) FindWorktoolFormItems(context.Context, *RequestAO) (*ResponseVO, error) {
+	return nil, status.Error(codes.Unimplemented, "method FindWorktoolFormItems not implemented")
 }
 func (UnimplementedBusinessRPCServer) RefreshReportInfoStatus(context.Context, *RequestAO) (*ResponseVO, error) {
 	return nil, status.Error(codes.Unimplemented, "method RefreshReportInfoStatus not implemented")
@@ -1248,164 +1248,164 @@ func _BusinessRPC_SyncOrderProfit_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BusinessRPC_FindChatbotOngoingInsts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BusinessRPC_FindWorktoolOngoingInsts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BusinessRPCServer).FindChatbotOngoingInsts(ctx, in)
+		return srv.(BusinessRPCServer).FindWorktoolOngoingInsts(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BusinessRPC_FindChatbotOngoingInsts_FullMethodName,
+		FullMethod: BusinessRPC_FindWorktoolOngoingInsts_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BusinessRPCServer).FindChatbotOngoingInsts(ctx, req.(*RequestAO))
+		return srv.(BusinessRPCServer).FindWorktoolOngoingInsts(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BusinessRPC_FindChatbotHistoryInsts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BusinessRPC_FindWorktoolHistoryInsts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BusinessRPCServer).FindChatbotHistoryInsts(ctx, in)
+		return srv.(BusinessRPCServer).FindWorktoolHistoryInsts(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BusinessRPC_FindChatbotHistoryInsts_FullMethodName,
+		FullMethod: BusinessRPC_FindWorktoolHistoryInsts_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BusinessRPCServer).FindChatbotHistoryInsts(ctx, req.(*RequestAO))
+		return srv.(BusinessRPCServer).FindWorktoolHistoryInsts(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BusinessRPC_FindChatbotProcInstIDBySerialNumber_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BusinessRPC_FindWorktoolProcInstIDBySerialNumber_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BusinessRPCServer).FindChatbotProcInstIDBySerialNumber(ctx, in)
+		return srv.(BusinessRPCServer).FindWorktoolProcInstIDBySerialNumber(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BusinessRPC_FindChatbotProcInstIDBySerialNumber_FullMethodName,
+		FullMethod: BusinessRPC_FindWorktoolProcInstIDBySerialNumber_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BusinessRPCServer).FindChatbotProcInstIDBySerialNumber(ctx, req.(*RequestAO))
+		return srv.(BusinessRPCServer).FindWorktoolProcInstIDBySerialNumber(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BusinessRPC_FindChatbotIdentityLinksByProcInstID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BusinessRPC_FindWorktoolIdentityLinksByProcInstID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BusinessRPCServer).FindChatbotIdentityLinksByProcInstID(ctx, in)
+		return srv.(BusinessRPCServer).FindWorktoolIdentityLinksByProcInstID(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BusinessRPC_FindChatbotIdentityLinksByProcInstID_FullMethodName,
+		FullMethod: BusinessRPC_FindWorktoolIdentityLinksByProcInstID_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BusinessRPCServer).FindChatbotIdentityLinksByProcInstID(ctx, req.(*RequestAO))
+		return srv.(BusinessRPCServer).FindWorktoolIdentityLinksByProcInstID(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BusinessRPC_FindChatbotIdentityLinkByID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BusinessRPC_FindWorktoolIdentityLinkByID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BusinessRPCServer).FindChatbotIdentityLinkByID(ctx, in)
+		return srv.(BusinessRPCServer).FindWorktoolIdentityLinkByID(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BusinessRPC_FindChatbotIdentityLinkByID_FullMethodName,
+		FullMethod: BusinessRPC_FindWorktoolIdentityLinkByID_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BusinessRPCServer).FindChatbotIdentityLinkByID(ctx, req.(*RequestAO))
+		return srv.(BusinessRPCServer).FindWorktoolIdentityLinkByID(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BusinessRPC_FindChatbotBoxInfos_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BusinessRPC_FindWorktoolBoxInfos_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BusinessRPCServer).FindChatbotBoxInfos(ctx, in)
+		return srv.(BusinessRPCServer).FindWorktoolBoxInfos(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BusinessRPC_FindChatbotBoxInfos_FullMethodName,
+		FullMethod: BusinessRPC_FindWorktoolBoxInfos_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BusinessRPCServer).FindChatbotBoxInfos(ctx, req.(*RequestAO))
+		return srv.(BusinessRPCServer).FindWorktoolBoxInfos(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BusinessRPC_FindChatbotTraceInfos_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BusinessRPC_FindWorktoolTraceInfos_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BusinessRPCServer).FindChatbotTraceInfos(ctx, in)
+		return srv.(BusinessRPCServer).FindWorktoolTraceInfos(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BusinessRPC_FindChatbotTraceInfos_FullMethodName,
+		FullMethod: BusinessRPC_FindWorktoolTraceInfos_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BusinessRPCServer).FindChatbotTraceInfos(ctx, req.(*RequestAO))
+		return srv.(BusinessRPCServer).FindWorktoolTraceInfos(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BusinessRPC_FindChatbotInspectionInfos_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BusinessRPC_FindWorktoolInspectionInfos_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BusinessRPCServer).FindChatbotInspectionInfos(ctx, in)
+		return srv.(BusinessRPCServer).FindWorktoolInspectionInfos(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BusinessRPC_FindChatbotInspectionInfos_FullMethodName,
+		FullMethod: BusinessRPC_FindWorktoolInspectionInfos_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BusinessRPCServer).FindChatbotInspectionInfos(ctx, req.(*RequestAO))
+		return srv.(BusinessRPCServer).FindWorktoolInspectionInfos(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BusinessRPC_FindChatbotFormItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BusinessRPC_FindWorktoolFormItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RequestAO)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BusinessRPCServer).FindChatbotFormItems(ctx, in)
+		return srv.(BusinessRPCServer).FindWorktoolFormItems(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BusinessRPC_FindChatbotFormItems_FullMethodName,
+		FullMethod: BusinessRPC_FindWorktoolFormItems_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BusinessRPCServer).FindChatbotFormItems(ctx, req.(*RequestAO))
+		return srv.(BusinessRPCServer).FindWorktoolFormItems(ctx, req.(*RequestAO))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1548,40 +1548,40 @@ var BusinessRPC_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BusinessRPC_SyncOrderProfit_Handler,
 		},
 		{
-			MethodName: "FindChatbotOngoingInsts",
-			Handler:    _BusinessRPC_FindChatbotOngoingInsts_Handler,
+			MethodName: "FindWorktoolOngoingInsts",
+			Handler:    _BusinessRPC_FindWorktoolOngoingInsts_Handler,
 		},
 		{
-			MethodName: "FindChatbotHistoryInsts",
-			Handler:    _BusinessRPC_FindChatbotHistoryInsts_Handler,
+			MethodName: "FindWorktoolHistoryInsts",
+			Handler:    _BusinessRPC_FindWorktoolHistoryInsts_Handler,
 		},
 		{
-			MethodName: "FindChatbotProcInstIDBySerialNumber",
-			Handler:    _BusinessRPC_FindChatbotProcInstIDBySerialNumber_Handler,
+			MethodName: "FindWorktoolProcInstIDBySerialNumber",
+			Handler:    _BusinessRPC_FindWorktoolProcInstIDBySerialNumber_Handler,
 		},
 		{
-			MethodName: "FindChatbotIdentityLinksByProcInstID",
-			Handler:    _BusinessRPC_FindChatbotIdentityLinksByProcInstID_Handler,
+			MethodName: "FindWorktoolIdentityLinksByProcInstID",
+			Handler:    _BusinessRPC_FindWorktoolIdentityLinksByProcInstID_Handler,
 		},
 		{
-			MethodName: "FindChatbotIdentityLinkByID",
-			Handler:    _BusinessRPC_FindChatbotIdentityLinkByID_Handler,
+			MethodName: "FindWorktoolIdentityLinkByID",
+			Handler:    _BusinessRPC_FindWorktoolIdentityLinkByID_Handler,
 		},
 		{
-			MethodName: "FindChatbotBoxInfos",
-			Handler:    _BusinessRPC_FindChatbotBoxInfos_Handler,
+			MethodName: "FindWorktoolBoxInfos",
+			Handler:    _BusinessRPC_FindWorktoolBoxInfos_Handler,
 		},
 		{
-			MethodName: "FindChatbotTraceInfos",
-			Handler:    _BusinessRPC_FindChatbotTraceInfos_Handler,
+			MethodName: "FindWorktoolTraceInfos",
+			Handler:    _BusinessRPC_FindWorktoolTraceInfos_Handler,
 		},
 		{
-			MethodName: "FindChatbotInspectionInfos",
-			Handler:    _BusinessRPC_FindChatbotInspectionInfos_Handler,
+			MethodName: "FindWorktoolInspectionInfos",
+			Handler:    _BusinessRPC_FindWorktoolInspectionInfos_Handler,
 		},
 		{
-			MethodName: "FindChatbotFormItems",
-			Handler:    _BusinessRPC_FindChatbotFormItems_Handler,
+			MethodName: "FindWorktoolFormItems",
+			Handler:    _BusinessRPC_FindWorktoolFormItems_Handler,
 		},
 		{
 			MethodName: "RefreshReportInfoStatus",

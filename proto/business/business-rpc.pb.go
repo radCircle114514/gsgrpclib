@@ -682,7 +682,7 @@ const file_proto_business_business_rpc_proto_rawDesc = "" +
 	"\x0eprocInstVOList\x18\a \x03(\v2\x10.brpc.ProcInstVOR\x0eprocInstVOList\"H\n" +
 	"\bKeyValue\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12*\n" +
-	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value2\xe3\x12\n" +
+	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value2\xec\x12\n" +
 	"\vBusinessRPC\x124\n" +
 	"\rGenerateOrder\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x124\n" +
 	"\rFindOrderInfo\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x124\n" +
@@ -711,16 +711,16 @@ const file_proto_business_business_rpc_proto_rawDesc = "" +
 	"\x19FindReportOverviewInAgent\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12C\n" +
 	"\x1cFindOrderBillOverviewInAgent\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12=\n" +
 	"\x16DetailOrderBillInAgent\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x126\n" +
-	"\x0fSyncOrderProfit\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12>\n" +
-	"\x17FindChatbotOngoingInsts\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12>\n" +
-	"\x17FindChatbotHistoryInsts\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12J\n" +
-	"#FindChatbotProcInstIDBySerialNumber\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12K\n" +
-	"$FindChatbotIdentityLinksByProcInstID\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12B\n" +
-	"\x1bFindChatbotIdentityLinkByID\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12:\n" +
-	"\x13FindChatbotBoxInfos\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12<\n" +
-	"\x15FindChatbotTraceInfos\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12A\n" +
-	"\x1aFindChatbotInspectionInfos\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12;\n" +
-	"\x14FindChatbotFormItems\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12>\n" +
+	"\x0fSyncOrderProfit\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12?\n" +
+	"\x18FindWorktoolOngoingInsts\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12?\n" +
+	"\x18FindWorktoolHistoryInsts\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12K\n" +
+	"$FindWorktoolProcInstIDBySerialNumber\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12L\n" +
+	"%FindWorktoolIdentityLinksByProcInstID\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12C\n" +
+	"\x1cFindWorktoolIdentityLinkByID\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12;\n" +
+	"\x14FindWorktoolBoxInfos\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12=\n" +
+	"\x16FindWorktoolTraceInfos\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12B\n" +
+	"\x1bFindWorktoolInspectionInfos\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12<\n" +
+	"\x15FindWorktoolFormItems\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00\x12>\n" +
 	"\x17RefreshReportInfoStatus\x12\x0f.brpc.RequestAO\x1a\x10.brpc.ResponseVO\"\x00B!Z\x1fgithub.com/iznilul/business_rpcb\x06proto3"
 
 var (
@@ -788,15 +788,15 @@ var file_proto_business_business_rpc_proto_depIdxs = []int32{
 	4,  // 38: brpc.BusinessRPC.FindOrderBillOverviewInAgent:input_type -> brpc.RequestAO
 	4,  // 39: brpc.BusinessRPC.DetailOrderBillInAgent:input_type -> brpc.RequestAO
 	4,  // 40: brpc.BusinessRPC.SyncOrderProfit:input_type -> brpc.RequestAO
-	4,  // 41: brpc.BusinessRPC.FindChatbotOngoingInsts:input_type -> brpc.RequestAO
-	4,  // 42: brpc.BusinessRPC.FindChatbotHistoryInsts:input_type -> brpc.RequestAO
-	4,  // 43: brpc.BusinessRPC.FindChatbotProcInstIDBySerialNumber:input_type -> brpc.RequestAO
-	4,  // 44: brpc.BusinessRPC.FindChatbotIdentityLinksByProcInstID:input_type -> brpc.RequestAO
-	4,  // 45: brpc.BusinessRPC.FindChatbotIdentityLinkByID:input_type -> brpc.RequestAO
-	4,  // 46: brpc.BusinessRPC.FindChatbotBoxInfos:input_type -> brpc.RequestAO
-	4,  // 47: brpc.BusinessRPC.FindChatbotTraceInfos:input_type -> brpc.RequestAO
-	4,  // 48: brpc.BusinessRPC.FindChatbotInspectionInfos:input_type -> brpc.RequestAO
-	4,  // 49: brpc.BusinessRPC.FindChatbotFormItems:input_type -> brpc.RequestAO
+	4,  // 41: brpc.BusinessRPC.FindWorktoolOngoingInsts:input_type -> brpc.RequestAO
+	4,  // 42: brpc.BusinessRPC.FindWorktoolHistoryInsts:input_type -> brpc.RequestAO
+	4,  // 43: brpc.BusinessRPC.FindWorktoolProcInstIDBySerialNumber:input_type -> brpc.RequestAO
+	4,  // 44: brpc.BusinessRPC.FindWorktoolIdentityLinksByProcInstID:input_type -> brpc.RequestAO
+	4,  // 45: brpc.BusinessRPC.FindWorktoolIdentityLinkByID:input_type -> brpc.RequestAO
+	4,  // 46: brpc.BusinessRPC.FindWorktoolBoxInfos:input_type -> brpc.RequestAO
+	4,  // 47: brpc.BusinessRPC.FindWorktoolTraceInfos:input_type -> brpc.RequestAO
+	4,  // 48: brpc.BusinessRPC.FindWorktoolInspectionInfos:input_type -> brpc.RequestAO
+	4,  // 49: brpc.BusinessRPC.FindWorktoolFormItems:input_type -> brpc.RequestAO
 	4,  // 50: brpc.BusinessRPC.RefreshReportInfoStatus:input_type -> brpc.RequestAO
 	5,  // 51: brpc.BusinessRPC.GenerateOrder:output_type -> brpc.ResponseVO
 	5,  // 52: brpc.BusinessRPC.FindOrderInfo:output_type -> brpc.ResponseVO
@@ -826,15 +826,15 @@ var file_proto_business_business_rpc_proto_depIdxs = []int32{
 	5,  // 76: brpc.BusinessRPC.FindOrderBillOverviewInAgent:output_type -> brpc.ResponseVO
 	5,  // 77: brpc.BusinessRPC.DetailOrderBillInAgent:output_type -> brpc.ResponseVO
 	5,  // 78: brpc.BusinessRPC.SyncOrderProfit:output_type -> brpc.ResponseVO
-	5,  // 79: brpc.BusinessRPC.FindChatbotOngoingInsts:output_type -> brpc.ResponseVO
-	5,  // 80: brpc.BusinessRPC.FindChatbotHistoryInsts:output_type -> brpc.ResponseVO
-	5,  // 81: brpc.BusinessRPC.FindChatbotProcInstIDBySerialNumber:output_type -> brpc.ResponseVO
-	5,  // 82: brpc.BusinessRPC.FindChatbotIdentityLinksByProcInstID:output_type -> brpc.ResponseVO
-	5,  // 83: brpc.BusinessRPC.FindChatbotIdentityLinkByID:output_type -> brpc.ResponseVO
-	5,  // 84: brpc.BusinessRPC.FindChatbotBoxInfos:output_type -> brpc.ResponseVO
-	5,  // 85: brpc.BusinessRPC.FindChatbotTraceInfos:output_type -> brpc.ResponseVO
-	5,  // 86: brpc.BusinessRPC.FindChatbotInspectionInfos:output_type -> brpc.ResponseVO
-	5,  // 87: brpc.BusinessRPC.FindChatbotFormItems:output_type -> brpc.ResponseVO
+	5,  // 79: brpc.BusinessRPC.FindWorktoolOngoingInsts:output_type -> brpc.ResponseVO
+	5,  // 80: brpc.BusinessRPC.FindWorktoolHistoryInsts:output_type -> brpc.ResponseVO
+	5,  // 81: brpc.BusinessRPC.FindWorktoolProcInstIDBySerialNumber:output_type -> brpc.ResponseVO
+	5,  // 82: brpc.BusinessRPC.FindWorktoolIdentityLinksByProcInstID:output_type -> brpc.ResponseVO
+	5,  // 83: brpc.BusinessRPC.FindWorktoolIdentityLinkByID:output_type -> brpc.ResponseVO
+	5,  // 84: brpc.BusinessRPC.FindWorktoolBoxInfos:output_type -> brpc.ResponseVO
+	5,  // 85: brpc.BusinessRPC.FindWorktoolTraceInfos:output_type -> brpc.ResponseVO
+	5,  // 86: brpc.BusinessRPC.FindWorktoolInspectionInfos:output_type -> brpc.ResponseVO
+	5,  // 87: brpc.BusinessRPC.FindWorktoolFormItems:output_type -> brpc.ResponseVO
 	5,  // 88: brpc.BusinessRPC.RefreshReportInfoStatus:output_type -> brpc.ResponseVO
 	51, // [51:89] is the sub-list for method output_type
 	13, // [13:51] is the sub-list for method input_type

@@ -70,7 +70,7 @@ service WecomRPC {
   // WorkTool callback path before it queries business-service. RequestAO.Map
   // carries robotKey, groupName, receivedName and isGroup; ResponseVO.Map
   // returns the scope plus how it was resolved. Read-only.
-  rpc ResolveChatbotCustomerScope(RequestAO) returns (ResponseVO) {}
+  rpc ResolveWorktoolCustomerScope(RequestAO) returns (ResponseVO) {}
 
   // Account User
   rpc FindAccountUserList(FindAccountAO) returns (ResponseVO) {}

@@ -1299,7 +1299,7 @@ const file_proto_wecom_wecom_rpc_proto_rawDesc = "" +
 	"\x15GetApprovalTemplateAO\x12\x1e\n" +
 	"\n" +
 	"templateID\x18\x01 \x01(\tR\n" +
-	"templateID2\xde-\n" +
+	"templateID2\xdf-\n" +
 	"\bWecomRPC\x122\n" +
 	"\vGetUserList\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x125\n" +
 	"\x0eGetAllUserList\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x122\n" +
@@ -1332,8 +1332,8 @@ const file_proto_wecom_wecom_rpc_proto_rawDesc = "" +
 	"\x18QueryCustomerGroupByCond\x12\x0e.wrpc.OptionAO\x1a\x10.wrpc.ResponseVO\"\x00\x12@\n" +
 	"\x10FindNotifyGroups\x12\x18.wrpc.FindNotifyGroupsAO\x1a\x10.wrpc.ResponseVO\"\x00\x128\n" +
 	"\x11SyncCustomerGroup\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x129\n" +
-	"\x12FlushCustomerGroup\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x12B\n" +
-	"\x1bResolveChatbotCustomerScope\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x12>\n" +
+	"\x12FlushCustomerGroup\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x12C\n" +
+	"\x1cResolveWorktoolCustomerScope\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x12>\n" +
 	"\x13FindAccountUserList\x12\x13.wrpc.FindAccountAO\x1a\x10.wrpc.ResponseVO\"\x00\x129\n" +
 	"\x12GetAccountUserList\x12\x0f.wrpc.RequestAO\x1a\x10.wrpc.ResponseVO\"\x00\x12H\n" +
 	"\x1eGetAccountUserListByOpenIDList\x12\x12.wrpc.OpenIDListAO\x1a\x10.wrpc.ResponseVO\"\x00\x12C\n" +
@@ -1477,7 +1477,7 @@ var file_proto_wecom_wecom_rpc_proto_depIdxs = []int32{
 	9,   // 37: wrpc.WecomRPC.FindNotifyGroups:input_type -> wrpc.FindNotifyGroupsAO
 	13,  // 38: wrpc.WecomRPC.SyncCustomerGroup:input_type -> wrpc.RequestAO
 	13,  // 39: wrpc.WecomRPC.FlushCustomerGroup:input_type -> wrpc.RequestAO
-	13,  // 40: wrpc.WecomRPC.ResolveChatbotCustomerScope:input_type -> wrpc.RequestAO
+	13,  // 40: wrpc.WecomRPC.ResolveWorktoolCustomerScope:input_type -> wrpc.RequestAO
 	6,   // 41: wrpc.WecomRPC.FindAccountUserList:input_type -> wrpc.FindAccountAO
 	13,  // 42: wrpc.WecomRPC.GetAccountUserList:input_type -> wrpc.RequestAO
 	1,   // 43: wrpc.WecomRPC.GetAccountUserListByOpenIDList:input_type -> wrpc.OpenIDListAO
@@ -1575,7 +1575,7 @@ var file_proto_wecom_wecom_rpc_proto_depIdxs = []int32{
 	14,  // 135: wrpc.WecomRPC.FindNotifyGroups:output_type -> wrpc.ResponseVO
 	14,  // 136: wrpc.WecomRPC.SyncCustomerGroup:output_type -> wrpc.ResponseVO
 	14,  // 137: wrpc.WecomRPC.FlushCustomerGroup:output_type -> wrpc.ResponseVO
-	14,  // 138: wrpc.WecomRPC.ResolveChatbotCustomerScope:output_type -> wrpc.ResponseVO
+	14,  // 138: wrpc.WecomRPC.ResolveWorktoolCustomerScope:output_type -> wrpc.ResponseVO
 	14,  // 139: wrpc.WecomRPC.FindAccountUserList:output_type -> wrpc.ResponseVO
 	14,  // 140: wrpc.WecomRPC.GetAccountUserList:output_type -> wrpc.ResponseVO
 	14,  // 141: wrpc.WecomRPC.GetAccountUserListByOpenIDList:output_type -> wrpc.ResponseVO
